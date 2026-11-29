@@ -6,6 +6,16 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a4] - 2026-11-29
+
+### Changed
+
+- OCR uses glyphly 0.2.0a3: Malayalam, Bengali, Assamese, Kannada, Gujarati, Punjabi and
+  Odia scans are recognised without `ocr_lang` (glyphly's own script identifier), scripts
+  glyphly cannot read yet are reported, Kannada pages are no longer misread with the Telugu
+  model, long Arabic lines are read in full, and two-column book scans keep their column
+  order. On real scans in 34 languages glyphly beats Tesseract in 13 and is even in 10.
+
 ## [0.1.0a3] - 2026-11-27
 
 ### Added

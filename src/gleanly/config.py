@@ -53,9 +53,9 @@ class LoadOptions(BaseModel):
     ocr_lang: str = Field(
         default="eng",
         description="OCR language(s), e.g. 'eng', 'mal' or 'eng+ben' (Tesseract codes; "
-        "two-letter codes such as 'ml' work with glyphly). glyphly detects most scripts by "
-        "itself but must be told about Malayalam, Bengali, Assamese, Kannada, Gujarati, "
-        "Punjabi and Odia. Tesseract needs the language data installed.",
+        "two-letter codes such as 'ml' work with glyphly). glyphly detects the script by "
+        "itself; naming the language helps when you know it. Tesseract needs the language "
+        "data installed.",
     )
     pdf_check_pages: int = Field(
         default=2,

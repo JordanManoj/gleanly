@@ -353,7 +353,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "glyphly", marker = "extra == 'ocr'", specifier = ">=0.2.0a2,<0.3" },
+    { name = "glyphly", marker = "extra == 'ocr'", specifier = ">=0.2.0a3,<0.3" },
     { name = "httpx", specifier = ">=0.27,<1" },
     { name = "lxml", specifier = ">=5.2,<7" },
     { name = "pillow", marker = "extra == 'ocr'", specifier = ">=10.0,<14" },
@@ -382,7 +382,7 @@ dev = [
 
 [[package]]
 name = "glyphly"
-version = "0.2.0a2"
+version = "0.2.0a3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -393,9 +393,9 @@ dependencies = [
     { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fd/92/a841e8687100cc27250cd2fedd1f1fee130e4a6c7a3728723b4d44dce8bb/glyphly-0.2.0a2.tar.gz", hash = "sha256:2ee58fef343deb5fc09c364c62a299ab5ae36f469bd7c36302487579be8a92a0", size = 57908, upload-time = "2026-11-27T21:44:14.78Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/14/92/d28d6c550cedfcf0e845d39ac073babc132bd99a4b3c03f2e55e5dacd5e7/glyphly-0.2.0a3.tar.gz", hash = "sha256:79c9e78757b224fc5d72c359b7d51be2443fc6443dae0bb04d22c9ad45ac916a", size = 79112, upload-time = "2026-11-29T19:04:35.852Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7d/68/563eabfa5bf27ccf45976b1b968d4bb8a6017322eb79f691164a22f3ad04/glyphly-0.2.0a2-py3-none-any.whl", hash = "sha256:fbfacb45543c6882b31cc3e0bb6c5ab1bb7383d635be72077e40bd21e881406f", size = 35639, upload-time = "2026-11-27T21:44:13.511Z" },
+    { url = "https://files.pythonhosted.org/packages/58/34/bbd662fc56f870704d381b3b57f89ba85af82e287700adbcd480f3453b96/glyphly-0.2.0a3-py3-none-any.whl", hash = "sha256:6c6e019c1e1132838f59e2662826d3c99382da9c972f389a87fa4f981cad9b0a", size = 47381, upload-time = "2026-11-29T19:04:34.651Z" },
 ]
 
 [[package]]

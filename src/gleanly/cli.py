@@ -53,8 +53,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--ocr-lang",
         default="eng",
-        help="OCR language(s), e.g. eng, mal or eng+ben (default: eng). Needed for "
-        "Malayalam, Bengali, Assamese, Kannada, Gujarati, Punjabi and Odia.",
+        help="OCR language(s), e.g. eng, mal or eng+ben (default: eng). glyphly detects "
+        "the script by itself; naming the language helps when you know it.",
     )
     p.add_argument(
         "--ignore-robots",

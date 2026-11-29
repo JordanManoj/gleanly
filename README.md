@@ -50,10 +50,12 @@ wrong vs 0.6% with Tesseract). Choose an engine with `ocr_engine="glyphly"` /
 `"tesseract"` or `--ocr-engine`; the default `"auto"` prefers glyphly when installed.
 Tesseract is still used when you ask for it and have it installed.
 
-Most scripts are detected by themselves (Latin, Cyrillic, Greek, Arabic, Devanagari, Tamil,
-Telugu, Thai, Chinese, Japanese, Korean). For Malayalam, Bengali, Assamese, Kannada,
-Gujarati, Punjabi and Odia, name the language: `load("scan.jpg", ocr_lang="mal")` or
-`gleanly load scan.jpg --ocr-lang mal` (`eng+ben` for mixed pages).
+The script is detected by itself (Latin, Cyrillic, Greek, Arabic, Devanagari, Tamil, Telugu,
+Thai, Chinese, Japanese, Korean, and since glyphly 0.2.0a3 also Malayalam, Bengali, Assamese,
+Kannada, Gujarati, Punjabi and Odia). Naming the language still helps when you know it:
+`load("scan.jpg", ocr_lang="mal")` or `gleanly load scan.jpg --ocr-lang mal` (`eng+ben` for
+mixed pages). On real scanned pages in 34 languages, glyphly beats Tesseract in 13 and is
+even in 10 (see the [glyphly README](https://github.com/JordanManoj/glyphly#real-scans-glyphly-vs-tesseract)).
 
 ```python
 doc = load("report.pdf")  # or "scan.jpg", or a URL serving either
