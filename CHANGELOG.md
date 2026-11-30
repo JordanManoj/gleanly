@@ -6,6 +6,13 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a5] - 2026-11-30
+
+### Changed
+
+- OCR uses glyphly 0.2.0a4, which reads Arabic and Persian with glyphly's own print-trained
+  model: median character error on real scans Arabic 39% -> 22%, Persian 49% -> 24%.
+
 ## [0.1.0a4] - 2026-11-29
 
 ### Changed
