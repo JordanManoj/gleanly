@@ -41,8 +41,8 @@ CI runs the same checks on Linux, macOS and Windows with Python 3.10-3.13.
 ## Where things are
 
 See [docs/architecture.md](docs/architecture.md) for how a `load()` call flows through the
-code, and [docs/roadmap.md](docs/roadmap.md) and [docs/review.md](docs/review.md) for what
-is planned and the known weaknesses (good places to start).
+code, and [docs/roadmap.md](docs/roadmap.md) for what
+is planned (good places to start).
 
 ## Reporting bugs
 

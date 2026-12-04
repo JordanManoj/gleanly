@@ -96,7 +96,6 @@ We build on established methods (Readability-style extraction, Tesseract, rank f
 
 ## Working style
 
-- **Honest review:** `docs/review.md` holds an unsugared scorecard (user / AI engineer / CEO) and every known weakness with the work that fixes it. Re-check and update it at every milestone; prefer work that makes gleanly usable by real people (availability, scale) over small benchmark gains.
 
 - Plan before large changes; keep commits small with clear messages.
 - Prefer well-maintained existing libraries over reinventing (with license check), but keep our own abstraction layer around them.
