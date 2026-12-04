@@ -52,10 +52,11 @@ Tesseract is still used when you ask for it and have it installed.
 
 The script is detected by itself (Latin, Cyrillic, Greek, Arabic, Devanagari, Tamil, Telugu,
 Thai, Chinese, Japanese, Korean, and since glyphly 0.2.0a3 also Malayalam, Bengali, Assamese,
-Kannada, Gujarati, Punjabi and Odia). Naming the language still helps when you know it:
+Kannada, Gujarati, Punjabi and Odia, and since 0.2.0a10 Hebrew). Naming the language still helps when you know it:
 `load("scan.jpg", ocr_lang="mal")` or `gleanly load scan.jpg --ocr-lang mal` (`eng+ben` for
-mixed pages). On real scanned pages in 34 languages, glyphly beats Tesseract in 13 and is
-even in 10 (see the [glyphly README](https://github.com/JordanManoj/glyphly#real-scans-glyphly-vs-tesseract)).
+mixed pages). On real scanned pages in 34 languages (glyphly 0.2.0a11), glyphly beats Tesseract in
+17, Tesseract wins 7 and 10 are even; mean of the per-language median character error
+14.4% vs 18.6%. Newest: Hebrew 23% vs 61%, German 14% vs 16% (see the [glyphly README](https://github.com/JordanManoj/glyphly#real-scans-glyphly-vs-tesseract)).
 
 ```python
 doc = load("report.pdf")  # or "scan.jpg", or a URL serving either
