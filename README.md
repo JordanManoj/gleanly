@@ -4,6 +4,13 @@
 Markdown with a **trust score**, **compliance metadata** ("can I use this for AI
 training?") and **provenance** for every block. One `pip install`, one process, no Docker.
 
+- **Pages, whole sites, PDFs, scans:** `load()` one source, `crawl()` a site or docs
+  section, `map_site()` to list its pages, `search()` the web.
+- **Accurate:** main-content text F1 0.921 against Firecrawl's 0.733 on the same
+  human-labelled pages; within 0.006 of the best open extractor, trafilatura (below).
+- **OCR built in:** glyphly, pip only, beats Tesseract in 17 of 34 languages on real scans.
+- **For AI agents:** ships an agent skill (`gleanly skill DIR`); runs locally, no API key.
+
 ```bash
 pip install gleanly              # core
 pip install "gleanly[pdf,ocr]"   # + PDFs and OCR (nothing else to install)
@@ -32,6 +39,10 @@ CLI (if `gleanly` is "not recognized", pip's Scripts folder is not on your PATH:
 ```bash
 gleanly load https://example.com/article -o article.md
 gleanly load https://example.com/article -o article.json   # full Document as JSON
+gleanly crawl https://docs.example.com/guide/ -n 50 -o guide/   # a whole section
+gleanly map https://docs.example.com                         # list a site's pages
+gleanly search "tide pool animals" -n 5                      # search + full text
+gleanly skill ~/.agents/skills                               # install the agent skill
 ```
 
 ## PDFs, scans and images
@@ -109,7 +120,11 @@ links), and `only_main_content=False` (`--full-page`) keeps the whole visible pa
 from 8 datasets, main content only): gleanly **0.921** text F1, Firecrawl
 0.733 (it keeps menus, ads and footers: precision 0.64 vs 0.95), trafilatura
 0.935, readability 0.911. Text extraction only; Firecrawl's
-JavaScript rendering and proxies are not part of this test. Details and limits:
+JavaScript rendering and proxies are not part of this test. Against the open extractors on
+all eight datasets' held-out pages (about 1,300): gleanly 0.904, trafilatura 0.910,
+readability 0.900; without Dragnet, whose labels count reader comments as content,
+gleanly leads with 0.915 (trafilatura 0.912; `include_comments=True` gives gleanly 0.901
+on Dragnet, trafilatura 0.895). Details and limits:
 [bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#against-firecrawl-benchfirecrawlpy-2026-12-05).
 
 ## Use it from an AI agent (skill)
@@ -155,7 +170,9 @@ the same sentence with a different number) and reports candidates to check, not 
 
 ## Status
 
-Phases 1 (web pages) and 2 (PDFs and OCR) are done; Phase 3 (search) is in progress. See
+Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the agent
+skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest release:
+0.1.0a6 on [PyPI](https://pypi.org/project/gleanly/). See
 [docs/status.md](https://github.com/JordanManoj/gleanly/blob/main/docs/status.md).
 
 | Capability | Status |
@@ -166,10 +183,11 @@ Phases 1 (web pages) and 2 (PDFs and OCR) are done; Phase 3 (search) is in progr
 | Compliance: TDMRep, `ai.txt`, `noai`, AI-crawler opt-outs, license detection, PII flags | Done (v0) |
 | Quality report + trust score | Done (v0, uncalibrated) |
 | Native PDFs (`gleanly[pdf]`): headings, lists, page + bounding-box provenance, running headers removed | Done (v0) |
-| OCR for images and scanned PDF pages (`gleanly[ocr]`, glyphly; Tesseract optional): columns and tables in reading order, 20 languages, OCR confidence in the trust score | Done (v0) |
-| `search()` with reranking and cross-source agreement | Phase 3 |
+| OCR for images and scanned PDF pages (`gleanly[ocr]`, glyphly; Tesseract optional): columns and tables in reading order, 34 languages measured on real scans (Latin, Cyrillic, Greek, Arabic, Persian, Hebrew, Indian scripts, Thai, CJK), OCR confidence in the trust score | Done (v0) |
+| `search()`: Wikipedia, Brave, SearXNG; rank fusion; every hit fetched and scored; source agreement (experimental) | Done (v0); tuned ranking and cross-encoder reranking next |
 | Crawl (links + sitemaps, scope, depth, include/exclude), map, full-page mode, page links | Done (v0) |
-| Archive fallbacks, server mode, benchmark against Firecrawl | Phase 4 |
+| Agent skill (`gleanly skill`), benchmark against Firecrawl | Done |
+| Archive fallbacks, Firecrawl/Tavily-compatible server mode, trust-score calibration | Phase 4 |
 
 ## Ethics by design
 
