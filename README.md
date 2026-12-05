@@ -105,6 +105,13 @@ are spaced by the per-host delay (and the site's `Crawl-delay`); pages that fail
 listed with their reason. Every `Document` now also has `links` (the page's absolute
 links), and `only_main_content=False` (`--full-page`) keeps the whole visible page.
 
+**Compared with Firecrawl** on the same saved, human-labelled pages (89 held-out pages
+from 8 datasets, main content only): gleanly **0.921** text F1, Firecrawl
+0.733 (it keeps menus, ads and footers: precision 0.64 vs 0.95), trafilatura
+0.935, readability 0.911. Text extraction only; Firecrawl's
+JavaScript rendering and proxies are not part of this test. Details and limits:
+[bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#against-firecrawl-benchfirecrawlpy-2026-12-05).
+
 ## Use it from an AI agent (skill)
 
 gleanly ships an agent skill ([skills/gleanly/SKILL.md](skills/gleanly/SKILL.md)) in the

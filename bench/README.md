@@ -176,6 +176,45 @@ What changed this round (dev macro F1 over all eight datasets, 0.884 before):
 
 Rejected: rescue up to 300 words (hurt the article set).
 
+## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
+
+Firecrawl's `/v2/parse` endpoint read the same saved HTML as gleanly (no live-site drift),
+main content only (`onlyMainContent: true`), on held-out pages: 15 per dataset from all
+eight datasets; 89 of the 120 got an answer (31 failed with API errors and are left out for
+every tool). Every output was turned into plain text the same way (Markdown links reduced
+to their text) and scored with token F1 against the human labels.
+
+| Dataset | Firecrawl | **gleanly** | trafilatura | readability |
+| --- | --- | --- | --- | --- |
+| Zyte AEB | 0.654 | 0.965 | 0.992 | 0.973 |
+| CETD | 0.777 | 0.924 | 0.953 | 0.932 |
+| CleanEval | 0.914 | 0.893 | 0.877 | 0.911 |
+| CleanPortalEval | 0.683 | 0.967 | 0.947 | 0.952 |
+| Dragnet | 0.488 | 0.899 | 0.930 | 0.828 |
+| Google Trends 2017 | 0.828 | 0.929 | 0.925 | 0.861 |
+| L3S-GN1 | 0.671 | 0.949 | 0.938 | 0.957 |
+| Readability | 0.851 | 0.841 | 0.918 | 0.877 |
+| **Macro F1** | **0.733** | **0.921** | **0.935** | **0.911** |
+
+| Tool | precision | recall | pages with F1 < 0.5 |
+| --- | --- | --- | --- |
+| Firecrawl | 0.641 | 0.944 | 10 of 89 |
+| gleanly | 0.950 | 0.919 | 4 |
+| trafilatura | 0.952 | 0.934 | 1 |
+| readability | 0.953 | 0.898 | 5 |
+
+Firecrawl finds nearly all the article text (recall 0.94) but keeps much that is not
+article: menus, "skip to main" links, ads, sidebars and footers (precision 0.64). Stripping
+every link and image URL from its Markdown lifts it only to 0.749. On a few pages it
+returned the page furniture and lost the article (recall 0.02). gleanly is 0.19 ahead;
+trafilatura stays 0.014 ahead of gleanly on these pages (as on the full held-out set).
+
+Limits: 89 pages; text F1 only (not table or code formatting); the parse endpoint, not
+Firecrawl's live scraper, so JavaScript rendering and its proxies (which reach sites that
+block automated clients, something gleanly deliberately does not do) are not measured.
+Reproduce: set `FIRECRAWL_API_KEY`, then `uv run python -m bench.firecrawl --save`; answers
+are cached in `bench/data/firecrawl/`, so `--offline` re-scores without credits.
+
 ## Limits of this dataset
 
 - Scrapinghub: 181 English-heavy news/blog pages. The WCEB sets broaden this, but there is
