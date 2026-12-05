@@ -10,7 +10,7 @@ from collections.abc import Callable
 from lxml.html import HtmlElement
 
 from gleanly.clean import Extraction, extract_html, markdown_to_plain, parse_html
-from gleanly.clean.blocks import rescue
+from gleanly.clean.blocks import rescue, with_tables
 from gleanly.clean.comments import with_comments
 from gleanly.fetch import router
 from gleanly.fetch.embedded import extract_embedded
@@ -29,6 +29,7 @@ def gleanly_pipeline(
         if router.better(embedded, extraction) and embedded is not None:
             extraction = embedded
     extraction = rescue(extraction, root) or extraction
+    extraction = with_tables(extraction, root, url)
     if include_comments and extraction.method == "embedded":
         extraction = with_comments(extraction, root)
     return extraction, root

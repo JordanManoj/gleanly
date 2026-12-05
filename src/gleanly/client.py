@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import httpx
 from lxml.html import HtmlElement
 
-from gleanly.clean.blocks import rescue
+from gleanly.clean.blocks import rescue, with_tables
 from gleanly.clean.comments import with_comments
 from gleanly.clean.finish import finish_html
 from gleanly.clean.html import Extraction, RawBlock, extract_html, markdown_to_plain, parse_html
@@ -765,7 +765,7 @@ class Client:
             extraction = rescued
         if o.include_comments and extraction.method == "embedded":
             extraction = with_comments(extraction, root)
-        return extraction, js_suspect
+        return with_tables(extraction, root, base), js_suspect
 
     @staticmethod
     def _try_embedded(

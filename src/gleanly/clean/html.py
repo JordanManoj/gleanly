@@ -39,6 +39,16 @@ SKIP_TAGS = {
     "button", "select", "input", "textarea", "canvas", "dialog", "object", "embed",
     "head", "title", "meta", "link", "math",
 }  # fmt: skip
+# Cookie and privacy notices, whatever their markup: never the content.
+CONSENT_TEXT = re.compile(
+    r"^\W*(?:this (?:web)?site|we(?: and our partners)?) (?:uses?|use) cookies"
+    r"|^\W*by (?:continuing to (?:use|browse)|using) (?:this|our) (?:web)?site,? "
+    r"you (?:agree|accept)"
+    r"|^\W*we (?:value|care about) your privacy",
+    re.I,
+)
+CONSENT_CHARS = 700  # a notice is short; a privacy-policy page is not
+LIST_ITEM_CHARS = 80  # an item this long is content, not a menu entry
 FULL_PAGE_TAGS = {"nav", "aside"}  # skipped as boilerplate, kept by full_page
 SKIP_ROLES = {"navigation", "contentinfo", "complementary", "search", "dialog", "alertdialog",
               "menu", "menubar", "toolbar", "banner"}  # fmt: skip
@@ -142,6 +152,19 @@ def _clean_lines(text: str) -> str:
 
 def _is_element(node: object) -> bool:
     return isinstance(getattr(node, "tag", None), str)
+
+
+def _text_without_skipped(el: HtmlElement) -> str:
+    """Text of ``el`` without the text of skipped descendants (a <select>'s options, a
+    <script>): such text is never extracted, so it must not vote for a container."""
+    if not any(_is_element(d) and d.tag in SKIP_TAGS for d in el.iterdescendants()):
+        return el.text_content()
+    parts = [el.text or ""]
+    for child in el:
+        if _is_element(child) and child.tag not in SKIP_TAGS:
+            parts.append(_text_without_skipped(child))
+        parts.append(child.tail or "")
+    return "".join(parts)
 
 
 class HtmlExtractor:
@@ -261,6 +284,8 @@ class HtmlExtractor:
                 return True
         if tag == "footer":
             return True
+        if tag in ("p", "div", "section") and self._consent_notice(el):
+            return True
         if self._is_meta(el):
             return True
         if tag == "form":  # search boxes, logins; but some CMSs wrap the whole page in one
@@ -279,6 +304,18 @@ class HtmlExtractor:
         if tag not in NEVER_HINT:
             return self._hinted_boilerplate(el)
         return False
+
+    @staticmethod
+    def _consent_notice(el: HtmlElement) -> bool:
+        """A cookie or privacy notice ("We use cookies to personalise content ...")."""
+        head = ""
+        for piece in el.itertext():  # the start is enough to tell, and cheap
+            head += piece
+            if len(head) > 150:
+                break
+        if not CONSENT_TEXT.search(_norm(head).strip()):
+            return False
+        return len(_norm(el.text_content()).strip()) <= CONSENT_CHARS
 
     def _is_meta(self, el: HtmlElement) -> bool:
         """Captions, bylines, datelines and tag lists: page furniture, not article text."""
@@ -428,7 +465,7 @@ class HtmlExtractor:
             if self._skipped_or_under_skipped(p, body):
                 continue
             text = _norm(p.text_content() if p.tag in _PARA_TAGS else self._own_text(p)).strip()
-            if len(text) < 25:
+            if len(text) < 25 or self._consent_notice(p):
                 continue
             commas = text.count(",") + text.count("，")  # noqa: RUF001 (fullwidth CJK comma)
             value = 1 + commas + min(len(text) // 100, 3)
@@ -442,7 +479,29 @@ class HtmlExtractor:
             return body
         final = {el: sc * (1 - self._link_density(el)) for el, sc in scores.items()}
         top = max(final, key=lambda e: final[e])
+        top = self._whole_list(top, final)
         return self._with_siblings(top, final)
+
+    def _whole_list(self, top: HtmlElement, final: dict[HtmlElement, float]) -> HtmlElement:
+        """One item of a list (an FAQ answer, a step) is rarely the whole content: when
+        other items of the same list also hold text, take the list."""
+        if top.tag not in ("li", "dd"):
+            return top
+        parent = top.getparent()
+        if parent is None or parent.tag not in ("ol", "ul", "dl"):
+            return top
+        rich = [
+            sib
+            for sib in parent
+            if _is_element(sib)
+            and sib.tag == top.tag
+            and len(_norm(sib.text_content()).strip()) >= LIST_ITEM_CHARS
+            and self._link_density(sib) < 0.5
+        ]
+        if len(rich) < 2:
+            return top
+        final.setdefault(parent, final[top])
+        return parent
 
     def _with_siblings(self, top: HtmlElement, final: dict[HtmlElement, float]) -> HtmlElement:
         """Add siblings and look-alike cousins that also hold content (split articles)."""
@@ -550,7 +609,7 @@ class HtmlExtractor:
         parts = [el.text or ""]
         for child in el:
             if _is_element(child) and child.tag not in BLOCK_TAGS and child.tag not in SKIP_TAGS:
-                parts.append(child.text_content())
+                parts.append(_text_without_skipped(child))
             parts.append(child.tail or "")
         return " ".join(parts).strip()
 

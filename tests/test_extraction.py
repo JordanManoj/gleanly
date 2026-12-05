@@ -174,3 +174,44 @@ def test_div_paragraphs_count_for_container_choice() -> None:
     assert "(0)" in md
     assert "(5)" in md
     assert "Home" not in md
+
+
+_PROSE = "Tide pools hold water when the sea goes out, and small animals live in them, too. "
+
+
+def _text(html: str) -> str:
+    return "\n".join(b.text for b in extract_html(parse_html(html), None).blocks)
+
+
+def test_faq_list_is_taken_whole_not_one_answer() -> None:
+    items = "".join(
+        f"<li><strong>Question {i}?</strong> {_PROSE * (6 if i == 3 else 2)}</li>" for i in range(5)
+    )
+    html = f"<html><body><nav><a href='/'>Home</a></nav><div><ol>{items}</ol></div></body></html>"
+    text = _text(html)
+    assert all(f"Question {i}?" in text for i in range(5))
+
+
+def test_cookie_notice_is_never_the_content() -> None:
+    notice = (
+        "<div class='box'><p>We use cookies to personalise content and ads, to provide social "
+        "media features and to analyse our traffic, and we share it with partners.</p></div>"
+    )
+    html = f"<html><body>{notice}<div><p>{_PROSE * 3}</p><p>{_PROSE * 2}</p></div></body></html>"
+    text = _text(html)
+    assert "Tide pools" in text
+    assert "cookies" not in text
+
+
+def test_page_of_data_tables_keeps_the_tables() -> None:
+    from gleanly.clean.blocks import with_tables
+
+    rows = "".join(f"<tr><td>Week {i}</td><td>NYG</td><td>{i * 7}</td></tr>" for i in range(1, 9))
+    html = (
+        "<html><body><div class='login'>Register or Login to customize</div>"
+        f"<table><tr><th>Week</th><th>Opp.</th><th>Yds</th></tr>{rows}</table></body></html>"
+    )
+    root = parse_html(html)
+    out = with_tables(extract_html(root, None), root, None)
+    text = "\n".join(b.text for b in out.blocks)
+    assert "| Week 8 | NYG | 56 |" in text

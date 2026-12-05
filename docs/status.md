@@ -15,7 +15,7 @@
 | Metadata: title, description, language, canonical, author, dates, JSON-LD | done | |
 | ComplianceInfo v0: robots, AI-crawler opt-outs, TDMRep, `ai.txt`, `noai`, license, PII | done | ai.txt: file-type rules match pages by content type; HTML "not found" pages ignored |
 | QualityReport v0 + score | done | Heuristic, uncalibrated |
-| Extraction benchmark (`bench/`): 8 datasets, dev/test split, baselines | done | Held-out macro F1 0.902 (trafilatura 0.910, readability 0.900) |
+| Extraction benchmark (`bench/`): 8 datasets, dev/test split, baselines | done | Held-out macro F1 0.904 (trafilatura 0.910, readability 0.900); 0.915 vs 0.912 without Dragnet, whose labels include comments |
 | Optional reader comments (`include_comments`, `--comments`, `Block.role`) | done | Held-out Dragnet 0.901 / CETD 0.934, both above trafilatura |
 | Extraction confidence: independent cross-check, per-block `support` | done | v2 adds coverage (missed prose); held-out AUROC 0.82 over 8 datasets, no extra dependency |
 | Real-world regression pages (news, docs, WordPress, shop) | done | Original content modelled on real layouts; golden Markdown files |

@@ -22,9 +22,12 @@ from lxml.html import HtmlElement
 
 from gleanly.clean.html import (
     BLOCK_TAGS,
+    CONSENT_CHARS,
+    CONSENT_TEXT,
     HEADINGS,
     SKIP_TAGS,
     Extraction,
+    HtmlExtractor,
     RawBlock,
     _is_element,
     _norm,
@@ -55,6 +58,7 @@ RESCUE_WORDS = 150
 RESCUE_RATIO = 6
 NEARLY_EMPTY = 50
 MIN_RESCUE_WORDS = 20
+TABLE_ROWS = 3  # a data table has at least this many rows of two or more cells
 
 
 @dataclass
@@ -193,6 +197,8 @@ def extract_blocks(root: HtmlElement, method: str) -> Extraction:
     blocks: list[RawBlock] = []
     link_chars = 0
     for seg in content_segments(root):
+        if len(seg.text) <= CONSENT_CHARS and CONSENT_TEXT.search(seg.text):
+            continue  # a cookie or privacy notice
         path = tree.getpath(seg.el)
         if seg.el.tag in HEADINGS:
             level = int(seg.el.tag[1])
@@ -203,6 +209,49 @@ def extract_blocks(root: HtmlElement, method: str) -> Extraction:
     page_chars = len(_norm(_page_root(root).text_content()).strip())
     return Extraction(
         blocks, method, link_chars=link_chars, page_chars=page_chars, extractor="blocks"
+    )
+
+
+def _data_tables(root: HtmlElement) -> list[HtmlElement]:
+    """Tables that hold data (rows and columns of values), not layout or link menus."""
+    found = []
+    for table in root.iter("table"):
+        if any(t.tag == "table" for t in table.iterdescendants()):
+            continue  # a layout table wrapping others
+        rows = [r for r in table.iter("tr") if len([c for c in r if c.tag in ("td", "th")]) >= 2]
+        if len(rows) < TABLE_ROWS:
+            continue
+        text = len(_norm(table.text_content()).strip())
+        links = sum(len(_norm(a.text_content()).strip()) for a in table.iter("a"))
+        if text and links / text < BAD_LINK_DENSITY:
+            found.append(table)
+    return found
+
+
+def with_tables(extraction: Extraction, root: HtmlElement, base_url: str | None) -> Extraction:
+    """A page of data tables (scores, prices, timetables) has no prose to find: when the
+    extraction is nearly empty, add the page's data tables as Markdown tables."""
+    if extraction.word_count > NEARLY_EMPTY or extraction.method == "embedded":
+        return extraction
+    tables = _data_tables(root)
+    if not tables:
+        return extraction
+    added: list[RawBlock] = []
+    for table in tables:
+        extractor = HtmlExtractor(root, base_url)
+        extractor._container = table
+        extractor._flow(table)
+        added += extractor.blocks
+    have = {b.text for b in extraction.blocks}
+    blocks = extraction.blocks + [b for b in added if b.text not in have]
+    if len(blocks) == len(extraction.blocks):
+        return extraction
+    return Extraction(
+        blocks,
+        extraction.method,
+        link_chars=extraction.link_chars,
+        page_chars=extraction.page_chars,
+        extractor=extraction.extractor,
     )
 
 
@@ -228,4 +277,5 @@ __all__ = [
     "reference_text",
     "rescue",
     "segments",
+    "with_tables",
 ]

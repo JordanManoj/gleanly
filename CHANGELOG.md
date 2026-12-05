@@ -6,6 +6,16 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- An FAQ or step list is extracted whole, not only its longest item.
+- Cookie and privacy notices are never taken as the page's content.
+- Pages made of data tables (scores, prices, timetables) with nearly no prose keep their
+  tables instead of coming out empty.
+- Drop-down menu options no longer count as text when choosing the content container.
+  Held-out macro F1 0.903 -> 0.904 (trafilatura 0.910; without Dragnet, whose labels
+  include comments, 0.915 vs 0.912).
+
 ## [0.1.0a6] - 2026-12-05
 
 ### Added

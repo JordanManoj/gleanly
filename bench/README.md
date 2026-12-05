@@ -176,6 +176,31 @@ What changed this round (dev macro F1 over all eight datasets, 0.884 before):
 
 Rejected: rescue up to 300 words (hurt the article set).
 
+## Closing in on trafilatura (2026-12-06)
+
+Tuned on the dev split only; each change kept because dev macro F1 rose or stayed level
+with no dataset worse:
+
+| Change | dev macro |
+| --- | --- |
+| Start (0.1.0a6) | 0.901 |
+| One item of a list (an FAQ answer) is no longer taken for the whole content: when other items of the list also hold text, the list is the container | 0.901 (CETD: one failed page fixed) |
+| Text inside skipped elements (a `<select>`'s options) no longer votes for a container | 0.901 |
+| Cookie and privacy notices ("We use cookies to ...") are never content, in both extractors | 0.901 (Google Trends precision 0.840 -> 0.848) |
+| Pages of data tables (scores, prices) with nearly no prose keep their tables as Markdown | **0.902** (Google Trends 0.782 -> 0.790, CleanEval 0.898 -> 0.901) |
+
+Held-out (test split), all eight datasets:
+
+| | gleanly | gleanly + comments | trafilatura | readability |
+| --- | --- | --- | --- | --- |
+| macro F1 | 0.904 (was 0.903) | 0.908 | 0.910 | 0.900 |
+| macro F1 without Dragnet | **0.915** | 0.909 | 0.912 | 0.914 |
+
+The remaining gap is Dragnet, whose labels include reader comments (trafilatura keeps
+comments by default; gleanly with `include_comments=True` scores 0.901 there against
+trafilatura's 0.895). Comments stay off by default because they cost every dataset whose
+labels leave them out (Zyte, CleanPortalEval, L3S, Readability).
+
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 
 Firecrawl's `/v2/parse` endpoint read the same saved HTML as gleanly (no live-site drift),
