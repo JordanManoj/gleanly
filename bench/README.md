@@ -194,7 +194,7 @@ Held-out (test split), all eight datasets:
 | | gleanly | gleanly + comments | trafilatura | readability |
 | --- | --- | --- | --- | --- |
 | macro F1 | 0.904 (was 0.903) | 0.908 | 0.910 | 0.900 |
-| macro F1 without Dragnet | **0.915** | 0.909 | 0.912 | 0.914 |
+| macro F1 without Dragnet | **0.915** | 0.909 | 0.912 | 0.913 |
 
 The remaining gap is Dragnet, whose labels include reader comments (trafilatura keeps
 comments by default; gleanly with `include_comments=True` scores 0.901 there against
