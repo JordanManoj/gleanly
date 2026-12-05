@@ -39,6 +39,7 @@ SKIP_TAGS = {
     "button", "select", "input", "textarea", "canvas", "dialog", "object", "embed",
     "head", "title", "meta", "link", "math",
 }  # fmt: skip
+FULL_PAGE_TAGS = {"nav", "aside"}  # skipped as boilerplate, kept by full_page
 SKIP_ROLES = {"navigation", "contentinfo", "complementary", "search", "dialog", "alertdialog",
               "menu", "menubar", "toolbar", "banner"}  # fmt: skip
 BOILERPLATE_WORDS = {
@@ -151,7 +152,9 @@ class HtmlExtractor:
         *,
         path_prefix: str = "",
         kind: str = "html",
+        full_page: bool = False,
     ) -> None:
+        self.full_page = full_page
         self.root = root
         self.tree = root.getroottree()
         self.base_url = base_url
@@ -176,6 +179,13 @@ class HtmlExtractor:
         body = self.root.find("body")
         if body is None:
             body = self.root
+        if self.full_page:  # everything a reader sees: menus, sidebars, footers too
+            self._container = body
+            self._flow(body)
+            page_chars = len(_norm(self._visible_text(body, skip=False)).strip())
+            return Extraction(
+                self.blocks, method, link_chars=self.link_chars, page_chars=page_chars
+            )
         container = self._choose_container(body)
         self._container = container
         self._flow(container)
@@ -232,10 +242,18 @@ class HtmlExtractor:
     # --------------------------------------------------------------- skipping
     def _is_skipped(self, el: HtmlElement) -> bool:
         tag = el.tag
-        if tag in SKIP_TAGS:
+        if tag in SKIP_TAGS and not (self.full_page and tag in FULL_PAGE_TAGS):
             return True
         if el is self._container:
             return False
+        if self.full_page:  # only what a reader cannot see
+            style = (el.get("style") or "").replace(" ", "").lower()
+            return (
+                el.get("hidden") is not None
+                or el.get("aria-hidden") == "true"
+                or "display:none" in style
+                or "visibility:hidden" in style
+            )
         if self._keep_roots and el is not self._lca:
             parent = el.getparent()
             on_path = el in self._keep_roots or el in self._keep_path
@@ -760,8 +778,13 @@ def extract_html(
     *,
     method: str = "http",
     include_comments: bool = False,
+    full_page: bool = False,
 ) -> Extraction:
-    return HtmlExtractor(root, base_url).extract(method, include_comments=include_comments)
+    """Main content as Markdown blocks; ``full_page`` keeps every visible part of the
+    page (navigation, sidebars, footer) instead."""
+    return HtmlExtractor(root, base_url, full_page=full_page).extract(
+        method, include_comments=include_comments and not full_page
+    )
 
 
 def extract_fragment(

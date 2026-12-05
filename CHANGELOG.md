@@ -6,6 +6,20 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `crawl()` / `acrawl()` / `aiter_crawl()` and `gleanly crawl`: load many pages of a site,
+  following links and its sitemaps (index files and gzip included), within the start URL's
+  section by default (`entire_site`, `include_subdomains`, `include`/`exclude` regexes,
+  `limit`, `max_depth`). Output as Documents, a folder of Markdown files with
+  `index.jsonl`, or JSON lines. robots.txt is checked for every URL before it counts toward
+  the limit; failed pages are listed with their reason.
+- `map_site()` / `amap()` and `gleanly map`: list a site's pages from its sitemaps and the
+  start page's links, robots.txt-allowed only, with an optional word filter.
+- `Document.links`: the page's absolute http(s) links, deduplicated, in page order.
+- `only_main_content=False` (`--full-page`): the whole visible page, navigation, sidebars and
+  footer included.
+
 ## [0.1.0a5] - 2026-11-30
 
 ### Changed

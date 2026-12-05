@@ -243,7 +243,44 @@ class Document(_Model):
     quality: QualityReport
     compliance: ComplianceInfo = Field(default_factory=ComplianceInfo)
     fetch_trace: FetchTrace = Field(default_factory=FetchTrace)
+    links: list[str] = Field(
+        default_factory=list,
+        description="Absolute http(s) links on the page (whole page, not only the main "
+        "content), without #fragments, deduplicated, in page order. Empty for non-HTML.",
+    )
     fetched_at: datetime = Field(default_factory=_now)
+
+
+# ----------------------------------------------------------------------------- crawl
+class MapResult(_Model):
+    """The pages of a site that gleanly may fetch, without their content."""
+
+    url: str = Field(description="The site or section that was mapped.")
+    urls: list[str] = Field(default_factory=list)
+    sources: dict[str, int] = Field(
+        default_factory=dict,
+        description="How many URLs each source gave: sitemap, links (start page).",
+    )
+    skipped_by_robots: int = Field(
+        default=0, description="URLs left out because robots.txt disallows."
+    )
+    warnings: list[str] = Field(default_factory=list)
+
+
+class CrawlFailure(_Model):
+    url: str
+    reason: str
+
+
+class CrawlResult(_Model):
+    """Every page of a crawl, each a full Document (quality, compliance, provenance)."""
+
+    url: str = Field(description="Where the crawl started.")
+    documents: list[Document] = Field(default_factory=list)
+    failed: list[CrawlFailure] = Field(default_factory=list)
+    skipped_by_robots: int = 0
+    discovered: int = Field(default=0, description="In-scope URLs found (fetched or not).")
+    warnings: list[str] = Field(default_factory=list)
 
 
 # ----------------------------------------------------------------------------- search

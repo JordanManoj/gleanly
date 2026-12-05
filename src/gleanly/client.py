@@ -17,6 +17,7 @@ from gleanly.clean.blocks import rescue
 from gleanly.clean.comments import with_comments
 from gleanly.clean.finish import finish_html
 from gleanly.clean.html import Extraction, RawBlock, extract_html, markdown_to_plain, parse_html
+from gleanly.clean.links import page_links
 from gleanly.clean.metadata import extract_metadata, iter_json_ld
 from gleanly.compliance import aitxt, tdmrep
 from gleanly.compliance.assess import assess, detect_noai
@@ -32,7 +33,13 @@ from gleanly.errors import (
 from gleanly.fetch import router
 from gleanly.fetch.browser import render_page
 from gleanly.fetch.embedded import extract_embedded
-from gleanly.fetch.http import build_client, explain_status, http_get, origin_of
+from gleanly.fetch.http import (
+    HttpResponse,
+    build_client,
+    explain_status,
+    http_get,
+    origin_of,
+)
 from gleanly.fetch.ratelimit import DomainRateLimiter
 from gleanly.fetch.robots import RobotsCache, RobotsVerdict
 from gleanly.models import (
@@ -179,6 +186,30 @@ class Client:
     ) -> None:
         await self.aclose()
 
+    # ------------------------------------------------------- site files (crawl)
+    async def robots_allows(self, url: str) -> bool:
+        """May this client fetch ``url``? Always True when robots.txt is not respected."""
+        if not self.options.respect_robots:
+            return True
+        return (await self._robots.check(url)).allowed is not False
+
+    async def sitemaps(self, url: str) -> list[str]:
+        """Sitemaps listed in robots.txt of ``url``'s site."""
+        return await self._robots.sitemaps(url)
+
+    async def fetch_raw(self, url: str, *, max_bytes: int | None = None) -> HttpResponse | None:
+        """GET ``url`` politely (robots.txt and the per-host delay honoured), without
+        extraction: for sitemaps and link discovery. None when not allowed or failed."""
+        if not await self.robots_allows(url):
+            return None
+        verdict = await self._robots.check(url)
+        await self._limiter.wait(urlsplit(url).netloc.lower(), verdict.crawl_delay)
+        try:
+            resp = await http_get(self._http, url, max_bytes=max_bytes or self.options.max_bytes)
+        except httpx.HTTPError:
+            return None
+        return resp if 200 <= resp.status_code < 300 else None
+
     # ----------------------------------------------------------------- entry
     async def aload(self, source: Source) -> Document:
         if isinstance(source, os.PathLike):
@@ -258,6 +289,7 @@ class Client:
             license_info=license_info,
             check_root=root,
             local=True,
+            links=page_links(root, None) if root is not None else None,
         )
 
     # ------------------------------------------------------------------- web
@@ -425,7 +457,11 @@ class Client:
             else:
                 r_root = parse_html(page.html)
                 rendered = extract_html(
-                    r_root, page.url, method="browser", include_comments=o.include_comments
+                    r_root,
+                    page.url,
+                    method="browser",
+                    include_comments=o.include_comments,
+                    full_page=not o.only_main_content,
                 )
                 use = o.browser == "always" or router.better(rendered, extraction)
                 trace.steps.append(
@@ -470,6 +506,7 @@ class Client:
             truncated=resp.truncated,
             js_suspect=js_suspect,
             check_root=final_root,
+            links=page_links(final_root, resp.url),
         )
 
     def _pdf_document(
@@ -701,6 +738,9 @@ class Client:
         the block classifier, gives at least as much text, the visible page wins.
         """
         o = self.options
+        if not o.only_main_content:
+            whole = extract_html(root, base, method=method, full_page=True)
+            return whole, router.looks_js_rendered(root, whole)
         first = extract_html(root, base, method=method, include_comments=o.include_comments)
         js_suspect = router.looks_js_rendered(root, first)
         extraction = self._try_embedded(root, url, first, trace, js_suspect)
@@ -786,6 +826,7 @@ class Client:
         score_factor: float = 1.0,
         ocr_confidence: float | None = None,
         confidence_override: tuple[float, float | None, float | None] | None = None,
+        links: list[str] | None = None,
     ) -> Document:
         check = cross_check(extraction, check_root)
         if confidence_override is not None:  # e.g. PDF text layer checked against OCR
@@ -827,4 +868,5 @@ class Client:
             quality=quality,
             compliance=compliance,
             fetch_trace=trace,
+            links=links or [],
         )

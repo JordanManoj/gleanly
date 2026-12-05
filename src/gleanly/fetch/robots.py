@@ -89,6 +89,11 @@ class RobotsCache:
             self._files[origin] = rf
             return rf
 
+    async def sitemaps(self, url: str) -> list[str]:
+        """Sitemap URLs that the site's robots.txt lists (may be empty)."""
+        rf = await self._get(origin_of(url))
+        return list(rf.parser.sitemaps) if rf.parser is not None else []
+
     async def check(self, url: str) -> RobotsVerdict:
         rf = await self._get(origin_of(url))
         if rf.mode == "allow_all":

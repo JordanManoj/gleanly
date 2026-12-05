@@ -77,6 +77,34 @@ What gleanly adds on top of plain PDF text extraction and Tesseract:
   16.1% for plain Tesseract, mostly by fixing shadows, faint print and phone photos
   ([bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md)).
 
+## Whole sites: crawl and map
+
+```python
+from gleanly import crawl, map_site
+
+site = crawl("https://docs.example.com/guide/", limit=50, max_depth=3)
+for doc in site.documents:          # every page is a full Document
+    print(doc.url, doc.quality.score, doc.compliance.ai_use)
+print(site.failed)                  # pages that could not be loaded, with the reason
+
+urls = map_site("https://docs.example.com").urls  # list pages without loading them
+```
+
+```bash
+gleanly crawl https://docs.example.com/guide/ -n 50 -o guide/     # one .md per page + index.jsonl
+gleanly crawl https://docs.example.com/ --entire-site -o site.jsonl  # one Document per line
+gleanly map https://docs.example.com --search install
+gleanly load https://example.com --full-page    # whole page: menus, sidebars, footer too
+```
+
+A crawl follows links and the site's sitemaps (`sitemap="include"`, `"skip"` or `"only"`),
+stays inside the start URL's section unless `entire_site=True` (`include_subdomains=True`
+for `blog.`-style hosts), and takes `include`/`exclude` path regexes. `aiter_crawl()`
+yields pages as they arrive. robots.txt is honoured for every URL and requests to a host
+are spaced by the per-host delay (and the site's `Crawl-delay`); pages that fail are
+listed with their reason. Every `Document` now also has `links` (the page's absolute
+links), and `only_main_content=False` (`--full-page`) keeps the whole visible page.
+
 ## Search
 
 ```python
@@ -118,7 +146,8 @@ Phases 1 (web pages) and 2 (PDFs and OCR) are done; Phase 3 (search) is in progr
 | Native PDFs (`gleanly[pdf]`): headings, lists, page + bounding-box provenance, running headers removed | Done (v0) |
 | OCR for images and scanned PDF pages (`gleanly[ocr]`, glyphly; Tesseract optional): columns and tables in reading order, 20 languages, OCR confidence in the trust score | Done (v0) |
 | `search()` with reranking and cross-source agreement | Phase 3 |
-| Archive fallbacks, crawling, server mode, benchmark | Phase 4 |
+| Crawl (links + sitemaps, scope, depth, include/exclude), map, full-page mode, page links | Done (v0) |
+| Archive fallbacks, server mode, benchmark against Firecrawl | Phase 4 |
 
 ## Ethics by design
 

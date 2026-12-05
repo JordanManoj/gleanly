@@ -34,6 +34,11 @@ class LoadOptions(BaseModel):
     )
     max_bytes: int = Field(default=15_000_000, gt=0, description="Response size cap.")
     max_redirects: int = Field(default=10, ge=0)
+    only_main_content: bool = Field(
+        default=True,
+        description="True: the page's main content only (article, docs body, product). "
+        "False: every visible part of the page, menus, sidebars and footer included.",
+    )
     include_comments: bool = Field(
         default=False,
         description="Append reader comments after the main content (blocks get "
