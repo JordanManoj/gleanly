@@ -16,6 +16,9 @@ All notable changes to gleanly are listed here. The format follows
   the limit; failed pages are listed with their reason.
 - `map_site()` / `amap()` and `gleanly map`: list a site's pages from its sitemaps and the
   start page's links, robots.txt-allowed only, with an optional word filter.
+- Agent skill (`skills/gleanly/SKILL.md`, also inside the package): `gleanly skill DIR`
+  installs it into an agent's skills folder. A test checks that every command it shows
+  parses with the real command line.
 - `Document.links`: the page's absolute http(s) links, deduplicated, in page order.
 - `only_main_content=False` (`--full-page`): the whole visible page, navigation, sidebars and
   footer included.

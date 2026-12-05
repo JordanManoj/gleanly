@@ -105,6 +105,21 @@ are spaced by the per-host delay (and the site's `Crawl-delay`); pages that fail
 listed with their reason. Every `Document` now also has `links` (the page's absolute
 links), and `only_main_content=False` (`--full-page`) keeps the whole visible page.
 
+## Use it from an AI agent (skill)
+
+gleanly ships an agent skill ([skills/gleanly/SKILL.md](skills/gleanly/SKILL.md)) in the
+open Agent Skills format: it tells a coding or research agent when to use gleanly and how
+(load, crawl, map, search, OCR), how to read the trust score and AI-use verdict, and what
+to do when a site refuses. Install it into your agent's skills folder:
+
+```bash
+pip install "gleanly[pdf,ocr]"
+gleanly skill ~/.agents/skills      # writes ~/.agents/skills/gleanly/SKILL.md
+gleanly skill                       # or print it, to paste wherever your agent reads skills
+```
+
+The agent then runs gleanly on your machine: no API key, no per-page cost.
+
 ## Search
 
 ```python

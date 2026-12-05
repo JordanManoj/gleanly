@@ -120,6 +120,16 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     polite(c)
 
+    k = sub.add_parser(
+        "skill", help="Install the gleanly agent skill (SKILL.md) for AI coding agents."
+    )
+    k.add_argument(
+        "dir",
+        nargs="?",
+        help="Your agent's skills folder; the skill goes to DIR/gleanly/SKILL.md. "
+        "Without it, SKILL.md is printed.",
+    )
+
     s = sub.add_parser("search", help="Search the web; every result is fetched and scored.")
     s.add_argument("query")
     s.add_argument("-n", "--max-results", type=int, default=5)
@@ -311,6 +321,18 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "search":
         return _run_search(args)
+    if args.command == "skill":
+        from importlib.resources import files
+
+        text = files("gleanly").joinpath("skill/SKILL.md").read_text(encoding="utf-8")
+        if not args.dir:
+            sys.stdout.write(text)
+            return 0
+        target = Path(args.dir).expanduser() / "gleanly" / "SKILL.md"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        print(f"gleanly skill installed: {target}", file=sys.stderr)
+        return 0
     if args.command == "map":
         return _run_map(args)
     if args.command == "crawl":
