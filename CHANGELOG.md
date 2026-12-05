@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a6] - 2026-12-05
+
 ### Added
 
 - `crawl()` / `acrawl()` / `aiter_crawl()` and `gleanly crawl`: load many pages of a site,
@@ -22,6 +24,15 @@ All notable changes to gleanly are listed here. The format follows
 - `Document.links`: the page's absolute http(s) links, deduplicated, in page order.
 - `only_main_content=False` (`--full-page`): the whole visible page, navigation, sidebars and
   footer included.
+
+### Changed
+
+- OCR needs glyphly 0.2.0a11 or later: Hebrew (own line model), Kannada and Bengali line
+  models, and two-column scans read in order when a page number or glued lines cross the
+  gutter. On real scans in 34 languages glyphly beats Tesseract in 17, Tesseract wins 7,
+  10 are even.
+- Text extraction compared with Firecrawl on the same labelled pages (89 held-out pages,
+  8 datasets): gleanly 0.921 text F1, Firecrawl 0.733 (`bench/firecrawl.py`).
 
 ## [0.1.0a5] - 2026-11-30
 
