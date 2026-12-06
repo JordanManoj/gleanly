@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gleanly: clean, trustworthy text for AI</title>
+<style>
+  :root {
+    --bg: #0d1526; --panel: #15203a; --line: #26344f; --text: #e6ecf5; --muted: #9aa8bf;
+    --accent: #34d3b4; --accent2: #7aa7ff; --warn: #f2a541; --bad: #e46b6b;
+    --mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #050a14; color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  .deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0; margin: auto; width: 1280px; height: 720px;
+    padding: 64px 80px; background: radial-gradient(1200px 600px at 85% -10%, #1b2c52 0%, var(--bg) 55%);
+    display: flex; flex-direction: column; gap: 22px;
+    opacity: 0; transform: translateX(40px) scale(.98); pointer-events: none;
+    transition: opacity .45s ease, transform .45s ease;
+    transform-origin: center; border-radius: 6px;
+  }
+  .slide.active { opacity: 1; transform: none; pointer-events: auto; }
+  .slide.past { transform: translateX(-40px) scale(.98); }
+  .slide .reveal > * { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .slide.active .reveal > * { opacity: 1; transform: none; }
+  .slide.active .reveal > *:nth-child(2) { transition-delay: .08s; }
+  .slide.active .reveal > *:nth-child(3) { transition-delay: .16s; }
+  .slide.active .reveal > *:nth-child(4) { transition-delay: .24s; }
+  .slide.active .reveal > *:nth-child(5) { transition-delay: .32s; }
+  .slide.active .reveal > *:nth-child(6) { transition-delay: .40s; }
+  .kicker { color: var(--accent); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; }
+  h1 { font-size: 64px; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: 42px; margin: 0; letter-spacing: -.01em; }
+  p, li { font-size: 22px; line-height: 1.45; color: var(--text); }
+  .muted { color: var(--muted); }
+  .small { font-size: 16px; }
+  ul { margin: 0; padding-left: 26px; } li { margin: 6px 0; }
+  code, pre { font-family: var(--mono); }
+  pre { margin: 0; background: #0a1020; border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 22px; font-size: 18px; line-height: 1.5; color: #cfe3ff; white-space: pre; }
+  .c { color: #6f84a8; } .k { color: var(--accent); } .s { color: #ffd38a; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
+  .card p { margin: 0; font-size: 18px; color: var(--muted); }
+  .big { font-size: 92px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .bars { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .bar { display: grid; grid-template-columns: 190px 1fr 80px; align-items: center; gap: 14px; font-size: 20px; }
+  .track { height: 30px; background: #0a1020; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 5px; transition: width 1.1s cubic-bezier(.2,.8,.2,1) .25s; }
+  .slide.active .fill { width: var(--w); }
+  .fill.us { background: linear-gradient(90deg, #1fae93, var(--accent)); }
+  .fill.them { background: linear-gradient(90deg, #b9791f, var(--warn)); }
+  .fill.other { background: #4b5d80; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  td.win { color: var(--accent); font-weight: 700; }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #10314a;
+    color: #9fe7d8; font-size: 16px; margin: 3px 6px 3px 0; border: 1px solid #1f5a73; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 28px; display: flex;
+    justify-content: space-between; color: #5f6f8d; font-size: 14px; }
+  .hello { font-size: 30px; color: var(--muted); }
+  .hello span { margin-right: 18px; }
+  .nav { position: fixed; right: 18px; bottom: 14px; color: #5f6f8d; font-size: 13px; z-index: 5; }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: var(--bg); }
+    .deck { width: auto; height: auto; overflow: visible; }
+    .slide { position: relative; opacity: 1 !important; transform: none !important;
+      page-break-after: always; break-after: page; border-radius: 0; }
+    .slide .reveal > * { opacity: 1 !important; transform: none !important; }
+    .fill { width: var(--w) !important; transition: none; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide">
+  <div class="reveal" style="display:flex;flex-direction:column;gap:22px;margin-top:40px">
+    <div class="hello"><span>Hello</span><span>Bonjour</span><span>Hola</span><span>Привет</span><span>नमस्ते</span><span>مرحبا</span><span>שלום</span><span>你好</span></div>
+    <div class="kicker">Free and open source &middot; Apache-2.0</div>
+    <h1>gleanly<br><span style="color:var(--accent)">clean, trustworthy text for AI</span></h1>
+    <p class="muted" style="max-width:900px">From any web page, whole website, PDF or scan, in many languages, with a trust score, an AI-use check and the source of every block.</p>
+    <pre style="width:520px"><span class="c">$</span> pip install gleanly</pre>
+  </div>
+  <div class="foot"><span>Jordan Manoj</span><span>github.com/JordanManoj/gleanly</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>AI needs text. Getting good text is hard.</h2>
+  <div class="grid2 reveal" style="margin-top:10px">
+    <div class="card"><h3>Clutter</h3><p>Scrapers return menus, cookie banners, ads and footers with the article.</p></div>
+    <div class="card"><h3>Trust</h3><p>Nothing tells you whether the text was extracted well or half lost.</p></div>
+    <div class="card"><h3>Permission</h3><p>Is this page allowed for AI training? robots.txt, opt-outs and licenses are scattered.</p></div>
+    <div class="card"><h3>Scans and languages</h3><p>PDFs and scanned books need OCR, and most tools read only a few scripts well.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">What gleanly does</div>
+  <h2>One package, four commands</h2>
+  <div class="grid2" style="margin-top:6px">
+    <pre><span class="k">gleanly load</span>  <span class="s">https://example.com/article</span>
+<span class="k">gleanly load</span>  <span class="s">report.pdf</span>   <span class="c"># or scan.jpg</span>
+<span class="k">gleanly crawl</span> <span class="s">https://docs.site/guide/</span> -o guide/
+<span class="k">gleanly map</span>   <span class="s">https://docs.site</span>
+<span class="k">gleanly search</span> <span class="s">"tide pool animals"</span></pre>
+    <ul class="reveal">
+      <li><b>load</b>: one page, PDF or image to clean Markdown</li>
+      <li><b>crawl</b>: a whole site or docs section, links and sitemaps</li>
+      <li><b>map</b>: list a site's pages</li>
+      <li><b>search</b>: web search, every hit fetched and scored</li>
+      <li class="muted">Runs on your machine: no API key, no Docker, no per-page cost</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">What makes it different</div>
+  <h2>Every document carries its evidence</h2>
+  <div class="grid2">
+    <pre><span class="k">from</span> gleanly <span class="k">import</span> load
+
+doc = load(<span class="s">"https://example.com/article"</span>)
+doc.markdown              <span class="c"># clean Markdown</span>
+doc.quality.score         <span class="c"># 0..1 trust score</span>
+doc.compliance.ai_use     <span class="c"># allowed / disallowed / unclear</span>
+doc.compliance.evidence   <span class="c"># why</span>
+doc.blocks[0].provenance  <span class="c"># URL + DOM path, or</span>
+                          <span class="c"># PDF page + box</span></pre>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:16px">
+      <div class="card"><h3>Trust score</h3><p>Comparable across web pages, PDFs and OCR; independent checks cross-examine each other.</p></div>
+      <div class="card"><h3>AI-use check</h3><p>robots.txt, TDMRep, ai.txt, noai tags, license and personal-data flags, with evidence.</p></div>
+      <div class="card"><h3>Provenance</h3><p>Every block maps back to where it came from, so answers can cite exactly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Accuracy &middot; against Firecrawl</div>
+  <h2>More of the article, far less clutter</h2>
+  <p class="muted small" style="margin:0">Same saved, human-labelled pages for both tools (89 held-out pages, 8 public datasets), main content only, text F1 (higher is better).</p>
+  <div class="bars">
+    <div class="bar"><span>gleanly</span><div class="track"><div class="fill us" style="--w:92.1%"></div></div><b style="color:var(--accent)">0.921</b></div>
+    <div class="bar"><span>Firecrawl</span><div class="track"><div class="fill them" style="--w:73.3%"></div></div><b style="color:var(--warn)">0.733</b></div>
+  </div>
+  <div class="grid3 reveal" style="margin-top:12px">
+    <div class="card"><h3>0.95 vs 0.64</h3><p>Precision: a third of Firecrawl's output was not the article (menus, ads, footers).</p></div>
+    <div class="card"><h3>4 vs 10</h3><p>Pages badly failed (F1 below 0.5) out of 89.</p></div>
+    <div class="card"><h3>Reproducible</h3><p><code>python -m bench.firecrawl</code>; answers cached, limits documented.</p></div>
+  </div>
+  <p class="muted small" style="margin:0">Not measured here: Firecrawl's JavaScript rendering and proxies.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Accuracy &middot; against the best open extractors</div>
+  <h2>About 1,300 held-out pages, 8 datasets</h2>
+  <div class="bars">
+    <div class="bar"><span>trafilatura</span><div class="track"><div class="fill other" style="--w:91.0%"></div></div><b>0.910</b></div>
+    <div class="bar"><span>gleanly</span><div class="track"><div class="fill us" style="--w:90.4%"></div></div><b style="color:var(--accent)">0.904</b></div>
+    <div class="bar"><span>readability</span><div class="track"><div class="fill other" style="--w:90.0%"></div></div><b>0.900</b></div>
+  </div>
+  <div class="grid2 reveal" style="margin-top:14px">
+    <div class="card"><h3>Without Dragnet: gleanly leads</h3><p>0.915 vs trafilatura 0.912. Dragnet's labels count reader comments as content; with <code>--comments</code> gleanly scores 0.901 there (trafilatura 0.895).</p></div>
+    <div class="card"><h3>Tuned honestly</h3><p>Every change is tuned on dev pages and kept only if it helps; these numbers are on pages never used for tuning.</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Built-in OCR &middot; glyphly</div>
+  <h2>Scans in 34 languages, nothing to install</h2>
+  <div class="grid2">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px">
+      <div><span class="big" style="color:var(--accent)">17</span> <span style="font-size:26px">languages better than Tesseract</span></div>
+      <div style="font-size:22px" class="muted">7 where Tesseract wins, 10 even, on real scanned book pages. Mean error 14.4% vs 18.6%, with no language named to glyphly.</div>
+      <div><span class="pill">Arabic</span><span class="pill">Persian</span><span class="pill">Punjabi</span><span class="pill">Gujarati</span><span class="pill">Bengali</span><span class="pill">Kannada</span><span class="pill">Hebrew</span></div>
+      <div class="muted small">Our own print-trained models, trained on a free cloud GPU.</div>
+    </div>
+    <table>
+      <tr><th>Median character error</th><th>glyphly</th><th>Tesseract</th></tr>
+      <tr><td>Hebrew</td><td class="win">23%</td><td>61%</td></tr>
+      <tr><td>Chinese</td><td class="win">3.2%</td><td>20%</td></tr>
+      <tr><td>Polish</td><td class="win">2.7%</td><td>17%</td></tr>
+      <tr><td>Ukrainian</td><td class="win">8.4%</td><td>19%</td></tr>
+      <tr><td>Korean</td><td class="win">56%</td><td>92%</td></tr>
+      <tr><td>German (Fraktur)</td><td class="win">14%</td><td>16%</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Whole sites</div>
+  <h2>Crawl a site the polite way</h2>
+  <div class="grid2">
+    <pre><span class="k">from</span> gleanly <span class="k">import</span> crawl
+
+site = crawl(<span class="s">"https://docs.site/guide/"</span>,
+             limit=50, max_depth=3)
+<span class="k">for</span> doc <span class="k">in</span> site.documents:
+    print(doc.url, doc.quality.score)
+site.failed   <span class="c"># each with its reason</span></pre>
+    <ul class="reveal">
+      <li>Follows links and sitemaps, stays in the section you choose</li>
+      <li>Include and exclude patterns, page and depth limits</li>
+      <li>Folder of Markdown files with an index, or JSON lines</li>
+      <li>Full-page mode and every page's links, like Firecrawl</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Ethics by design</div>
+  <h2>Honest fetching only</h2>
+  <div class="grid3 reveal">
+    <div class="card"><h3>Says who it is</h3><p>An honest User-Agent with a contact URL; no fake browsers.</p></div>
+    <div class="card"><h3>Asks first</h3><p>robots.txt by default, per-site rate limits, the site's crawl delay.</p></div>
+    <div class="card"><h3>No evasion</h3><p>No CAPTCHA solving, no proxy rotation; blocks are reported with the reason.</p></div>
+  </div>
+  <p class="muted">Blocked pages are planned to fall back to legitimate routes: web archives, RSS, sitemaps and official APIs.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">For AI agents</div>
+  <h2>An agent skill in one command</h2>
+  <div class="grid2">
+    <pre><span class="c">$</span> pip install <span class="s">"gleanly[pdf,ocr]"</span>
+<span class="c">$</span> gleanly skill ~/.agents/skills</pre>
+    <ul class="reveal">
+      <li>Tells a coding or research agent when to use gleanly, and how</li>
+      <li>How to read the trust score and the AI-use verdict</li>
+      <li>What to do when a site refuses: report it, never evade</li>
+      <li>Tested: every command it shows parses with the real CLI</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">What's next</div>
+  <h2>The roadmap</h2>
+  <div class="grid2 reveal">
+    <div class="card"><h3>gleanly</h3><p>MCP server and a Firecrawl-compatible API server; screenshots; JSON extraction with a schema; page actions; batch jobs; change tracking; Office files; archive fallbacks.</p></div>
+    <div class="card"><h3>glyphly</h3><p>Marathi model; retrained Bengali, Punjabi and Gujarati; Vietnamese accents; Georgian, Armenian, Sinhala; comparisons with PaddleOCR and EasyOCR; speed.</p></div>
+  </div>
+  <p class="muted">Alpha software: measured, honest about its limits, improving every week.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="reveal" style="display:flex;flex-direction:column;gap:24px;margin-top:70px">
+    <div class="kicker">Try it</div>
+    <h1>pip install gleanly</h1>
+    <p style="font-size:26px">github.com/JordanManoj/gleanly<br>github.com/JordanManoj/glyphly</p>
+    <p class="muted">Free and open source under Apache-2.0. Feedback and bug reports are very welcome.</p>
+  </div>
+  <div class="foot"><span>Jordan Manoj</span><span>pypi.org/project/gleanly</span></div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const nav = document.getElementById("nav");
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    slides.forEach(el => el.style.transform = el.classList.contains("active") ? `scale(${s})` : "");
+    slides.forEach(el => el.style.setProperty("--s", s));
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => {
+      el.classList.toggle("active", k === i);
+      el.classList.toggle("past", k < i);
+    });
+    nav.textContent = `${i + 1} / ${slides.length}  ·  ← → to move`;
+    history.replaceState(null, "", "#" + (i + 1));
+    fit();
+  }
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) show(i + 1);
+    if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1);
+    if (e.key === "Home") show(0);
+    if (e.key === "End") show(slides.length - 1);
+  });
+  addEventListener("click", e => show(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+  addEventListener("resize", fit);
+  show(i);
+</script>
+</body>
+</html>

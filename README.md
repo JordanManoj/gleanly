@@ -16,6 +16,9 @@ pip install gleanly              # core
 pip install "gleanly[pdf,ocr]"   # + PDFs and OCR (nothing else to install)
 ```
 
+**Slides:** [gleanly in 12 slides (PDF)](docs/slides/gleanly-slides.pdf), or open
+[docs/slides/index.html](docs/slides/index.html) in a browser for the animated version.
+
 > **Alpha:** the API may still change between 0.x releases (see the
 > [versioning policy](https://github.com/JordanManoj/gleanly/blob/main/docs/versioning.md)).
 > Feedback and bug reports are very welcome.
