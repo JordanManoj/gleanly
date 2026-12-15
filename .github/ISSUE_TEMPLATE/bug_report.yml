@@ -1,0 +1,38 @@
+name: Bug report
+description: Something gives a wrong result, crashes or fails to install
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The command or a few lines of Python, and the URL or file (if public). Say if the page needs a login or JavaScript.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: gleanly version
+      description: "`python -c \"import gleanly; print(gleanly.__version__)\"`"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Python version and operating system
+      placeholder: Python 3.12, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Error output, screenshots, a sample file you are allowed to share.
