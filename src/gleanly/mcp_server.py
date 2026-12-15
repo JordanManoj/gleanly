@@ -98,7 +98,7 @@ def document_json(doc: Document, *, max_chars: int, include_blocks: bool = False
     if include_blocks:
         out["blocks"] = [
             {
-                "type": str(b.type),
+                "type": b.type.value,
                 "text": b.text,
                 "provenance": b.provenance.model_dump(mode="json", exclude_none=True),
             }

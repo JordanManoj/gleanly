@@ -181,6 +181,26 @@ All four are read-only. robots.txt is always respected (the server has no switch
 ignore it), only http(s) URLs are fetched, local files only inside `--allow-dir` folders,
 and answers are size-capped so one page cannot flood the assistant's context.
 
+## LangChain
+
+```bash
+pip install "gleanly[langchain,pdf,ocr]"
+```
+
+```python
+from gleanly.integrations.langchain import GleanlyCrawlLoader, GleanlyLoader
+
+docs = GleanlyLoader(["https://example.com/article", "report.pdf"]).load()
+docs = GleanlyCrawlLoader("https://docs.example.com/guide/", limit=30).load()
+docs = GleanlyLoader(url, mode="blocks", min_quality=0.6, skip_disallowed=True).load()
+```
+
+Every LangChain `Document` carries flat metadata your vector store can filter on:
+`source`, `title`, `language`, `quality_score`, `ai_use`, `license`. `mode="blocks"`
+gives one Document per heading, paragraph, table or list, with its source location
+(`dom_path`, or `page` + `bbox` for PDFs and scans). `min_quality` and `skip_disallowed`
+keep weak or opted-out pages out of your index. Async: `aload()` / `alazy_load()`.
+
 ## Use it from an AI agent (skill)
 
 gleanly ships an agent skill ([skills/gleanly/SKILL.md](skills/gleanly/SKILL.md)) in the

@@ -35,6 +35,11 @@ typing-extensions (PSF-2.0), **certifi (MPL-2.0)**.
 | `mcp` | cryptography (via pyjwt), python-multipart (transitive) | Apache-2.0 OR BSD-3-Clause, Apache-2.0 |
 | `mcp` | cffi (transitive) | MIT-0 |
 | `mcp` | pywin32 (Windows only, transitive) | PSF-2.0 |
+| `langchain` | [langchain-core](https://github.com/langchain-ai/langchain) | MIT |
+| `langchain` | langsmith, langchain-protocol, pyyaml, truststore, sniffio (transitive) | MIT (sniffio: MIT OR Apache-2.0) |
+| `langchain` | jsonpatch, jsonpointer, httpx2, httpcore2, websockets, zstandard, uuid-utils, xxhash (transitive) | BSD-3-Clause (xxhash: BSD-2-Clause) |
+| `langchain` | tenacity, distro, requests-toolbelt (transitive) | Apache-2.0 |
+| `langchain` | meteorjson (transitive, via langsmith) | MPL-2.0 AND (Apache-2.0 OR MIT); used unmodified as a separate package, like certifi below |
 
 The [Tesseract](https://github.com/tesseract-ocr/tesseract) program (Apache-2.0) is
 optional: with `ocr_engine="tesseract"` (or when glyphly is missing) gleanly calls it

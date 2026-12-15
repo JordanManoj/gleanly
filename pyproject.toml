@@ -45,6 +45,8 @@ pdf = ["pypdfium2>=4.30,<6"]
 ocr = ["glyphly>=0.2.0a11,<0.3", "pypdfium2>=4.30,<6", "pillow>=10.0,<14"]
 # MCP server for AI assistants: `gleanly mcp` (official MCP Python SDK, MIT).
 mcp = ["mcp>=1.10,<2"]
+# LangChain document loaders: gleanly.integrations.langchain (langchain-core, MIT).
+langchain = ["langchain-core>=0.3,<2"]
 # search and llm extras arrive with their phases (see docs/roadmap.md).
 
 [project.scripts]
@@ -65,6 +67,7 @@ dev = [
     "ruff>=0.6",
     "pyright>=1.1.380",
     "mcp>=1.10,<2",
+    "langchain-core>=0.3,<2",
 ]
 # Baseline extractors for bench/ only. Never shipped with the package.
 bench = [

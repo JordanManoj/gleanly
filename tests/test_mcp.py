@@ -64,6 +64,7 @@ async def test_load_returns_markdown_quality_and_compliance(mock_http: respx.Moc
     assert doc["truncated"] is False
     assert doc["blocks"]
     assert doc["blocks"][0]["provenance"]["source"] == PAGE
+    assert doc["blocks"][0]["type"] == "heading"
 
 
 async def test_load_caps_the_markdown(mock_http: respx.MockRouter) -> None:

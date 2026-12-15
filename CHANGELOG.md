@@ -6,6 +6,18 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- LangChain loaders: `pip install "gleanly[langchain]"`, then
+  `gleanly.integrations.langchain.GleanlyLoader` (URLs and files) and `GleanlyCrawlLoader`
+  (a site section). Flat trust metadata on every Document (`quality_score`, `ai_use`,
+  ...), `mode="blocks"` with source locations, `min_quality` and `skip_disallowed`.
+- MCP Registry listing (`server.json`).
+
+### Fixed
+
+- MCP server: block types are plain names (`heading`), not `BlockType.HEADING`.
+
 ## [0.1.0a7] - 2026-12-15
 
 ### Added
