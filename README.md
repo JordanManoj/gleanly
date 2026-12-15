@@ -16,6 +16,27 @@ pip install gleanly              # core
 pip install "gleanly[pdf,ocr]"   # + PDFs and OCR (nothing else to install)
 ```
 
+## How it compares
+
+| | **gleanly** | Firecrawl | trafilatura | Tesseract |
+| --- | --- | --- | --- | --- |
+| Web page → clean Markdown (main-content F1, same labelled pages) | **0.921** | 0.733 | 0.935 | – |
+| Whole sites: crawl + map | yes | yes | partly (sitemaps, feeds, focused crawler) | – |
+| PDFs and scanned pages | yes (OCR by glyphly, no Tesseract needed) | PDFs | – | images only |
+| OCR on real scans, 34 languages | glyphly: better in 17, even in 10 | – | – | better in 7 |
+| Trust score, AI-use verdict, provenance per block | **yes** | – | – | word confidence |
+| JavaScript-heavy pages | optional local browser (Playwright) | **hosted browser** | – | – |
+| Sites that block bots | explains the block, tries legitimate routes | proxies | – | – |
+| Runs locally, no API key | yes | self-host (Docker) or paid API | yes | yes |
+| License | Apache-2.0 | AGPL-3.0 | Apache-2.0 | Apache-2.0 |
+
+Numbers: [Benchmarks](#benchmarks) below. "–" means the tool does not do it.
+
+**When not to use gleanly:** heavily protected sites, logins and JavaScript-only apps are
+better served by a hosted browser service; gleanly never evades blocks and its browser
+mode is basic. Its `search()` is not benchmarked yet, so for production web search use a
+dedicated search API until it is.
+
 **Slides:** [gleanly in 12 slides (PDF)](docs/slides/gleanly-slides.pdf), or open
 [docs/slides/index.html](docs/slides/index.html) in a browser for the animated version.
 
@@ -119,17 +140,6 @@ are spaced by the per-host delay (and the site's `Crawl-delay`); pages that fail
 listed with their reason. Every `Document` now also has `links` (the page's absolute
 links), and `only_main_content=False` (`--full-page`) keeps the whole visible page.
 
-**Compared with Firecrawl** on the same saved, human-labelled pages (89 held-out pages
-from 8 datasets, main content only): gleanly **0.921** text F1, Firecrawl
-0.733 (it keeps menus, ads and footers: precision 0.64 vs 0.95), trafilatura
-0.935, readability 0.911. Text extraction only; Firecrawl's
-JavaScript rendering and proxies are not part of this test. Against the open extractors on
-all eight datasets' held-out pages (about 1,300): gleanly 0.904, trafilatura 0.910,
-readability 0.900; without Dragnet, whose labels count reader comments as content,
-gleanly leads with 0.915 (trafilatura 0.912; `include_comments=True` gives gleanly 0.901
-on Dragnet, trafilatura 0.895). Details and limits:
-[bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#against-firecrawl-benchfirecrawlpy-2026-12-05).
-
 ## Use it from an AI agent (skill)
 
 gleanly ships an agent skill ([skills/gleanly/SKILL.md](skills/gleanly/SKILL.md)) in the
@@ -170,6 +180,27 @@ the fused rank and the page's trust score; it will be tuned on a search benchmar
 two or more results agree on (`corroborated`) or contradict (`conflicts`), each quoting
 every source with its exact location. It is strict on purpose (a conflict needs nearly
 the same sentence with a different number) and reports candidates to check, not verdicts.
+
+## Benchmarks
+
+**Web pages, against Firecrawl** on the same saved, human-labelled pages (89 held-out pages
+from 8 datasets, main content only): gleanly **0.921** text F1, Firecrawl
+0.733 (it keeps menus, ads and footers: precision 0.64 vs 0.95), trafilatura
+0.935, readability 0.911. Text extraction only; Firecrawl's
+JavaScript rendering and proxies are not part of this test. Against the open extractors on
+all eight datasets' held-out pages (about 1,300): gleanly 0.904, trafilatura 0.910,
+readability 0.900; without Dragnet, whose labels count reader comments as content,
+gleanly leads with 0.915 (trafilatura 0.912; `include_comments=True` gives gleanly 0.901
+on Dragnet, trafilatura 0.895). Details and limits:
+[bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#against-firecrawl-benchfirecrawlpy-2026-12-05).
+
+**OCR on real scans:** glyphly (no language named) against Tesseract 5.5 with its best
+models and the language named, on 366 proofread Wikisource scans in 34 languages: glyphly
+better in 17 languages, Tesseract in 7, 10 even (within one point); mean of the median
+character error 14.4% vs 18.6%. Details: the [glyphly README](https://github.com/JordanManoj/glyphly#readme).
+
+Every number can be re-run with one command; see
+[bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#reproduce-the-readme-numbers).
 
 ## Status
 

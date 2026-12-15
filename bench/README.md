@@ -13,6 +13,22 @@ uv run python -m bench.confidence --split test   # does extraction_confidence pr
 The dataset is downloaded on first use into `bench/data/` (git-ignored; the pages are
 third-party content). `--save` writes per-page scores to `bench/results/`.
 
+## Reproduce the README numbers
+
+Each headline number has one command. Datasets download on first use into `bench/data/`
+(git-ignored, third-party pages); nothing else is needed but `uv sync --group bench`.
+
+| README number | Command |
+| --- | --- |
+| Main-content F1 on all 8 datasets, held-out pages (gleanly 0.904, trafilatura 0.910, readability 0.900) | `uv run python -m bench.run -d all --split test` |
+| Against Firecrawl, 89 held-out pages (gleanly 0.921, Firecrawl 0.733) | `uv run python -m bench.firecrawl --per-dataset 15` (needs your own `FIRECRAWL_API_KEY`; about 89 credits, cached after the first run) |
+| Extraction confidence spots bad pages (AUROC 0.82) | `uv run python -m bench.confidence --split test` |
+| OCR on generated pages, held-out | `uv run python -m bench.ocr --split test` |
+| OCR on real scans, glyphly vs Tesseract (34 languages) | in the glyphly repo: `uv run python -m bench.real fetch`, then `uv run python -m bench.real run --split all -v glyphly-auto,tesseract` (Tesseract 5.5 with its best models must be installed) |
+
+Firecrawl's answers are not shipped (they contain third-party page text), so that row needs a
+key; every other row runs offline after the download.
+
 ## Metric
 
 Bag-of-words comparison between extracted text and the hand-checked article body:
