@@ -80,18 +80,18 @@ packages = ["src/gleanly"]
 # Source distribution: an allow-list, so nothing else in the working folder can be shipped.
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/gleanly",
-    "tests",
-    "bench/*.py",
-    "bench/README.md",
-    "docs",
-    "README.md",
-    "LICENSE",
-    "NOTICE",
-    "CHANGELOG.md",
-    "CONTRIBUTING.md",
-    "SECURITY.md",
-    "pyproject.toml",
+    "/src/gleanly",
+    "/tests",
+    "/bench/*.py",
+    "/bench/README.md",
+    "/docs",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/pyproject.toml",
 ]
 
 [tool.ruff]
