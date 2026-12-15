@@ -130,6 +130,22 @@ def _build_parser() -> argparse.ArgumentParser:
         "Without it, SKILL.md is printed.",
     )
 
+    mc = sub.add_parser(
+        "mcp",
+        help='Serve gleanly to AI assistants over MCP (stdio); needs "gleanly[mcp]".',
+    )
+    mc.add_argument(
+        "--allow-dir",
+        action="append",
+        default=[],
+        metavar="FOLDER",
+        help="Let the assistant read local files inside FOLDER (repeatable). Default: web only.",
+    )
+    mc.add_argument("--browser", choices=["auto", "never", "always"], default="auto")
+    mc.add_argument("--timeout", type=float, default=20.0, help="Seconds per request.")
+    mc.add_argument("--min-delay", type=float, default=1.0, help="Seconds between requests/host.")
+    mc.add_argument("--no-ocr", action="store_true", help="Never run OCR.")
+
     s = sub.add_parser("search", help="Search the web; every result is fetched and scored.")
     s.add_argument("query")
     s.add_argument("-n", "--max-results", type=int, default=5)
@@ -312,6 +328,24 @@ def _run_crawl(args: argparse.Namespace) -> int:
     return 0 if result.documents else 1
 
 
+def _run_mcp(args: argparse.Namespace) -> int:
+    try:
+        from gleanly.config import LoadOptions
+        from gleanly.mcp_server import run
+
+        options = LoadOptions(
+            browser=args.browser,
+            timeout=args.timeout,
+            min_delay=args.min_delay,
+            ocr="never" if args.no_ocr else "auto",
+        )
+        run(args.allow_dir, options)
+    except (ImportError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
@@ -319,6 +353,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         if reconfigure is not None:
             reconfigure(encoding="utf-8")
 
+    if args.command == "mcp":
+        return _run_mcp(args)
     if args.command == "search":
         return _run_search(args)
     if args.command == "skill":

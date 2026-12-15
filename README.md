@@ -9,7 +9,7 @@ training?") and **provenance** for every block. One `pip install`, one process, 
 - **Accurate:** main-content text F1 0.921 against Firecrawl's 0.733 on the same
   human-labelled pages; within 0.006 of the best open extractor, trafilatura (below).
 - **OCR built in:** glyphly, pip only, beats Tesseract in 17 of 34 languages on real scans.
-- **For AI agents:** ships an agent skill (`gleanly skill DIR`); runs locally, no API key.
+- **For AI agents:** an MCP server (`gleanly mcp`) and an agent skill (`gleanly skill DIR`); runs locally, no API key.
 
 ```bash
 pip install gleanly              # core
@@ -120,9 +120,9 @@ What gleanly adds on top of plain PDF text extraction and Tesseract:
 from gleanly import crawl, map_site
 
 site = crawl("https://docs.example.com/guide/", limit=50, max_depth=3)
-for doc in site.documents:          # every page is a full Document
+for doc in site.documents:  # every page is a full Document
     print(doc.url, doc.quality.score, doc.compliance.ai_use)
-print(site.failed)                  # pages that could not be loaded, with the reason
+print(site.failed)  # pages that could not be loaded, with the reason
 
 urls = map_site("https://docs.example.com").urls  # list pages without loading them
 ```
@@ -141,6 +141,43 @@ yields pages as they arrive. robots.txt is honoured for every URL and requests t
 are spaced by the per-host delay (and the site's `Crawl-delay`); pages that fail are
 listed with their reason. Every `Document` now also has `links` (the page's absolute
 links), and `only_main_content=False` (`--full-page`) keeps the whole visible page.
+
+## Use it from AI assistants (MCP server)
+
+gleanly (0.1.0a7 or later) runs as an [MCP](https://modelcontextprotocol.io) server, so desktop assistants,
+IDEs and coding agents can call it as a tool on your machine: no API key, no per-page cost.
+
+```bash
+pip install "gleanly[mcp,pdf,ocr]"
+glyphly download            # optional: fetch the OCR models now, not on the first scan
+gleanly mcp                 # stdio server; web only
+gleanly mcp --allow-dir ~/papers   # also lets the assistant read files in ~/papers
+```
+
+Most MCP clients take a config entry like this (with [uv](https://docs.astral.sh/uv/),
+nothing to install first):
+
+```json
+{
+  "mcpServers": {
+    "gleanly": {
+      "command": "uvx",
+      "args": ["--from", "gleanly[mcp,pdf,ocr]", "gleanly", "mcp"]
+    }
+  }
+}
+```
+
+| Tool | What the assistant gets |
+| --- | --- |
+| `load` | One URL or allowed file as Markdown, with quality score, AI-use verdict + evidence; `include_blocks` adds every block's source location |
+| `crawl` | A site section (links + sitemaps), up to 100 pages, each as above |
+| `map_site` | A site's page URLs, without content |
+| `search` | Web search results, each loaded and scored |
+
+All four are read-only. robots.txt is always respected (the server has no switch to
+ignore it), only http(s) URLs are fetched, local files only inside `--allow-dir` folders,
+and answers are size-capped so one page cannot flood the assistant's context.
 
 ## Use it from an AI agent (skill)
 
@@ -223,6 +260,7 @@ skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest releas
 | `search()`: Wikipedia, Brave, SearXNG; rank fusion; every hit fetched and scored; source agreement (experimental) | Done (v0); tuned ranking and cross-encoder reranking next |
 | Crawl (links + sitemaps, scope, depth, include/exclude), map, full-page mode, page links | Done (v0) |
 | Agent skill (`gleanly skill`), benchmark against Firecrawl | Done |
+| MCP server (`gleanly mcp`): load, crawl, map, search as tools | Done (v0) |
 | Archive fallbacks, Firecrawl/Tavily-compatible server mode, trust-score calibration | Phase 4 |
 
 ## Ethics by design

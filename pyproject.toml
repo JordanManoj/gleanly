@@ -43,6 +43,8 @@ pdf = ["pypdfium2>=4.30,<6"]
 # Tesseract (https://github.com/tesseract-ocr/tesseract) still works when installed:
 # ocr_engine="tesseract".
 ocr = ["glyphly>=0.2.0a11,<0.3", "pypdfium2>=4.30,<6", "pillow>=10.0,<14"]
+# MCP server for AI assistants: `gleanly mcp` (official MCP Python SDK, MIT).
+mcp = ["mcp>=1.10,<2"]
 # search and llm extras arrive with their phases (see docs/roadmap.md).
 
 [project.scripts]
@@ -62,6 +64,7 @@ dev = [
     "respx>=0.21",
     "ruff>=0.6",
     "pyright>=1.1.380",
+    "mcp>=1.10,<2",
 ]
 # Baseline extractors for bench/ only. Never shipped with the package.
 bench = [

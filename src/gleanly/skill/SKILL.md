@@ -19,6 +19,9 @@ gleanly --version || pip install "gleanly[pdf,ocr]"
   only show their text after JavaScript runs. gleanly uses it only when plain fetching
   fails.
 
+If your assistant supports MCP, `pip install "gleanly[mcp]"` and add `gleanly mcp` as a
+server instead: the same load, crawl, map and search become tools (see the README).
+
 ## Pick the command
 
 | Task | Command |

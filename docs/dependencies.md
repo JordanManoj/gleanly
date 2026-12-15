@@ -29,6 +29,12 @@ typing-extensions (PSF-2.0), **certifi (MPL-2.0)**.
 | `ocr` | [Pillow](https://github.com/python-pillow/Pillow) | MIT-CMU |
 | `ocr` | [glyphly](https://github.com/JordanManoj/glyphly) | Apache-2.0 (models: PaddleOCR, Apache-2.0) |
 | `ocr` | numpy, onnxruntime (via glyphly) | BSD-3-Clause, MIT |
+| `mcp` | [mcp](https://github.com/modelcontextprotocol/python-sdk) (official MCP Python SDK) | MIT |
+| `mcp` | starlette, uvicorn, sse-starlette, click, pycparser (transitive) | BSD-3-Clause |
+| `mcp` | anyio, httpx-sse, pydantic-settings, jsonschema, pyjwt, h11, attrs, referencing, rpds-py, typing-inspection (transitive) | MIT |
+| `mcp` | cryptography (via pyjwt), python-multipart (transitive) | Apache-2.0 OR BSD-3-Clause, Apache-2.0 |
+| `mcp` | cffi (transitive) | MIT-0 |
+| `mcp` | pywin32 (Windows only, transitive) | PSF-2.0 |
 
 The [Tesseract](https://github.com/tesseract-ocr/tesseract) program (Apache-2.0) is
 optional: with `ocr_engine="tesseract"` (or when glyphly is missing) gleanly calls it

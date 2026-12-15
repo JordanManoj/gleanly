@@ -6,6 +6,13 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- MCP server for AI assistants: `pip install "gleanly[mcp]"`, then `gleanly mcp` (stdio).
+  Tools `load`, `crawl`, `map_site` and `search` return structured JSON (Markdown, quality,
+  AI-use verdict and evidence, optional block provenance). Read-only; robots.txt always
+  respected; local files only inside `--allow-dir` folders; answers size-capped.
+
 ### Fixed
 
 - An FAQ or step list is extracted whole, not only its longest item.
