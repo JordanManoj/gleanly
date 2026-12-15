@@ -16,6 +16,8 @@ pip install gleanly              # core
 pip install "gleanly[pdf,ocr]"   # + PDFs and OCR (nothing else to install)
 ```
 
+![A news web page with menus, cookie banner and ads next to the clean Markdown gleanly extracts from it, with its quality score and AI-use verdict](https://raw.githubusercontent.com/JordanManoj/gleanly/main/docs/img/gleanly-before-after.png)
+
 ## How it compares
 
 | | **gleanly** | Firecrawl | trafilatura | Tesseract |
