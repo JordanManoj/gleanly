@@ -39,6 +39,13 @@ typing-extensions (PSF-2.0), **certifi (MPL-2.0)**.
 | `langchain` | langsmith, langchain-protocol, pyyaml, truststore, sniffio (transitive) | MIT (sniffio: MIT OR Apache-2.0) |
 | `langchain` | jsonpatch, jsonpointer, httpx2, httpcore2, websockets, zstandard, uuid-utils, xxhash (transitive) | BSD-3-Clause (xxhash: BSD-2-Clause) |
 | `langchain` | tenacity, distro, requests-toolbelt (transitive) | Apache-2.0 |
+| `llamaindex` | [llama-index-core](https://github.com/run-llama/llama_index), llama-index-workflows, llama-index-instrumentation | MIT |
+| `llamaindex` | aiosqlite, banks, dataclasses-json, deprecated, dirtyjson, filetype, marshmallow, mypy-extensions, platformdirs, setuptools, sqlalchemy, tiktoken, tinytag, typing-inspect (transitive) | MIT |
+| `llamaindex` | cloudpickle, fsspec, jinja2, joblib, markupsafe, networkx, nest-asyncio, wrapt (transitive) | BSD-3-Clause (wrapt: BSD-2-Clause) |
+| `llamaindex` | nltk, aiohttp, aiosignal, frozenlist, multidict, propcache, yarl, regex (transitive) | Apache-2.0 (aiohttp: Apache-2.0 AND MIT; regex: Apache-2.0 AND CNRI-Python) |
+| `llamaindex` | griffe, griffecli, griffelib (transitive) | ISC |
+| `llamaindex` | aiohappyeyeballs, defusedxml (transitive) | PSF-2.0 |
+| `llamaindex` | tqdm (transitive) | MPL-2.0 AND MIT; used unmodified as a separate package, like certifi below |
 | `langchain` | meteorjson (transitive, via langsmith) | MPL-2.0 AND (Apache-2.0 OR MIT); used unmodified as a separate package, like certifi below |
 
 The [Tesseract](https://github.com/tesseract-ocr/tesseract) program (Apache-2.0) is

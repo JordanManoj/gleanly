@@ -6,8 +6,13 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a8] - 2026-12-15
+
 ### Added
 
+- LlamaIndex reader: `pip install "gleanly[llamaindex]"`, then
+  `gleanly.integrations.llamaindex.GleanlyReader` (`load_data`, `crawl_data`, async
+  versions). Trust metadata is kept out of embeddings and prompts.
 - LangChain loaders: `pip install "gleanly[langchain]"`, then
   `gleanly.integrations.langchain.GleanlyLoader` (URLs and files) and `GleanlyCrawlLoader`
   (a site section). Flat trust metadata on every Document (`quality_score`, `ai_use`,

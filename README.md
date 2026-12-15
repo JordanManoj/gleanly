@@ -201,6 +201,25 @@ gives one Document per heading, paragraph, table or list, with its source locati
 (`dom_path`, or `page` + `bbox` for PDFs and scans). `min_quality` and `skip_disallowed`
 keep weak or opted-out pages out of your index. Async: `aload()` / `alazy_load()`.
 
+## LlamaIndex
+
+```bash
+pip install "gleanly[llamaindex,pdf,ocr]"
+```
+
+```python
+from gleanly.integrations.llamaindex import GleanlyReader
+
+reader = GleanlyReader(min_quality=0.6, skip_disallowed=True)
+docs = reader.load_data(["https://example.com/article", "report.pdf"])
+docs = reader.crawl_data("https://docs.example.com/guide/", limit=30)
+```
+
+Same metadata as the LangChain loaders; the trust signals and source locations are kept
+out of the text that is embedded or sent to the model, so they filter without adding
+noise. `mode="blocks"` gives one Document per block. Async: `aload_data()`,
+`acrawl_data()`.
+
 ## Use it from an AI agent (skill)
 
 gleanly ships an agent skill ([skills/gleanly/SKILL.md](skills/gleanly/SKILL.md)) in the
@@ -267,7 +286,7 @@ Every number can be re-run with one command; see
 
 Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the agent
 skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest release:
-0.1.0a7 on [PyPI](https://pypi.org/project/gleanly/). See
+0.1.0a8 on [PyPI](https://pypi.org/project/gleanly/). See
 [docs/status.md](https://github.com/JordanManoj/gleanly/blob/main/docs/status.md).
 
 | Capability | Status |
@@ -283,6 +302,7 @@ skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest releas
 | Crawl (links + sitemaps, scope, depth, include/exclude), map, full-page mode, page links | Done (v0) |
 | Agent skill (`gleanly skill`), benchmark against Firecrawl | Done |
 | MCP server (`gleanly mcp`): load, crawl, map, search as tools | Done (v0) |
+| LangChain loaders and LlamaIndex reader with trust metadata | Done (v0) |
 | Archive fallbacks, Firecrawl/Tavily-compatible server mode, trust-score calibration | Phase 4 |
 
 ## Ethics by design

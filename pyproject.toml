@@ -47,6 +47,8 @@ ocr = ["glyphly>=0.2.0a11,<0.3", "pypdfium2>=4.30,<6", "pillow>=10.0,<14"]
 mcp = ["mcp>=1.10,<2"]
 # LangChain document loaders: gleanly.integrations.langchain (langchain-core, MIT).
 langchain = ["langchain-core>=0.3,<2"]
+# LlamaIndex reader: gleanly.integrations.llamaindex (llama-index-core, MIT).
+llamaindex = ["llama-index-core>=0.12,<0.15"]
 # search and llm extras arrive with their phases (see docs/roadmap.md).
 
 [project.scripts]
@@ -68,6 +70,7 @@ dev = [
     "pyright>=1.1.380",
     "mcp>=1.10,<2",
     "langchain-core>=0.3,<2",
+    "llama-index-core>=0.12,<0.15",
 ]
 # Baseline extractors for bench/ only. Never shipped with the package.
 bench = [
