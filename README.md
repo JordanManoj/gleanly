@@ -1,5 +1,7 @@
 # gleanly
 
+<!-- mcp-name: io.github.JordanManoj/gleanly -->
+
 **All-in-one, open-source text acquisition for AI.** Turn any URL or file into clean
 Markdown with a **trust score**, **compliance metadata** ("can I use this for AI
 training?") and **provenance** for every block. One `pip install`, one process, no Docker.
