@@ -144,7 +144,7 @@ links), and `only_main_content=False` (`--full-page`) keeps the whole visible pa
 
 ## Use it from AI assistants (MCP server)
 
-gleanly (0.1.0a7 or later) runs as an [MCP](https://modelcontextprotocol.io) server, so desktop assistants,
+gleanly runs as an [MCP](https://modelcontextprotocol.io) server, so desktop assistants,
 IDEs and coding agents can call it as a tool on your machine: no API key, no per-page cost.
 
 ```bash
@@ -245,7 +245,7 @@ Every number can be re-run with one command; see
 
 Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the agent
 skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest release:
-0.1.0a6 on [PyPI](https://pypi.org/project/gleanly/). See
+0.1.0a7 on [PyPI](https://pypi.org/project/gleanly/). See
 [docs/status.md](https://github.com/JordanManoj/gleanly/blob/main/docs/status.md).
 
 | Capability | Status |

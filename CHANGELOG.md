@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a7] - 2026-12-15
+
 ### Added
 
 - MCP server for AI assistants: `pip install "gleanly[mcp]"`, then `gleanly mcp` (stdio).
