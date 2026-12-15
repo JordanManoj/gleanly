@@ -87,6 +87,7 @@ include = [
     "docs",
     "README.md",
     "LICENSE",
+    "NOTICE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
