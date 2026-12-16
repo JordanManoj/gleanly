@@ -88,6 +88,26 @@ async def test_wikipedia_backend(mock_http: respx.MockRouter) -> None:
     assert "srsearch=tide+pool" in str(sent.url)
 
 
+async def test_wikipedia_backend_sends_a_question_as_its_names(mock_http: respx.MockRouter) -> None:
+    route = _wiki_api(mock_http, ["Nepal Tourism Board"])
+    async with Client(min_delay=0) as c:
+        await Wikipedia().search(c.http, "When was the Nepal Tourism Board established?", 5)
+    assert "srsearch=Nepal+Tourism+Board&" in str(route.calls[0].request.url)
+
+
+def test_key_terms_keeps_names_and_numbers() -> None:
+    from gleanly.search.backends import key_terms
+
+    q = "Which date, month, and year was the Nepal Tourism Board established?"
+    assert key_terms(q) == "Nepal Tourism Board"
+    q = "What is the depth in millimeters of the Nokia 2, released in October 2017?"
+    assert key_terms(q) == "Nokia 2 October 2017"
+    assert key_terms("tide pool animals") == "tide pool animals"  # short: unchanged
+    assert (
+        key_terms("how do tide pools form near rocky shores") == "tide pools form near rocky shores"
+    )
+
+
 async def test_brave_needs_a_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("BRAVE_API_KEY", raising=False)
     async with Client(min_delay=0) as c:

@@ -24,6 +24,7 @@ Each headline number has one command. Datasets download on first use into `bench
 | Against Firecrawl, 89 held-out pages (gleanly 0.921, Firecrawl 0.733) | `uv run python -m bench.firecrawl --per-dataset 15` (needs your own `FIRECRAWL_API_KEY`; about 89 credits, cached after the first run) |
 | Extraction confidence spots bad pages (AUROC 0.82) | `uv run python -m bench.confidence --split test` |
 | OCR on generated pages, held-out | `uv run python -m bench.ocr --split test` |
+| Search: answer in the top 5 results, keyless (Wikipedia), 100 held-out SimpleQA questions (65%) | `uv run python -m bench.search --split test -n 100` |
 | OCR on real scans, glyphly vs Tesseract (34 languages) | in the glyphly repo: `uv run python -m bench.real fetch`, then `uv run python -m bench.real run --split all -v glyphly-auto,tesseract` (Tesseract 5.5 with its best models must be installed) |
 
 Firecrawl's answers are not shipped (they contain third-party page text), so that row needs a
@@ -496,3 +497,37 @@ pipeline (0.61% held-out). Its errors sit in long lines and wide fonts, where it
 detector drops words, not in character recognition. So Tesseract stays the default; the
 no-Tesseract engine (its own project, `glyphly`) must first fix detection and then match
 the current pipeline on held-out before it replaces anything.
+
+## Search (`bench/search.py`, 2026-12-16)
+
+Questions and answers: [SimpleQA](https://github.com/openai/simple-evals) (OpenAI, MIT
+license), 4,326 short fact questions with one indisputable answer, written to test search.
+A fixed hash-based third is held out (`--split test`); choices are made on `--split dev`.
+A question counts as answered at k when the answer appears in the text of one of the top k
+results (gleanly loads every hit, so the full page is searched); "tokens" also accepts all
+answer words in any order. This is a retrieval measure: containment can miss a paraphrase
+and can count an answer mentioned in passing, equally for every engine. Each engine's
+answers are cached in `bench/data/search/<engine>/`, so a comparison costs one API call per
+question per engine.
+
+**Wikipedia query (keyless backend).** MediaWiki's search needs (almost) every word to
+match, so a whole question returns few and off-target pages. Rewrites tried on 60 dev
+questions (answer in top 1 / 3 / 5, tokens@5):
+
+| Query sent to Wikipedia | @1 | @3 | @5 | tokens@5 | median s |
+| --- | --- | --- | --- | --- | --- |
+| the whole question (v0) | 0.150 | 0.217 | 0.250 | 0.350 | 3.8 |
+| content words (stop words removed) | 0.250 | 0.333 | 0.383 | 0.467 | 5.4 |
+| **names and numbers only** (`key_terms`) | **0.383** | **0.483** | **0.533** | 0.583 | 6.7 |
+| all three, fused | 0.267 | 0.483 | 0.517 | 0.617 | 7.5 |
+
+Adopted: names and numbers (simplest, best at 1 and 5). Held-out, 100 questions:
+
+| | @1 | @3 | @5 | tokens@5 | median s |
+| --- | --- | --- | --- | --- | --- |
+| v0 (whole question) | 0.220 | 0.290 | 0.310 | 0.430 | 3.6 |
+| **names and numbers** | **0.460** | **0.600** | **0.650** | **0.760** | 6.6 |
+
+Slower because the better hits are longer pages. Next: the same benchmark for Brave /
+SearXNG and Tavily (each needs your own key or instance), then ranking weights tuned on dev.
+

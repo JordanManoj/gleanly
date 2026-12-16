@@ -274,6 +274,11 @@ gleanly leads with 0.915 (trafilatura 0.912; `include_comments=True` gives glean
 on Dragnet, trafilatura 0.895). Details and limits:
 [bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#against-firecrawl-benchfirecrawlpy-2026-12-05).
 
+**Search, keyless:** on 100 held-out [SimpleQA](https://github.com/openai/simple-evals)
+fact questions, the answer is in gleanly's top 5 results (Wikipedia backend, no key) for
+65% of questions, up from 31% before the query rewrite in the next release. Details:
+[bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#search-benchsearchpy-2026-12-16).
+
 **OCR on real scans:** glyphly (no language named) against Tesseract 5.5 with its best
 models and the language named, on 366 proofread Wikisource scans in 34 languages: glyphly
 better in 17 languages, Tesseract in 7, 10 even (within one point); mean of the median

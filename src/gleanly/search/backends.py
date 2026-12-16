@@ -26,6 +26,31 @@ from gleanly.errors import AcquisitionError
 _TAG = re.compile(r"<[^>]+>")
 
 
+_WORDQ = re.compile(r"\w[\w'.-]*")
+_QSTOP_TEXT = (
+    "a an and are as at be by for from how in is it of on or that the this to was what when "
+    "where which who whom whose why with does do did name names named give list tell me "
+    "were has have had its their his her he she they you your i"
+)
+_QSTOP = frozenset(_QSTOP_TEXT.split())
+
+
+def key_terms(query: str) -> str:
+    """The names and numbers of a question, for engines that need every word to match.
+
+    "Which date, month, and year was the Nepal Tourism Board established?" becomes
+    "Nepal Tourism Board". Without names or numbers the content words are kept; short
+    queries (up to 3 words) are returned unchanged. Measured on the search benchmark
+    (bench/search.py, SimpleQA dev): answer in the top 5 for 25% of questions with the
+    whole question as the Wikipedia query, 53% with these terms.
+    """
+    words = _WORDQ.findall(query)
+    if len(words) <= 3:
+        return query
+    names = [w for i, w in enumerate(words) if (i > 0 and w[0].isupper()) or w[0].isdigit()]
+    return " ".join(names or [w for w in words if w.lower() not in _QSTOP]) or query
+
+
 class SearchBackendError(AcquisitionError):
     """A backend could not answer (no key, HTTP error, bad response)."""
 
@@ -64,7 +89,8 @@ async def _get_json(
 
 @dataclass
 class Wikipedia:
-    """MediaWiki search API (https://www.mediawiki.org/wiki/API:Search)."""
+    """MediaWiki search API (https://www.mediawiki.org/wiki/API:Search). A question is
+    sent as its names and numbers (:func:`key_terms`)."""
 
     lang: str = "en"
     name: str = field(default="wikipedia", init=False)
@@ -77,7 +103,7 @@ class Wikipedia:
             params={
                 "action": "query",
                 "list": "search",
-                "srsearch": query,
+                "srsearch": key_terms(query),  # its search needs (almost) every word
                 "srlimit": str(min(count, 50)),
                 "format": "json",
                 "formatversion": "2",

@@ -6,6 +6,18 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Keyless search (Wikipedia backend) sends a question as its names and numbers
+  ("Nepal Tourism Board" for "Which year was the Nepal Tourism Board established?"),
+  since Wikipedia's search needs almost every word to match. On 100 held-out SimpleQA
+  questions the answer is in the top 5 results for 65% of questions (was 31%).
+
+### Added
+
+- Search benchmark `bench/search.py` (SimpleQA, MIT): answer found in the top k results,
+  per engine (gleanly with Wikipedia, Brave or SearXNG; Tavily with your own key), cached.
+
 ## [0.1.0a8] - 2026-12-15
 
 ### Added
