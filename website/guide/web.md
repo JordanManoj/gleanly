@@ -27,7 +27,9 @@ gleanly tries legitimate routes, cheapest first:
    JavaScript-built pages can often be read without a browser.
 3. **A local browser** (`pip install "gleanly[browser]"`, then
    `playwright install chromium`), only when the page needs it: `browser="auto"`
-   (default), `"never"` or `"always"`.
+   (default), `"never"` or `"always"`. It reads the page as a reader would: it scrolls
+   down a screen at a time (lazy-loaded sections) and presses up to three "Load more"
+   buttons, within 10 seconds.
 
 4. **The Internet Archive**, only when the live page is blocked (403, 429), down (5xx)
    or unreachable: gleanly loads the Wayback Machine's latest copy, warns that it may be

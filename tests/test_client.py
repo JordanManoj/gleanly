@@ -407,3 +407,25 @@ async def test_archive_never_used_for_a_missing_page_or_robots_refusal(
         with pytest.raises(FetchError):
             await c.aload(gone)
     assert all("archive.org" not in str(call.request.url) for call in mock_http.calls)
+
+
+def _chromium_available() -> bool:
+    try:
+        from playwright.sync_api import sync_playwright  # pyright: ignore[reportMissingImports]
+
+        with sync_playwright() as pw:
+            pw.chromium.launch().close()
+        return True
+    except Exception:
+        return False
+
+
+@pytest.mark.skipif(not _chromium_available(), reason="Playwright with Chromium not installed")
+async def test_browser_scrolls_and_presses_load_more() -> None:
+    from gleanly.fetch.browser import render_page
+
+    url = (Path(__file__).parent / "fixtures" / "lazy.html").resolve().as_uri()
+    page = await render_page(url, user_agent="gleanly-test", timeout=20)
+    # the sentences are also in the page's script: look for the added paragraphs
+    assert "<p>This paragraph only appears after the reader scrolls down" in page.html
+    assert "<p>This paragraph only appears after pressing Load more" in page.html

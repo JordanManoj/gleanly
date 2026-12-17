@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><title>Field notes</title></head>
+<body>
+<article id="story">
+<h1>Field notes from the estuary</h1>
+<p>The first paragraph is in the page as served, long enough to read as prose, with a comma or two.</p>
+<div style="height:3000px"></div>
+</article>
+<button id="more">Load more</button>
+<script>
+  const story = document.getElementById("story");
+  function add(text) { const p = document.createElement("p"); p.textContent = text; story.appendChild(p); }
+  let scrolled = false;
+  window.addEventListener("scroll", () => {
+    if (!scrolled && window.scrollY > 1500) { scrolled = true;
+      add("This paragraph only appears after the reader scrolls down, as lazy sections do, with commas."); }
+  });
+  document.getElementById("more").addEventListener("click", () => {
+    add("This paragraph only appears after pressing Load more, the way long feeds continue, with commas.");
+    document.getElementById("more").remove();
+  });
+</script>
+</body></html>

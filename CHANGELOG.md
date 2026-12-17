@@ -25,6 +25,9 @@ All notable changes to gleanly are listed here. The format follows
   `load()` uses the Internet Archive's latest copy (Wayback Machine availability API, no
   key), with a warning and the snapshot in `fetch_trace.archived_from`. Never used after a
   robots.txt refusal, a 404 or a 451. `archive="never"` / `--no-archive` turns it off.
+- The browser rung reads a page as a reader would: it scrolls down a screen at a time
+  (lazy-loaded sections) and presses up to three "Load more" buttons, bounded to 8 screens
+  and 10 seconds.
 - Search benchmark `bench/search.py` (SimpleQA, MIT): answer found in the top k results,
   per engine (gleanly with Wikipedia, Brave or SearXNG; Tavily with your own key), cached.
 
