@@ -21,3 +21,6 @@ bench/results/
 # private notes, kept locally only
 docs/review.md
 docs/slides/preview/
+site/
+web/node_modules/
+_site/

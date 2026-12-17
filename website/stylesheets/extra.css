@@ -1,0 +1,41 @@
+/* gleanly brand: deep navy + teal (same as the slides and videos). System fonts only. */
+:root {
+  --md-primary-fg-color: #0d1526;
+  --md-primary-fg-color--light: #15203a;
+  --md-primary-fg-color--dark: #080f1e;
+  --md-accent-fg-color: #1fae93;
+  --md-text-font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --md-code-font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0b1322;
+  --md-accent-fg-color: #34d3b4;
+  --md-typeset-a-color: #34d3b4;
+}
+[data-md-color-scheme="default"] { --md-typeset-a-color: #12866f; }
+
+/* Home hero */
+.hero { padding: 1.2rem 0 0.4rem; }
+.hero h1 { font-size: 2.3rem; font-weight: 700; line-height: 1.15; margin-bottom: 0.6rem; }
+.hero .lead { font-size: 1.05rem; max-width: 46rem; opacity: 0.85; }
+.hero .md-button { margin: 0.4rem 0.4rem 0 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; margin: 1.4rem 0; }
+.stat { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.6rem; padding: 0.8rem 1rem; }
+.stat b { display: block; font-size: 1.6rem; color: var(--md-typeset-a-color); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.78rem; opacity: 0.8; }
+.md-typeset img.shot { border-radius: 0.5rem; border: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { font-variant-numeric: tabular-nums; }
+
+/* Readable headline and buttons in both schemes */
+.md-typeset .hero h1 { color: var(--md-default-fg-color); }
+.md-typeset .md-button { color: var(--md-typeset-a-color); border-color: currentColor; }
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:hover { background-color: #34d3b4; border-color: #34d3b4; color: #062a22; }
+.md-typeset .md-button:not(.md-button--primary):hover { background-color: transparent; color: var(--md-default-fg-color); border-color: currentColor; }
+/* Feature cards: two by two */
+.md-typeset .grid.cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+[data-md-color-scheme="slate"] .md-typeset .hero h1 { color: #eef3fb; }
+[data-md-color-scheme="default"] .md-typeset .hero h1 { color: #0d1526; }
+/* Solid page titles (the theme's default is faint) */
+[data-md-color-scheme="slate"] .md-typeset h1 { color: #eef3fb; }
+[data-md-color-scheme="default"] .md-typeset h1 { color: #0d1526; }

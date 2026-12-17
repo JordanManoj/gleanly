@@ -1,0 +1,97 @@
+site_name: gleanly
+site_description: >-
+  Open-source text acquisition for AI: web pages, whole sites, PDFs and scans to clean
+  Markdown, with a trust score, an AI-use verdict and provenance for every block.
+site_url: https://jordanmanoj.github.io/gleanly/docs/
+site_author: Jordan Manoj
+repo_url: https://github.com/JordanManoj/gleanly
+repo_name: JordanManoj/gleanly
+edit_uri: ""
+copyright: "&copy; 2026 Jordan Manoj &middot; gleanly and glyphly are Apache-2.0"
+docs_dir: website
+site_dir: site
+
+theme:
+  name: material
+  font: false # system fonts: no Google Fonts requests, no tracking
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/JordanManoj/gleanly
+      name: gleanly on GitHub
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/gleanly/
+      name: gleanly on PyPI
+
+plugins:
+  - search
+  - blog:
+      blog_dir: updates
+      blog_toc: true
+      post_date_format: long
+      post_url_format: "{date}/{slug}"
+      archive: false
+      categories: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+
+nav:
+  - Home: index.md
+  - Get started: start.md
+  - Guide:
+      - Web pages: guide/web.md
+      - Whole sites: guide/sites.md
+      - PDFs and scans: guide/pdf-ocr.md
+      - Search: guide/search.md
+      - AI assistants and frameworks: guide/ai.md
+      - Trust, compliance, provenance: guide/trust.md
+  - Benchmarks: benchmarks.md
+  - glyphly OCR: glyphly.md
+  - Updates:
+      - updates/index.md
+  - gleanly site: https://jordanmanoj.github.io/gleanly/

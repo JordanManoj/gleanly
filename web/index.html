@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gleanly: clean Markdown for AI from web pages, PDFs and scans</title>
+<meta name="description" content="Open-source Python library: web pages, whole sites, PDFs and scans to clean Markdown, with a quality score, an AI-use verdict and the source of every block. Runs locally, no API key.">
+<meta name="theme-color" content="#080f1e">
+<meta property="og:title" content="gleanly: clean Markdown for AI, with trust signals">
+<meta property="og:description" content="Web pages, PDFs and scans to clean Markdown, with a quality score, an AI-use verdict and provenance. Open source, runs locally.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jordanmanoj.github.io/gleanly/">
+<meta property="og:image" content="https://jordanmanoj.github.io/gleanly/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jordanmanoj.github.io/gleanly/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="bg-bg text-ink">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn btn-primary">Skip to content</a>
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-bg/75 backdrop-blur-md">
+  <nav class="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
+    <a href="./" class="flex min-h-11 items-center gap-2.5 font-semibold tracking-tight" aria-label="gleanly home">
+      <img src="assets/mark.svg" alt="" width="28" height="28"> gleanly
+    </a>
+    <div class="hidden items-center gap-5 text-sm text-muted lg:flex">
+      <a class="ulink py-3" href="#benchmarks">Benchmarks</a>
+      <a class="ulink py-3" href="#trust">Trust signals</a>
+      <a class="ulink py-3" href="#agents">For agents</a>
+      <a class="ulink py-3" href="glyphly/">glyphly OCR</a>
+      <a class="ulink py-3" href="docs/">Docs</a>
+      <a class="ulink py-3" href="docs/updates/">Updates</a>
+    </div>
+    <div class="flex items-center gap-4"><a class="ulink py-3 text-sm text-muted lg:hidden" href="docs/">Docs</a>
+    <a class="btn btn-ghost !min-h-11 !px-4 text-sm" href="https://github.com/JordanManoj/gleanly">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a></div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Hero: the real output of gleanly 0.1.0a8 on its own test page tests/fixtures/realworld/news.html -->
+<section class="screen overflow-hidden" id="top">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap relative grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div data-enter>
+      <p class="eyebrow">Open source &middot; Python &middot; Apache-2.0</p>
+      <h1 class="mt-5 text-4xl font-bold leading-[1.08] sm:text-5xl xl:text-[3.6rem]">Clean Markdown for AI, from any web page, PDF or scan</h1>
+      <p class="lede mt-6">gleanly keeps a page's real content and tells you how far to trust it: a quality score, an AI-use verdict and the source of every block. It runs on your machine with no API key.</p>
+      <p class="mt-6 flex items-baseline gap-3 font-mono text-sm text-muted"><span class="text-2xl font-semibold text-teal" data-count="0.921" data-decimals="3">0.921</span> main-content F1 on labelled pages. Firecrawl: 0.733.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a class="btn btn-primary" href="docs/start/">Read the quick start</a>
+        <a class="btn btn-ghost" href="https://github.com/JordanManoj/gleanly">Browse the code</a>
+      </div>
+      <button type="button" class="chip mt-7 min-h-11 cursor-copy hover:border-teal hover:text-ink" data-copy="pip install gleanly" aria-label="Copy the install command">
+        <span class="text-teal">$</span> pip install gleanly <span class="copy-note sr-only">Copied</span>
+      </button>
+    </div>
+
+    <div class="frame" data-enter id="demo">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="ml-2">load("news.html")</span>
+        <button type="button" class="ml-auto min-h-11 rounded-md px-3 text-muted transition hover:bg-panel2 hover:text-teal" id="replay" aria-label="Replay the demo">&#8635; replay</button>
+      </div>
+      <div class="grid sm:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
+        <div class="relative hidden overflow-hidden border-r border-line bg-white sm:block" aria-hidden="true">
+          <img src="assets/demo/news-page.webp" alt="" width="720" height="820" class="noise-dim block h-full w-full object-cover object-left-top">
+          <div class="sweep" id="sweep"></div>
+        </div>
+        <div class="min-h-[26rem] p-5">
+          <div class="space-y-2.5 font-mono text-[.78rem] leading-relaxed text-[#c9d6ee]" id="md" aria-label="gleanly's Markdown output">
+            <p class="md-line text-[.95rem] font-semibold text-ink" data-path="/html/body/main/article/h1"># River towns vote to share one flood warning system</p>
+            <p class="md-line" data-path="/html/body/main/article/div[3]/p[1]">Four councils along the lower Ashwater voted on Thursday to run a single flood warning system, ending years in which each town bought and maintained its own river gauges&hellip;</p>
+            <p class="md-line" data-path="/html/body/main/article/div[3]/p[2]">The plan pools 38 water-level sensors into one network and gives every resident in the four towns the same alert&hellip;</p>
+            <p class="md-line font-semibold text-ink" data-path="/html/body/main/article/div[3]/h2">## What changes for residents</p>
+            <p class="md-line" data-path="/html/body/main/article/div[3]/ul">- Sirens will sound in all four towns when any gauge passes the red line.<br>- Text alerts will include the expected peak time and level.</p>
+            <p class="md-line" data-path="/html/body/main/article/div[3]/p[5]">The joint system will cost about 410,000 euros over five years&hellip;</p>
+          </div>
+          <p class="mt-3 h-5 truncate font-mono text-[.7rem] text-sky" id="path" aria-live="polite"></p>
+          <dl class="md-line mt-3 grid grid-cols-3 gap-2 border-t border-line pt-4 font-mono text-[.72rem]" id="verdict">
+            <div><dt class="text-muted">quality.score</dt><dd class="mt-1 text-lg text-teal" id="score">0.938</dd></div>
+            <div><dt class="text-muted">ai_use</dt><dd class="mt-1 text-lg text-amber">unclear</dd></div>
+            <div><dt class="text-muted">blocks</dt><dd class="mt-1 text-lg text-ink">9</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="benchmarks">
+  <div class="wrap">
+    <h2 class="max-w-3xl text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">Accuracy measured on pages labelled by people</h2>
+    <p class="lede mt-5">89 held-out pages from 8 public datasets, main content only, the same saved pages for every tool. Higher is better.</p>
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div class="card p-7">
+        <p class="font-mono text-xs uppercase tracking-widest text-muted">Main-content text F1</p>
+        <ul class="mt-6 space-y-5" data-bars>
+          <li><div class="flex justify-between text-sm"><span>trafilatura</span><span class="font-mono text-muted">0.935</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:93.5%"><span class="bg-muted/70"></span></div></li>
+          <li><div class="flex justify-between text-sm font-semibold"><span>gleanly</span><span class="font-mono text-teal">0.921</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:92.1%"><span class="bg-teal"></span></div></li>
+          <li><div class="flex justify-between text-sm"><span>readability</span><span class="font-mono text-muted">0.911</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:91.1%"><span class="bg-muted/70"></span></div></li>
+          <li><div class="flex justify-between text-sm"><span>Firecrawl</span><span class="font-mono text-muted">0.733</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:73.3%"><span class="bg-rose/80"></span></div></li>
+        </ul>
+        <p class="mt-7 text-sm leading-relaxed text-muted">Firecrawl keeps menus, ads and footers (precision 0.64, gleanly 0.95). Text extraction only: its hosted browser is not part of this test. trafilatura leads by 0.014 and has no trust signals.</p>
+      </div>
+      <div class="grid gap-5">
+        <div class="card p-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-muted">Keyless search, 100 held-out questions</p>
+          <p class="mt-3 text-5xl font-bold text-teal"><span data-count="65">65</span>%</p>
+          <p class="mt-2 text-sm text-muted">answer in the top 5 results, up from 31% after a query rewrite chosen on separate questions</p>
+        </div>
+        <div class="card p-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-muted">OCR on real scans, 34 languages</p>
+          <p class="mt-3 text-5xl font-bold text-teal"><span data-count="17">17</span> <span class="text-2xl text-muted">of 34</span></p>
+          <p class="mt-2 text-sm text-muted">languages where glyphly beats Tesseract; Tesseract wins 7, 10 are even</p>
+        </div>
+      </div>
+    </div>
+    <p class="mt-8 text-sm"><a class="ulink text-teal" href="docs/benchmarks/">Every benchmark, its limits and the command to re-run it &rarr;</a></p>
+  </div>
+</section>
+
+<section class="screen" id="trust">
+  <div class="wrap">
+    <h2 class="max-w-3xl text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">Every document says how far to trust it</h2>
+    <p class="lede mt-5">Other tools return text. gleanly also returns the evidence, so a pipeline can drop weak pages and opted-out sites before they reach your index.</p>
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <article class="card flex min-w-0 flex-col p-6">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Quality score</h3><span class="live-dot" aria-hidden="true"></span></div>
+        <p class="mt-2 text-sm text-muted">One 0&ndash;1 score for web pages, PDFs and OCR alike, with the signals behind it.</p>
+        <div class="mt-auto pt-6 font-mono text-xs leading-6 text-[#c9d6ee]">
+          <p><span class="text-muted">score</span> <span class="float-right text-teal">0.938</span></p>
+          <p><span class="text-muted">words</span> <span class="float-right">225</span></p>
+          <p><span class="text-muted">extraction confidence</span> <span class="float-right">0.92</span></p>
+          <p><span class="text-muted">language</span> <span class="float-right">en</span></p>
+          <p><span class="text-muted">warnings</span> <span class="float-right">none</span></p>
+        </div>
+      </article>
+      <article class="card flex min-w-0 flex-col p-6">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">AI-use verdict</h3><span class="live-dot" aria-hidden="true"></span></div>
+        <p class="mt-2 text-sm text-muted">Allowed, disallowed or unclear, read from the site's own signals, with the evidence.</p>
+        <ul class="mt-auto space-y-2 pt-6 font-mono text-xs text-[#c9d6ee]">
+          <li class="flex justify-between"><span>robots.txt + AI crawlers</span><span class="text-teal">checked</span></li>
+          <li class="flex justify-between"><span>TDMRep reservation</span><span class="text-teal">checked</span></li>
+          <li class="flex justify-between"><span>ai.txt, noai</span><span class="text-teal">checked</span></li>
+          <li class="flex justify-between"><span>licence, personal data</span><span class="text-teal">checked</span></li>
+        </ul>
+      </article>
+      <article class="card flex min-w-0 flex-col p-6">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Provenance</h3><span class="live-dot" aria-hidden="true"></span></div>
+        <p class="mt-2 text-sm text-muted">Each block points back to where it came from, so any sentence can be traced.</p>
+        <div class="mt-auto space-y-3 pt-6 font-mono text-xs">
+          <p class="rounded-lg border border-line bg-bg/60 p-3 text-[#c9d6ee]">&ldquo;The plan pools 38 water-level sensors&hellip;&rdquo;<span class="mt-1.5 block break-all text-sky">/html/body/main/article/div[3]/p[2]</span></p>
+          <p class="rounded-lg border border-line bg-bg/60 p-3 text-[#c9d6ee]">PDF or scan<span class="mt-1.5 block text-sky">page 3 &middot; bbox (72, 140, 540, 188)</span></p>
+        </div>
+      </article>
+    </div>
+    <p class="mt-8 text-sm"><a class="ulink text-teal" href="docs/guide/trust/">How the score and the verdict are built &rarr;</a></p>
+  </div>
+</section>
+
+<section class="screen" id="how">
+  <div class="wrap">
+    <h2 class="max-w-3xl text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">The cheapest legitimate route first, and checks at every step</h2>
+    <div class="mt-14 grid items-center gap-4 lg:grid-cols-[1fr_auto_1.3fr_auto_1fr_auto_1fr]">
+      <div class="card p-5"><p class="font-mono text-xs text-muted">in</p><p class="mt-2 font-semibold">URL, site, PDF or image</p></div>
+      <div class="pipe hidden w-10 lg:block" aria-hidden="true"></div>
+      <div class="card p-5"><p class="font-mono text-xs text-muted">fetch ladder</p><ol class="mt-2 space-y-1.5 text-sm"><li><span class="text-teal">1</span> plain HTTP</li><li><span class="text-teal">2</span> data embedded in the page</li><li><span class="text-teal">3</span> local browser, only if needed</li></ol></div>
+      <div class="pipe hidden w-10 lg:block" aria-hidden="true"></div>
+      <div class="card p-5"><p class="font-mono text-xs text-muted">clean + cross-check</p><p class="mt-2 text-sm">main content to Markdown; a second classifier and OCR check the result</p></div>
+      <div class="pipe hidden w-10 lg:block" aria-hidden="true"></div>
+      <div class="card border-teal/50 p-5"><p class="font-mono text-xs text-teal">out</p><p class="mt-2 font-semibold">Document</p><p class="mt-1 text-sm text-muted">Markdown, score, verdict, sources</p></div>
+    </div>
+    <div class="mt-14 grid gap-6 text-sm text-muted sm:grid-cols-3">
+      <p><span class="block font-semibold text-ink">Polite by default</span>An honest User-Agent, robots.txt respected, requests spaced per site.</p>
+      <p><span class="block font-semibold text-ink">No evasion</span>No fake browsers, no CAPTCHA solving, no proxy rotation. A refusal is explained.</p>
+      <p><span class="block font-semibold text-ink">One process</span>Everything runs inside your Python program, on your machine. Install it with <code class="font-mono text-teal">pip</code> and call <code class="font-mono text-teal">load()</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="agents">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div>
+      <h2 class="text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">Plug it into your assistant or your RAG pipeline</h2>
+      <p class="lede mt-5">An MCP server gives AI assistants four read-only tools on your own machine. Loaders for LangChain and LlamaIndex carry the trust signals as metadata your vector store can filter on.</p>
+      <p class="mt-8"><a class="btn btn-primary" href="docs/guide/ai/">Set up an integration</a></p>
+    </div>
+    <div class="frame">
+      <div class="frame-bar" role="tablist" aria-label="Integration examples">
+        <button type="button" role="tab" class="tab min-h-11 rounded-md px-3 transition hover:text-ink" aria-selected="true" aria-controls="tab-mcp" id="t-mcp">MCP</button>
+        <button type="button" role="tab" class="tab min-h-11 rounded-md px-3 transition hover:text-ink" aria-selected="false" aria-controls="tab-lc" id="t-lc">LangChain</button>
+        <button type="button" role="tab" class="tab min-h-11 rounded-md px-3 transition hover:text-ink" aria-selected="false" aria-controls="tab-li" id="t-li">LlamaIndex</button>
+        <button type="button" role="tab" class="tab min-h-11 rounded-md px-3 transition hover:text-ink" aria-selected="false" aria-controls="tab-cli" id="t-cli">CLI</button>
+      </div>
+      <pre class="code min-h-[19rem] overflow-x-auto p-6" id="tab-mcp" role="tabpanel" aria-labelledby="t-mcp"><span class="c"># any MCP client: one config entry, nothing to install first</span>
+{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"gleanly"</span>: {
+      <span class="s">"command"</span>: <span class="s">"uvx"</span>,
+      <span class="s">"args"</span>: [<span class="s">"--from"</span>, <span class="s">"gleanly[mcp,pdf,ocr]"</span>, <span class="s">"gleanly"</span>, <span class="s">"mcp"</span>]
+    }
+  }
+}
+<span class="c"># tools: load · crawl · map_site · search (all read-only)</span></pre>
+      <pre class="code hidden min-h-[19rem] overflow-x-auto p-6" id="tab-lc" role="tabpanel" aria-labelledby="t-lc"><span class="k">from</span> gleanly.integrations.langchain <span class="k">import</span> GleanlyLoader
+
+docs = GleanlyLoader(
+    [<span class="s">"https://example.com/article"</span>, <span class="s">"report.pdf"</span>],
+    min_quality=<span class="n">0.6</span>,          <span class="c"># drop weak extractions</span>
+    skip_disallowed=<span class="n">True</span>,    <span class="c"># drop sites that opt out of AI use</span>
+).load()
+
+docs[<span class="n">0</span>].metadata[<span class="s">"quality_score"</span>], docs[<span class="n">0</span>].metadata[<span class="s">"ai_use"</span>]</pre>
+      <pre class="code hidden min-h-[19rem] overflow-x-auto p-6" id="tab-li" role="tabpanel" aria-labelledby="t-li"><span class="k">from</span> gleanly.integrations.llamaindex <span class="k">import</span> GleanlyReader
+
+reader = GleanlyReader(min_quality=<span class="n">0.6</span>, skip_disallowed=<span class="n">True</span>)
+docs = reader.crawl_data(<span class="s">"https://docs.example.com/guide/"</span>, limit=<span class="n">30</span>)
+
+<span class="c"># trust signals filter the index but stay out of</span>
+<span class="c"># the text that is embedded or sent to the model</span></pre>
+      <pre class="code hidden min-h-[19rem] overflow-x-auto p-6" id="tab-cli" role="tabpanel" aria-labelledby="t-cli"><span class="c">$</span> gleanly load https://example.com/article -o article.md
+<span class="c">$</span> gleanly crawl https://docs.example.com/guide/ -n <span class="n">50</span> -o guide/
+<span class="c">$</span> gleanly map https://docs.example.com
+<span class="c">$</span> gleanly search <span class="s">"tide pool animals"</span> -n <span class="n">5</span>
+<span class="c">$</span> gleanly load scan.jpg --ocr-lang mal</pre>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="glyphly">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+    <a href="glyphly/" class="card group block overflow-hidden" aria-label="glyphly: OCR with nothing to install">
+      <div class="relative aspect-[4/3] overflow-hidden bg-[#efe6d2]">
+        <img src="glyphly/scan.webp" alt="An old printed book page, read by glyphly" width="1332" height="1350" loading="lazy" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]">
+      </div>
+    </a>
+    <div>
+      <p class="eyebrow">OCR inside</p>
+      <h2 class="mt-4 text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">Scans read by glyphly, our own OCR engine</h2>
+      <p class="lede mt-5">No Tesseract to install: <code class="font-mono text-teal">pip install "gleanly[ocr]"</code> brings glyphly. It finds the script by itself and is measured on real scans in 34 languages, from Hebrew to Malayalam.</p>
+      <p class="mt-8"><a class="btn btn-primary" href="glyphly/">Meet glyphly</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="screen !justify-between !pb-10 border-t border-line/60">
+  <div class="wrap pt-10">
+    <h2 class="max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl">Start with one page.<br><span class="text-muted">Keep the ones you can trust.</span></h2>
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      <a class="btn btn-primary" href="docs/start/">Read the quick start</a>
+      <a class="btn btn-ghost" href="https://pypi.org/project/gleanly/">See it on PyPI</a>
+      <button type="button" class="chip min-h-11 cursor-copy hover:border-teal hover:text-ink" data-copy="pip install gleanly" aria-label="Copy the install command"><span class="text-teal">$</span> pip install gleanly <span class="copy-note sr-only">Copied</span></button>
+    </div>
+  </div>
+  <div class="wrap mt-16 flex flex-wrap items-center justify-between gap-6 text-sm text-muted">
+    <p>&copy; 2026 Jordan Manoj &middot; gleanly and glyphly are Apache-2.0</p>
+    <nav class="flex flex-wrap gap-6" aria-label="Footer">
+      <a class="ulink" href="docs/">Docs</a><a class="ulink" href="docs/updates/">Updates</a><a class="ulink" href="glyphly/">glyphly</a><a class="ulink" href="https://github.com/JordanManoj/gleanly">GitHub</a><a class="ulink" href="https://pypi.org/project/gleanly/">PyPI</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

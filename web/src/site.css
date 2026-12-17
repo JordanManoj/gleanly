@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Tailwind scans the pages for class names. */
+@source "../index.html";
+@source "../glyphly/index.html";
+@source "../assets/site.js";
+
+/* Brand: the navy and teal of the gleanly slides and videos. System fonts only. */
+@theme {
+  --color-ink: #eef3fb;
+  --color-muted: #9aabc7;
+  --color-bg: #080f1e;
+  --color-panel: #0f1a31;
+  --color-panel2: #142243;
+  --color-line: #22335a;
+  --color-teal: #34d3b4;
+  --color-teal-deep: #1fae93;
+  --color-sky: #7aa7ff;
+  --color-amber: #f2a541;
+  --color-rose: #e46b6b;
+  --font-sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+  html { background: var(--color-bg); color: var(--color-ink); scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: color-mix(in oklab, var(--color-teal) 35%, transparent); }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  /* One section per screen. */
+  .screen { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 7rem 5rem; position: relative; }
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.5rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 3rem; } }
+
+  .eyebrow { font: 600 0.78rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--color-teal); }
+  .lede { color: var(--color-muted); font-size: 1.125rem; line-height: 1.65; max-width: 40rem; }
+
+  /* Buttons: one pair. Step up on hover, press on click. */
+  .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1.35rem; border-radius: .75rem; font-weight: 600; transition: transform .18s var(--ease-out-soft), background-color .18s, border-color .18s, color .18s, box-shadow .18s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); transition-duration: .06s; }
+  .btn-primary { background: var(--color-teal); color: #04241d; box-shadow: 0 8px 30px -12px color-mix(in oklab, var(--color-teal) 70%, transparent); }
+  .btn-primary:hover { background: #4ee0c4; }
+  .btn-ghost { border: 1px solid var(--color-line); color: var(--color-ink); background: color-mix(in oklab, var(--color-panel) 70%, transparent); }
+  .btn-ghost:hover { border-color: var(--color-teal); color: var(--color-teal); }
+
+  /* Links draw their underline. */
+  .ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s var(--ease-out-soft), color .2s; }
+  .ulink:hover { background-size: 100% 1px; color: var(--color-teal); }
+
+  /* One card style. Linked cards lift 2px. */
+  .card { background: linear-gradient(180deg, var(--color-panel2), var(--color-panel)); border: 1px solid var(--color-line); border-radius: 1.1rem; }
+  a.card { transition: transform .2s var(--ease-out-soft), border-color .2s, box-shadow .2s; }
+  a.card:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--color-teal) 55%, var(--color-line)); box-shadow: 0 18px 40px -24px rgba(0,0,0,.8); }
+
+  .frame { background: #0b1427; border: 1px solid var(--color-line); border-radius: 1.1rem; box-shadow: 0 40px 80px -40px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.02) inset; overflow: hidden; }
+  .frame-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; border-bottom: 1px solid var(--color-line); font: 500 .75rem var(--font-mono); color: var(--color-muted); }
+  .frame-bar i { width: .62rem; height: .62rem; border-radius: 99px; background: var(--color-line); display: inline-block; }
+
+  .code { font: .86rem/1.7 var(--font-mono); color: #c9d6ee; }
+  .code .k { color: var(--color-sky); } .code .s { color: var(--color-teal); } .code .c { color: #61739a; } .code .n { color: var(--color-amber); }
+
+  .chip { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border-radius: 99px; border: 1px solid var(--color-line); font: 500 .75rem var(--font-mono); color: var(--color-muted); }
+
+  /* Ambient ground: a soft grid with a teal glow (CSS only). */
+  .ground { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .ground::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 56px 56px; opacity: .22; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%); }
+  .ground::after { content: ""; position: absolute; width: 60rem; height: 36rem; left: 50%; top: -12rem; transform: translateX(-50%); background: radial-gradient(closest-side, color-mix(in oklab, var(--color-teal) 22%, transparent), transparent); filter: blur(10px); }
+}
+
+/* Entrance: the hero enters once on load. */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+[data-enter] > * { animation: rise .8s var(--ease-out-soft) both; }
+[data-enter] > *:nth-child(2) { animation-delay: .08s; }
+[data-enter] > *:nth-child(3) { animation-delay: .16s; }
+[data-enter] > *:nth-child(4) { animation-delay: .24s; }
+[data-enter] > *:nth-child(5) { animation-delay: .32s; }
+
+/* gleanly hero demo */
+.md-line { opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s var(--ease-out-soft); }
+.md-line.on { opacity: 1; transform: none; }
+.sweep { position: absolute; left: 0; right: 0; height: 3.5rem; top: -4rem; background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--color-teal) 30%, transparent), transparent); border-bottom: 2px solid var(--color-teal); pointer-events: none; }
+.noise-dim { transition: opacity .6s; }
+
+/* glyphly scan */
+.box { position: absolute; border: 1.5px solid var(--color-teal); background: color-mix(in oklab, var(--color-teal) 12%, transparent); border-radius: 3px; opacity: 0; transform: scale(.96); transition: opacity .3s, transform .3s var(--ease-out-soft); }
+.box.on { opacity: 1; transform: none; }
+.scanline { position: absolute; left: 0; right: 0; height: 2px; background: var(--color-teal); box-shadow: 0 0 24px 6px color-mix(in oklab, var(--color-teal) 55%, transparent); top: 0; opacity: 0; }
+
+/* Bars that grow to their value once in view */
+.bar > span { display: block; height: 100%; border-radius: inherit; width: 0; transition: width 1.4s var(--ease-out-soft); }
+.bar.on > span { width: var(--v); }
+
+/* Pulse along the pipeline */
+@keyframes pulse-run { from { left: -10%; } to { left: 105%; } }
+.pipe { position: relative; height: 2px; background: var(--color-line); overflow: hidden; }
+.pipe::after { content: ""; position: absolute; top: -1px; width: 12%; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--color-teal), transparent); animation: pulse-run 3s linear infinite; }
+.pipe:nth-of-type(2)::after { animation-delay: .7s; }
+
+/* Card loops cycle in about 3 s */
+@keyframes blink-dot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.live-dot { width: .5rem; height: .5rem; border-radius: 99px; background: var(--color-teal); animation: blink-dot 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .md-line, .box { opacity: 1 !important; transform: none !important; }
+  .bar > span { width: var(--v) !important; }
+  .sweep, .scanline { display: none; }
+}

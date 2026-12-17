@@ -89,4 +89,29 @@ Also the Web Content Extraction Benchmark (chatnoir-eu/web-content-extraction-be
 code Apache-2.0, no separate data license stated): downloaded into `bench/data/wceb/` for
 local evaluation only, never committed or redistributed.
 
-Last checked: 2026-11-20.
+Search benchmark data: SimpleQA (openai/simple-evals, MIT): questions and answers
+downloaded into `bench/data/search/` on first use, with every engine's cached answers;
+never committed.
+
+## Website only (`uv sync --group docs`, not shipped)
+
+Builds the project website from `website/` (`mkdocs build`). Never imported by the
+`gleanly` package and not part of any install.
+
+| Package | License |
+| --- | --- |
+| mkdocs | BSD-2-Clause |
+| mkdocs-material, mkdocs-material-extensions | MIT |
+
+Transitive: babel, markdown, python-dateutil, jinja2 (BSD); backrefs, mergedeep,
+mkdocs-get-deps, paginate, pymdown-extensions, pyyaml-env-tag (MIT); ghp-import, watchdog,
+tzdata (Apache-2.0); **pathspec (MPL-2.0)**, used unmodified as a build tool only, like
+certifi in the core.
+
+Landing pages (`web/`): Tailwind CSS 4 (`@tailwindcss/cli`, `tailwindcss`, MIT) compiles
+`web/src/site.css` into the committed `web/assets/site.css` (`cd web && npm run build`).
+Build tool only, never shipped or loaded by visitors. Its npm dependencies are MIT, ISC,
+0BSD, BSD-3-Clause, Apache-2.0 and BlueOak-1.0.0, plus **lightningcss (MPL-2.0)**, used
+unmodified as a build tool. The pages' own CSS and JavaScript are written for this project.
+
+Last checked: 2026-12-17 (landing pages); 2026-12-16 (website group); 2026-11-20 (the rest).

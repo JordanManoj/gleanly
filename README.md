@@ -38,8 +38,9 @@ Numbers: [Benchmarks](#benchmarks) below. "–" means the tool does not do it.
 
 **When not to use gleanly:** heavily protected sites, logins and JavaScript-only apps are
 better served by a hosted browser service; gleanly never evades blocks and its browser
-mode is basic. Its `search()` is not benchmarked yet, so for production web search use a
-dedicated search API until it is.
+mode is basic. Its keyless `search()` is benchmarked on fact questions (answer in the top
+5 for 65%) but not yet against paid search APIs, so for production web search use a
+dedicated search API or the Brave backend for now.
 
 **Slides:** [gleanly in 12 slides (PDF)](docs/slides/gleanly-slides.pdf), or open
 [docs/slides/index.html](docs/slides/index.html) in a browser for the animated version.

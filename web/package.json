@@ -1,0 +1,14 @@
+{
+  "name": "gleanly-website",
+  "private": true,
+  "description": "Builds the landing pages' CSS. Not part of the Python package.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "tailwindcss -i src/site.css -o assets/site.css --minify",
+    "watch": "tailwindcss -i src/site.css -o assets/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

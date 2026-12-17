@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glyphly: OCR for Python with nothing to install but the package</title>
+<meta name="description" content="Open-source OCR for Python: pip install glyphly and read scans, photos and images in 34 tested languages, with word boxes and confidence. Better than Tesseract in 17 of 34 languages on real scans.">
+<meta name="theme-color" content="#080f1e">
+<meta property="og:title" content="glyphly: OCR for Python, nothing else to install">
+<meta property="og:description" content="Scans and photos to text with word boxes and confidence. Better than Tesseract in 17 of 34 languages on real scans.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jordanmanoj.github.io/gleanly/glyphly/">
+<meta property="og:image" content="https://jordanmanoj.github.io/gleanly/assets/share-glyphly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jordanmanoj.github.io/gleanly/glyphly/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="bg-bg text-ink">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn btn-primary">Skip to content</a>
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-bg/75 backdrop-blur-md">
+  <nav class="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
+    <a href="./" class="flex min-h-11 items-center gap-2.5 font-semibold tracking-tight" aria-label="glyphly home">
+      <img src="../assets/mark.svg" alt="" width="28" height="28"> glyphly
+    </a>
+    <div class="hidden items-center gap-5 text-sm text-muted lg:flex">
+      <a class="ulink py-3" href="#languages">Languages</a>
+      <a class="ulink py-3" href="#accuracy">Accuracy</a>
+      <a class="ulink py-3" href="#outputs">Outputs</a>
+      <a class="ulink py-3" href="../">gleanly</a>
+      <a class="ulink py-3" href="../docs/updates/">Updates</a>
+    </div>
+    <div class="flex items-center gap-4"><a class="ulink py-3 text-sm text-muted lg:hidden" href="../">gleanly</a>
+    <a class="btn btn-ghost !min-h-11 !px-4 text-sm" href="https://github.com/JordanManoj/glyphly">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a></div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Hero: glyphly 0.2.0a12's real reading of scan.webp (our own text, printed and aged), from scan.json -->
+<section class="screen overflow-hidden" id="top">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap relative grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div data-enter>
+      <p class="eyebrow">Open-source OCR &middot; Python &middot; Apache-2.0</p>
+      <h1 class="mt-5 text-4xl font-bold leading-[1.08] sm:text-5xl xl:text-[3.6rem]">OCR for Python, with nothing to install but the package</h1>
+      <p class="lede mt-6">glyphly reads scans, photos and images into text, with every word's box and confidence. No Tesseract, no system programs: one <code class="font-mono text-teal">pip install</code> on Windows, macOS or Linux.</p>
+      <p class="mt-6 flex items-baseline gap-3 font-mono text-sm text-muted"><span class="text-2xl font-semibold text-teal" data-count="17">17</span> of 34 languages read better than Tesseract on real scans.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a class="btn btn-primary" href="https://github.com/JordanManoj/glyphly#readme">Read the guide</a>
+        <a class="btn btn-ghost" href="https://pypi.org/project/glyphly/">See it on PyPI</a>
+      </div>
+      <button type="button" class="chip mt-7 min-h-11 cursor-copy hover:border-teal hover:text-ink" data-copy="pip install --pre glyphly" aria-label="Copy the install command">
+        <span class="text-teal">$</span> pip install --pre glyphly <span class="copy-note sr-only">Copied</span>
+      </button>
+    </div>
+
+    <div class="frame" data-enter>
+      <div class="frame-bar"><i></i><i></i><i></i><span class="ml-2">glyphly.read("page-42.png")</span>
+        <button type="button" class="ml-auto min-h-11 rounded-md px-3 text-muted transition hover:bg-panel2 hover:text-teal" id="replay" aria-label="Replay the demo">&#8635; replay</button>
+      </div>
+      <div class="grid sm:grid-cols-2">
+        <div class="bg-[#efe6d2] sm:border-r sm:border-line">
+          <div class="relative" id="scan" data-src="scan.json">
+            <img src="scan.webp" alt="A printed book page, chapter three, The Reading Room" width="1332" height="1350" class="block w-full">
+            <span class="scanline" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="flex flex-col p-5">
+          <div class="space-y-1.5 font-mono text-[.74rem] leading-relaxed text-[#c9d6ee]" id="ocr-out" aria-label="glyphly's text output"></div>
+          <dl class="mt-auto grid grid-cols-2 gap-2 border-t border-line pt-4 font-mono text-[.72rem]">
+            <div><dt class="text-muted">page.confidence</dt><dd class="mt-1 h-7 text-lg text-teal" id="ocr-conf"></dd></div>
+            <div><dt class="text-muted">lines</dt><dd class="mt-1 text-lg text-ink">11</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="languages">
+  <div class="wrap">
+    <h2 class="max-w-3xl text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">One line in 20 languages, read without being told which</h2>
+    <p class="lede mt-5">glyphly's own script identifier picks the model. These lines are its regression tests: every release has to read them all.</p>
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" id="lines">
+      <!-- filled from lines/lines.json by the inline script below -->
+    </ul>
+    <p class="mt-6 font-mono text-xs text-muted">Character error with no language named: 0% for 17 of the 20; Assamese 3.0%, Odia 6.2%, Malayalam 8.1%.</p>
+  </div>
+</section>
+
+<section class="screen" id="accuracy">
+  <div class="wrap">
+    <h2 class="max-w-3xl text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">Better than Tesseract in 17 of 34 languages on real scans</h2>
+    <p class="lede mt-5">366 proofread Wikisource pages. Tesseract 5.5 got its best models and the language named; glyphly got no language.</p>
+    <div class="mt-12 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div class="card p-7">
+        <p class="font-mono text-xs uppercase tracking-widest text-muted">34 languages, median character error per language</p>
+        <div class="mt-6 flex h-14 overflow-hidden rounded-xl font-mono text-sm font-semibold" role="img" aria-label="glyphly better in 17 languages, even in 10, Tesseract better in 7">
+          <div class="flex items-center justify-center bg-teal text-[#04241d]" style="width:50%">glyphly 17</div>
+          <div class="flex items-center justify-center bg-line text-ink" style="width:29.4%">even 10</div>
+          <div class="flex items-center justify-center bg-rose/80 text-[#2a0c0c]" style="width:20.6%">Tesseract 7</div>
+        </div>
+        <ul class="mt-9 space-y-5" data-bars>
+          <li><div class="flex justify-between text-sm"><span>Hebrew &middot; glyphly</span><span class="font-mono text-teal">23%</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:23%"><span class="bg-teal"></span></div></li>
+          <li><div class="flex justify-between text-sm"><span>Hebrew &middot; Tesseract</span><span class="font-mono text-muted">61%</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:61%"><span class="bg-rose/80"></span></div></li>
+          <li><div class="flex justify-between text-sm"><span>All 34 &middot; glyphly, mean of medians</span><span class="font-mono text-teal">14.4%</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:14.4%"><span class="bg-teal"></span></div></li>
+          <li><div class="flex justify-between text-sm"><span>All 34 &middot; Tesseract, mean of medians</span><span class="font-mono text-muted">18.6%</span></div><div class="bar mt-2 h-2.5 rounded-full bg-line/60" style="--v:18.6%"><span class="bg-rose/80"></span></div></li>
+        </ul>
+        <p class="mt-6 text-xs text-muted">Lower is better. About a dozen pages per language: enough to rank the engines, not exact error rates.</p>
+      </div>
+      <div class="grid gap-5">
+        <div class="card p-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-muted">Generated pages, exact ground truth</p>
+          <p class="mt-3 text-5xl font-bold text-teal">&lt;0.05%</p>
+          <p class="mt-2 text-sm text-muted">characters wrong on 120 held-out pages (fax, blur, noise, skew, shadows, phone photos); plain Tesseract 16.1%</p>
+        </div>
+        <div class="card p-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-muted">Two-column pages</p>
+          <p class="mt-3 text-5xl font-bold text-teal">14%</p>
+          <p class="mt-2 text-sm text-muted">German character error since columns are read in order (was 56%; Tesseract 16%)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="outputs">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div>
+      <h2 class="text-3xl font-bold sm:text-[2.6rem] sm:leading-tight">Text and boxes, or the formats archives use</h2>
+      <p class="lede mt-5">Plain text in reading order, JSON with every word's box and confidence, a searchable PDF with an invisible text layer, ALTO v4 XML and hOCR.</p>
+      <ul class="mt-8 flex flex-wrap gap-2">
+        <li class="chip">text</li><li class="chip">JSON</li><li class="chip">searchable PDF</li><li class="chip">ALTO v4</li><li class="chip">hOCR</li>
+      </ul>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span class="ml-2">python</span></div>
+      <pre class="code overflow-x-auto p-6"><span class="k">import</span> glyphly
+
+page = glyphly.read(<span class="s">"scan.png"</span>)   <span class="c"># path, bytes, PIL image or array</span>
+page.text                          <span class="c"># lines in reading order</span>
+page.confidence                    <span class="c"># 0..1</span>
+<span class="k">for</span> word <span class="k">in</span> page.lines[<span class="n">0</span>].words:
+    word.text, word.box, word.confidence
+
+<span class="c"># the command line</span>
+<span class="c">$</span> glyphly read p1.jpg p2.jpg -f pdf -o book.pdf
+<span class="c">$</span> glyphly read scan.png -f alto -o scan.xml
+<span class="c">$</span> glyphly download --all      <span class="c"># every model, for offline use</span></pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="screen !justify-between !pb-10 border-t border-line/60">
+  <div class="wrap pt-10">
+    <h2 class="max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl">Read your first scan.<br><span class="text-muted">One command, no setup.</span></h2>
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      <a class="btn btn-primary" href="https://github.com/JordanManoj/glyphly#readme">Read the guide</a>
+      <a class="btn btn-ghost" href="../">Use it inside gleanly</a>
+      <button type="button" class="chip min-h-11 cursor-copy hover:border-teal hover:text-ink" data-copy="pip install --pre glyphly" aria-label="Copy the install command"><span class="text-teal">$</span> pip install --pre glyphly <span class="copy-note sr-only">Copied</span></button>
+    </div>
+  </div>
+  <div class="wrap mt-16 flex flex-wrap items-center justify-between gap-6 text-sm text-muted">
+    <p>&copy; 2026 Jordan Manoj &middot; gleanly and glyphly are Apache-2.0</p>
+    <nav class="flex flex-wrap gap-6" aria-label="Footer">
+      <a class="ulink" href="../">gleanly</a><a class="ulink" href="../docs/updates/">Updates</a><a class="ulink" href="https://github.com/JordanManoj/glyphly">GitHub</a><a class="ulink" href="https://pypi.org/project/glyphly/">PyPI</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// The 20 test lines: image + language name, from lines/lines.json.
+(() => {
+  const names = { en: "English", de: "German", ru: "Russian", el: "Greek", ar: "Arabic", he: "Hebrew", hi: "Hindi", bn: "Bengali", as: "Assamese", pa: "Punjabi", gu: "Gujarati", or: "Odia", kn: "Kannada", ml: "Malayalam", ta: "Tamil", te: "Telugu", th: "Thai", ko: "Korean", zh: "Chinese", ja: "Japanese" };
+  const ul = document.getElementById("lines");
+  for (const key of Object.keys(names)) {
+    const li = document.createElement("li");
+    li.className = "card flex flex-col gap-2 p-3";
+    li.innerHTML = `<span class="font-mono text-[.7rem] uppercase tracking-widest text-muted">${names[key]}</span><span class="flex h-10 items-center overflow-hidden rounded-md bg-white px-2"><img src="lines/${key}.png" alt="A printed line in ${names[key]}" loading="lazy" class="max-h-8 max-w-full object-contain object-left"></span>`;
+    ul.appendChild(li);
+  }
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
