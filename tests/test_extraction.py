@@ -259,3 +259,25 @@ def test_content_inside_a_second_head_is_kept() -> None:
     _repair(root)
     assert [c.tag for c in root] == ["head", "body"]
     assert "Sirens will sound" in " ".join(b.text for b in extract_html(root, None).blocks)
+
+
+def test_live_blog_keeps_every_update() -> None:
+    post = (
+        # nested as deep as real live blogs: the repeated post is far above the paragraphs
+        '<article class="post"><div class="post-in"><div class="wrap"><div class="body">'
+        '<div class="text"><div class="section"><div class="content">'
+        "<p>Update {n}: crews reopened the river road at noon, and the council said the "
+        "pumps would run through the night, while volunteers filled sandbags by the bridge "
+        "for the second day in a row.</p><p>Residents were asked to keep off the levee, "
+        "since the water was still rising slowly, and to follow the alerts.</p>"
+        "</div></div></div></div></div></div></article>"
+    )
+    html = (
+        "<html><body><nav><a href='/'>Home</a></nav><main><div class='stream'>"
+        + "".join(post.format(n=n) for n in range(1, 5))
+        + "</div></main><footer>Contact us</footer></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(html), None).blocks)
+    for n in range(1, 5):
+        assert f"Update {n}:" in text
+    assert "Contact us" not in text

@@ -81,6 +81,10 @@ STRONG_BOILERPLATE = {
 SUBSTANTIAL_TEXT = 500
 # How far up from the best block to look for repeated copies of it (split articles).
 LOOKALIKE_LEVELS = 3
+# How far up to look for a series of posts that holds the best block (live blogs), and how
+# much prose each other post of the series needs.
+SERIES_LEVELS = 8
+SERIES_PROSE = 200
 CAPTION_WORDS = {"caption", "credit", "credits"}
 BYLINE_WORDS = {"byline", "dateline", "timestamp", "tags", "author", "date", "meta", "posted"}
 # A lone link at the very start or end of the content ("Edit", "Back to top") is furniture.
@@ -559,6 +563,7 @@ class HtmlExtractor:
                 ):
                     keep.add(sib)
         keep |= self._lookalikes(top)
+        keep |= self._series(top)
         if len(keep) == 1:
             return top
         return self._restrict_to(keep)
@@ -584,6 +589,29 @@ class HtmlExtractor:
                 if self._prose_chars(el) >= 80:
                     found.add(el)
         return found
+
+    def _series(self, top: HtmlElement) -> set[HtmlElement]:
+        """Posts of a series that holds ``top`` (a live blog: every update in its own copy
+        of the same container). Each kept post holds prose and few links."""
+        for anc in list(top.iterancestors())[:SERIES_LEVELS]:
+            parent = anc.getparent()
+            cls = anc.get("class")
+            if parent is None or anc.tag in ("body", "html") or not cls:
+                continue
+            posts = [
+                sib
+                for sib in parent
+                if sib is not anc
+                and _is_element(sib)
+                and sib.tag == anc.tag
+                and sib.get("class") == cls
+                and not self._is_skipped(sib)
+                and self._link_density(sib) < 0.3
+                and self._prose_chars(sib) >= SERIES_PROSE
+            ]
+            if len(posts) >= 2:
+                return {anc, *posts}
+        return set()
 
     def _restrict_to(self, keep: set[HtmlElement]) -> HtmlElement:
         """Use the closest common ancestor of ``keep`` and skip everything off-path."""
