@@ -242,3 +242,20 @@ def test_second_html_tag_is_merged_into_one_body() -> None:
     root = parse_html(html)
     assert [c.tag for c in root] == ["head", "body"]
     assert "Sirens will sound" in " ".join(b.text for b in extract_html(root, None).blocks)
+
+
+def test_content_inside_a_second_head_is_kept() -> None:
+    # The tree newer libxml2 versions build for a page that starts again: the second
+    # page's content inside its <head>. Built by hand so every platform checks it.
+    from lxml import html as lxml_html
+
+    from gleanly.clean.html import _repair
+
+    root = lxml_html.document_fromstring("<html><head></head><body><p>Menu</p></body></html>")
+    second = lxml_html.Element("head")
+    lxml_html.etree.SubElement(second, "title").text = "x"
+    second.append(lxml_html.fragment_fromstring(f"<div>{ARTICLE}</div>"))
+    root.append(second)
+    _repair(root)
+    assert [c.tag for c in root] == ["head", "body"]
+    assert "Sirens will sound" in " ".join(b.text for b in extract_html(root, None).blocks)

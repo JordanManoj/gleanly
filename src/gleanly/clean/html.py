@@ -154,11 +154,10 @@ def _repair(root: HtmlElement) -> None:
     for el in [e for e in root.iter("html") if e is not root]:
         el.drop_tag()
     head, body = root.find("head"), root.find("body")
+    # Unwrap, never delete, a second head: some libxml2 versions put the second page's
+    # content inside it. Its <title>, <meta> and <script> are skipped by extraction anyway.
     for el in [e for e in root.iter("head", "body") if e is not head and e is not body]:
-        if el.tag == "head":  # a nested head's text is never content
-            el.getparent().remove(el)
-        else:
-            el.drop_tag()
+        el.drop_tag()
     if body is not None:  # whatever the nesting left beside the body belongs at its end
         for el in [c for c in root if c is not head and c is not body]:
             body.append(el)
