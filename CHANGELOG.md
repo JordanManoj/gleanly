@@ -15,6 +15,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ### Fixed
 
+- Articles that wrap every section in its own `<section>` (modern Wikipedia) keep every
+  section, not only the biggest.
 - Live blogs and other pages split into a series of posts (each update in its own copy of
   the same container, deep in the page) keep every post, not just one. Held-out: Zyte
   articles 0.940 -> 0.945, Google Trends 0.838 -> 0.841, CleanEval 0.891 -> 0.889.
@@ -32,6 +34,10 @@ All notable changes to gleanly are listed here. The format follows
 - The browser rung reads a page as a reader would: it scrolls down a screen at a time
   (lazy-loaded sections) and presses up to three "Load more" buttons, bounded to 8 screens
   and 10 seconds.
+- Modern-pages benchmark `bench/modern.py`: 202 of today's pages (Wikipedia in 7
+  languages, MDN, Kubernetes docs, Go blog), with answer keys from the publishers (their
+  plain-text extracts and Markdown sources). Held-out: gleanly 0.764, trafilatura 0.766,
+  readability 0.761; gleanly about twice as fast.
 - `python -m bench all` re-runs every published benchmark in turn (`python -m bench list`
   shows what each needs); benchmarks without their key or program are skipped, not faked.
   The extraction benchmark also runs trafilatura without comments, for a like-for-like

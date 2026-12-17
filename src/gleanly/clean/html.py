@@ -592,11 +592,14 @@ class HtmlExtractor:
 
     def _series(self, top: HtmlElement) -> set[HtmlElement]:
         """Posts of a series that holds ``top`` (a live blog: every update in its own copy
-        of the same container). Each kept post holds prose and few links."""
-        for anc in list(top.iterancestors())[:SERIES_LEVELS]:
+        of the same container; an encyclopedia article: every section in its own
+        <section>). Each kept post holds prose and few links."""
+        for anc in [top, *list(top.iterancestors())[:SERIES_LEVELS]]:
             parent = anc.getparent()
             cls = anc.get("class")
-            if parent is None or anc.tag in ("body", "html") or not cls:
+            if parent is None or anc.tag in ("body", "html"):
+                continue
+            if not cls and anc.tag not in ("section", "article"):  # a plain <div> says nothing
                 continue
             posts = [
                 sib

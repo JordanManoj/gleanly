@@ -17,6 +17,7 @@ import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,14 @@ BENCHES = [
         "main-content F1 on 8 labelled datasets (gleanly, trafilatura with and without "
         "comments, readability)",
         "downloads the datasets on first use",
+    ),
+    Bench(
+        "modern",
+        ["bench.modern", "run", "--split", "test"],
+        "main-content F1 on today's pages labelled by their publishers (Wikipedia in 7 "
+        "languages, MDN, Kubernetes docs, Go blog)",
+        "run `python -m bench.modern build` once (downloads the pages)",
+        lambda: (Path(__file__).parent / "modern_pages.json").exists(),
     ),
     Bench(
         "confidence",

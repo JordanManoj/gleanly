@@ -27,6 +27,7 @@ key or program is missing is skipped with the reason). Datasets download on firs
 | Against Firecrawl, 89 held-out pages (gleanly 0.921, Firecrawl 0.733) | `uv run python -m bench.firecrawl --per-dataset 15` (needs your own `FIRECRAWL_API_KEY`; about 89 credits, cached after the first run) |
 | Extraction confidence spots bad pages (AUROC 0.82) | `uv run python -m bench.confidence --split test` |
 | OCR on generated pages, held-out | `uv run python -m bench.ocr --split test` |
+| Modern pages labelled by their publishers, held-out (gleanly 0.764, trafilatura 0.766) | `uv run python -m bench.modern build`, then `uv run python -m bench.modern run --split test` |
 | Search: answer in the top 5 results, keyless (Wikipedia), 100 held-out SimpleQA questions (65%) | `uv run python -m bench.search --split test -n 100` |
 | OCR on real scans, glyphly vs Tesseract (34 languages) | in the glyphly repo: `uv run python -m bench.real fetch`, then `uv run python -m bench.real run --split all -v glyphly-auto,tesseract` (Tesseract 5.5 with its best models must be installed) |
 
@@ -246,6 +247,33 @@ On dev, if gleanly could always pick the better of its two extractors (container
 the block classifier) it would reach 0.928 macro: whole-page selectors trained on dev
 (leave-one-dataset-out) did not find it without costing the Zyte set, so the gap lies in
 choosing and extending the container, page by page.
+
+## Modern pages, labelled by their publishers (`bench/modern.py`, 2026-12-17)
+
+The eight datasets above are 2007-2018 snapshots. This set is today's pages, and its answer
+key comes from the publishers, not from us: Wikipedia's own plain-text extract (7
+languages: en, de, hi, ml, he, ar, ru), and the Markdown source of MDN docs, Kubernetes docs
+and Go blog posts. Pages are picked by a fixed hash from each site's own index (sitemap,
+blog index, Wikipedia's random list); a page whose key is under 80% visible on it is
+dropped as a mismatch. 202 pages; the URLs are in `bench/modern_pages.json`, the pages and
+keys download into `bench/data/modern/` (`python -m bench.modern build`). Structured-data
+keys (JSON-LD `articleBody`) were tried first: current news sites no longer publish them.
+
+| held-out (69 pages) | gleanly | trafilatura | readability |
+| --- | --- | --- | --- |
+| Go blog | **0.984** | 0.970 | 0.983 |
+| Kubernetes docs | 0.851 | 0.850 | **0.857** |
+| MDN docs | 0.862 | **0.869** | 0.703 |
+| Wikipedia (7 languages, macro) | 0.706 | 0.709 | **0.724** |
+| macro over the 10 groups | 0.764 | **0.766** | 0.761 |
+| time per page | **~50 ms** | ~90 ms | ~100+ ms |
+
+Dev (133 pages): gleanly 0.822, trafilatura 0.827, readability 0.772. Level with
+trafilatura on today's pages and about twice as fast. Tuned this round on dev: modern
+Wikipedia wraps every section in its own class-less `<section>`, and gleanly kept only the
+biggest; the series rule now covers `<section>`/`<article>` siblings (dev Hebrew 0.774 ->
+0.804, Hindi 0.895 -> 0.905; the older datasets unchanged). Known gap: list pages made
+almost entirely of links (one German list page scores 0.01 vs 0.82).
 
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 

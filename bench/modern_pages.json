@@ -1,0 +1,1218 @@
+{
+ "description": "Modern pages for bench/modern.py: URLs and answer-key URLs only.",
+ "picked": "2026-12-17",
+ "pages": [
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Capital_punishment_in_the_Democratic_Republic_of_the_Congo",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Capital%20punishment%20in%20the%20Democratic%20Republic%20of%20the%20Congo"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/2021_Pittsburgh_mayoral_election",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=2021%20Pittsburgh%20mayoral%20election"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Diebuster",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Diebuster"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/1972_San_Francisco_Giants_season",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=1972%20San%20Francisco%20Giants%20season"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Jacaranda,_University_of_Sydney",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Jacaranda%2C%20University%20of%20Sydney"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Mr._Do!",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Mr.%20Do%21"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/2024_China_League_One",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=2024%20China%20League%20One"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/List_of_prime_ministers_of_Belgium",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=List%20of%20prime%20ministers%20of%20Belgium"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Gaiutra_Bahadur",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Gaiutra%20Bahadur"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Ryan_AbilityLab",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Ryan%20AbilityLab"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Mr._Unlucky_Has_No_Choice_But_to_Kiss!",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Mr.%20Unlucky%20Has%20No%20Choice%20But%20to%20Kiss%21"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "en",
+   "url": "https://en.wikipedia.org/wiki/Compendium_of_postage_stamp_issuers_(R)",
+   "key_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Compendium%20of%20postage%20stamp%20issuers%20%28R%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Liste_der_Staatsoberh%C3%A4upter_1091",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Liste%20der%20Staatsoberh%C3%A4upter%201091"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Y%C5%AB_Serizawa",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Y%C5%AB%20Serizawa"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Elsa-Br%C3%A4ndstr%C3%B6m-Gymnasium_(Oberhausen)",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Elsa-Br%C3%A4ndstr%C3%B6m-Gymnasium%20%28Oberhausen%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Filmjahr_2024",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Filmjahr%202024"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Kobrow",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Kobrow"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Ernst_August_von_Hannover_(1845%E2%80%931923)",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Ernst%20August%20von%20Hannover%20%281845%E2%80%931923%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Mari%C3%A4_Heimsuchung_(Ergolding)",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Mari%C3%A4%20Heimsuchung%20%28Ergolding%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Sat.1_Nachrichten",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Sat.1%20Nachrichten"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Clutching_at_Straws_Tour",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Clutching%20at%20Straws%20Tour"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Mary_Somerville_(Astronomin)",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Mary%20Somerville%20%28Astronomin%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Wasserkraftwerk_San_Colombano",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Wasserkraftwerk%20San%20Colombano"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "de",
+   "url": "https://de.wikipedia.org/wiki/Avro_Lancaster",
+   "key_url": "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=Avro%20Lancaster"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B2-%E0%A4%AB%E0%A4%BC%E0%A4%BE%E0%A4%A4%E0%A4%BF%E0%A4%B0",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%85%E0%A4%B2-%E0%A4%AB%E0%A4%BC%E0%A4%BE%E0%A4%A4%E0%A4%BF%E0%A4%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A4%B0%E0%A5%87%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3_%E0%A4%AE%E0%A5%87%E0%A4%B9%E0%A5%87%E0%A4%B0",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%B9%E0%A4%B0%E0%A5%87%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3%20%E0%A4%AE%E0%A5%87%E0%A4%B9%E0%A5%87%E0%A4%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A5%87%E0%A4%95_%E0%A4%87%E0%A4%A8_%E0%A4%93%E0%A4%A1%E0%A4%BF%E0%A4%B6%E0%A4%BE",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%AE%E0%A5%87%E0%A4%95%20%E0%A4%87%E0%A4%A8%20%E0%A4%93%E0%A4%A1%E0%A4%BF%E0%A4%B6%E0%A4%BE"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%E0%A4%AF_200_%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A4%AF%E0%A5%87_%E0%A4%95%E0%A4%BE_%E0%A4%A8%E0%A5%8B%E0%A4%9F",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%E0%A4%AF%20200%20%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A4%AF%E0%A5%87%20%E0%A4%95%E0%A4%BE%20%E0%A4%A8%E0%A5%8B%E0%A4%9F"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC_%E0%A4%A8%E0%A4%B9%E0%A4%B0",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC%20%E0%A4%A8%E0%A4%B9%E0%A4%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%BF%E0%A4%9C%E0%A4%BC%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%A8",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%95%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%BF%E0%A4%9C%E0%A4%BC%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%A8"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A8_%E0%A4%A6%E0%A5%87%E0%A4%B6%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%AF%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7_(%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BF%E0%A4%A4%E0%A5%80%E0%A4%AF_%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7)",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A8%20%E0%A4%A6%E0%A5%87%E0%A4%B6%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3%20%E0%A4%AF%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7%20%28%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BF%E0%A4%A4%E0%A5%80%E0%A4%AF%20%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%9C%E0%A5%87%E0%A4%8F%E0%A4%B8%E0%A4%A1%E0%A4%AC%E0%A5%8D%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A5%82_%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%9C%E0%A5%87%E0%A4%8F%E0%A4%B8%E0%A4%A1%E0%A4%AC%E0%A5%8D%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A5%82%20%E0%A4%B8%E0%A4%AE%E0%A5%82%E0%A4%B9"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%A4%E0%A4%BF%E0%A4%B2%E0%A5%8B%E0%A4%95%E0%A4%AA%E0%A5%81%E0%A4%B0",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%A4%E0%A4%BF%E0%A4%B2%E0%A5%8B%E0%A4%95%E0%A4%AA%E0%A5%81%E0%A4%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "hi",
+   "url": "https://hi.wikipedia.org/wiki/%E0%A4%AB%E0%A4%BE%E0%A4%87%E0%A4%9F_%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%AC",
+   "key_url": "https://hi.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%A4%AB%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%AC"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%B8%E0%B4%B2%E0%B4%BF%E0%B4%82_%E0%B4%85%E0%B4%AC%E0%B5%8D%E0%B4%A6%E0%B5%81%E0%B5%BE_%E0%B4%95%E0%B4%B0%E0%B5%80%E0%B4%82",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%B8%E0%B4%B2%E0%B4%BF%E0%B4%82%20%E0%B4%85%E0%B4%AC%E0%B5%8D%E0%B4%A6%E0%B5%81%E0%B5%BE%20%E0%B4%95%E0%B4%B0%E0%B5%80%E0%B4%82"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%AE%E0%B4%BE%E0%B4%AA%E0%B4%BE",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%85%E0%B4%AE%E0%B4%BE%E0%B4%AA%E0%B4%BE"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%AC%E0%B5%87%E0%B5%BC%E0%B4%A1%E0%B5%8D_%E0%B4%B2%E0%B5%88%E0%B4%AB%E0%B5%8D_%E0%B4%87%E0%B4%A8%E0%B5%8D%E0%B4%B1%E0%B5%BC%E0%B4%A8%E0%B4%BE%E0%B4%B7%E0%B4%A3%E0%B5%BD",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%AC%E0%B5%87%E0%B5%BC%E0%B4%A1%E0%B5%8D%20%E0%B4%B2%E0%B5%88%E0%B4%AB%E0%B5%8D%20%E0%B4%87%E0%B4%A8%E0%B5%8D%E0%B4%B1%E0%B5%BC%E0%B4%A8%E0%B4%BE%E0%B4%B7%E0%B4%A3%E0%B5%BD"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%A4%E0%B5%81%E0%B5%BC%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BF%E0%B4%B7%E0%B5%8D_%E0%B4%AD%E0%B4%BE%E0%B4%B7",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%A4%E0%B5%81%E0%B5%BC%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BF%E0%B4%B7%E0%B5%8D%20%E0%B4%AD%E0%B4%BE%E0%B4%B7"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B5%8D%E0%B4%A1%E0%B4%B9%E0%B4%BE%E0%B5%BC_(%E0%B4%9A%E0%B4%B2%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%BF%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82)",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B5%8D%E0%B4%A1%E0%B4%B9%E0%B4%BE%E0%B5%BC%20%28%E0%B4%9A%E0%B4%B2%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%BF%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%A6%E0%B5%81%E0%B5%BD%E0%B4%96%E0%B5%BC_%E0%B4%B8%E0%B5%BD%E0%B4%AE%E0%B4%BE%E0%B5%BB",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%A6%E0%B5%81%E0%B5%BD%E0%B4%96%E0%B5%BC%20%E0%B4%B8%E0%B5%BD%E0%B4%AE%E0%B4%BE%E0%B5%BB"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%AA%E0%B5%8D%E0%B4%A8%E0%B4%BE%E0%B4%9F%E0%B4%A8%E0%B4%82_(%E0%B4%9A%E0%B4%B2%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%BF%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82)",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%AA%E0%B5%8D%E0%B4%A8%E0%B4%BE%E0%B4%9F%E0%B4%A8%E0%B4%82%20%28%E0%B4%9A%E0%B4%B2%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%BF%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%8E%E0%B5%BB._%E0%B4%97%E0%B5%8B%E0%B4%B5%E0%B4%BF%E0%B4%A8%E0%B5%8D%E0%B4%A6%E0%B4%AE%E0%B5%87%E0%B4%A8%E0%B5%8B%E0%B5%BB",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%8E%E0%B5%BB.%20%E0%B4%97%E0%B5%8B%E0%B4%B5%E0%B4%BF%E0%B4%A8%E0%B5%8D%E0%B4%A6%E0%B4%AE%E0%B5%87%E0%B4%A8%E0%B5%8B%E0%B5%BB"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%B8%E0%B5%82%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BC_%E0%B4%AE%E0%B4%BE%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B5%8B_%E0%B4%B2%E0%B4%BE%E0%B5%BB%E0%B4%A1%E0%B5%8D",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%B8%E0%B5%82%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BC%20%E0%B4%AE%E0%B4%BE%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B5%8B%20%E0%B4%B2%E0%B4%BE%E0%B5%BB%E0%B4%A1%E0%B5%8D"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%B8%E0%B5%8D%E0%B4%AE%E0%B4%BE%E0%B5%BC%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B5%8D_%E0%B4%AB%E0%B5%8B%E0%B5%BA",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%B8%E0%B5%8D%E0%B4%AE%E0%B4%BE%E0%B5%BC%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B5%8D%20%E0%B4%AB%E0%B5%8B%E0%B5%BA"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%B0%E0%B4%9C%E0%B5%8B",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%AE%E0%B4%B0%E0%B4%9C%E0%B5%8B"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ml",
+   "url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B5%BB%E0%B4%A1%E0%B5%8D%E0%B4%B0%E0%B4%BF%E0%B4%AF_%E0%B4%8E%E0%B4%82._%E0%B4%98%E0%B5%86%E0%B4%B8%E0%B5%8D",
+   "key_url": "https://ml.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%E0%B4%86%E0%B5%BB%E0%B4%A1%E0%B5%8D%E0%B4%B0%E0%B4%BF%E0%B4%AF%20%E0%B4%8E%E0%B4%82.%20%E0%B4%98%E0%B5%86%E0%B4%B8%E0%B5%8D"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%93%D7%95%D7%A8%D7%99%D7%9F_%D7%A4%D7%A8%D7%A0%D7%A7%D7%A4%D7%95%D7%A8%D7%98",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%93%D7%95%D7%A8%D7%99%D7%9F%20%D7%A4%D7%A8%D7%A0%D7%A7%D7%A4%D7%95%D7%A8%D7%98"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%94%D7%9E%D7%AA%D7%A7%D7%A4%D7%94_%D7%91%D7%93%D7%A8%D7%95%D7%9D_%D7%90%D7%95%D7%A7%D7%A8%D7%90%D7%99%D7%A0%D7%94",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%94%D7%9E%D7%AA%D7%A7%D7%A4%D7%94%20%D7%91%D7%93%D7%A8%D7%95%D7%9D%20%D7%90%D7%95%D7%A7%D7%A8%D7%90%D7%99%D7%A0%D7%94"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/GeForce_700",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=GeForce%20700"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%A9%D7%AA_%D7%9E%D7%A9%D7%97%D7%A7%D7%99_%D7%97%D7%91%D7%A8%D7%94",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%A4%D7%A8%D7%A9%D7%AA%20%D7%9E%D7%A9%D7%97%D7%A7%D7%99%20%D7%97%D7%91%D7%A8%D7%94"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%94%D7%90%D7%99%D7%9E%D7%A4%D7%A8%D7%99%D7%94_%D7%94%D7%94%D7%95%D7%9C%D7%A0%D7%93%D7%99%D7%AA",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%94%D7%90%D7%99%D7%9E%D7%A4%D7%A8%D7%99%D7%94%20%D7%94%D7%94%D7%95%D7%9C%D7%A0%D7%93%D7%99%D7%AA"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%94%D7%A0%D7%A8%D7%99_%D7%94%D7%A8%D7%91%D7%99%D7%A2%D7%99,_%D7%9E%D7%9C%D7%9A_%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%94",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%94%D7%A0%D7%A8%D7%99%20%D7%94%D7%A8%D7%91%D7%99%D7%A2%D7%99%2C%20%D7%9E%D7%9C%D7%9A%20%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%94"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%92%D7%91%D7%A8%D7%99%D7%90%D7%9C_%D7%90%D7%A1%D7%A7%D7%9C%D7%A1",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%92%D7%91%D7%A8%D7%99%D7%90%D7%9C%20%D7%90%D7%A1%D7%A7%D7%9C%D7%A1"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%A9%D7%97%D7%A8%D7%95%D7%A8_%D7%A4%D7%A8%D7%99%D7%96",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%A9%D7%97%D7%A8%D7%95%D7%A8%20%D7%A4%D7%A8%D7%99%D7%96"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%98%D7%9E%D7%9F_%D7%A0%D7%92%D7%93_%D7%A1%D7%95%D7%A4%D7%A8%D7%9E%D7%9F:_%D7%A9%D7%97%D7%A8_%D7%94%D7%A6%D7%93%D7%A7",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%91%D7%90%D7%98%D7%9E%D7%9F%20%D7%A0%D7%92%D7%93%20%D7%A1%D7%95%D7%A4%D7%A8%D7%9E%D7%9F%3A%20%D7%A9%D7%97%D7%A8%20%D7%94%D7%A6%D7%93%D7%A7"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%A1%D7%99%D7%A7%D7%90_%D7%90%D7%94%D7%A8%D7%95%D7%A0%D7%99",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%99%D7%A2%D7%A7%D7%91%20%D7%A1%D7%99%D7%A7%D7%90%20%D7%90%D7%94%D7%A8%D7%95%D7%A0%D7%99"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%94%D7%9C%D7%99%D7%9A_%D7%94%D7%A4%D7%A8%D7%94",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%94%D7%9C%D7%99%D7%9A%20%D7%94%D7%A4%D7%A8%D7%94"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "he",
+   "url": "https://he.wikipedia.org/wiki/%D7%93%D7%95%22%D7%97_%D7%94%D7%A8%D7%99%D7%A1%D7%95%D7%9F",
+   "key_url": "https://he.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D7%93%D7%95%22%D7%97%20%D7%94%D7%A8%D7%99%D7%A1%D7%95%D7%9F"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AA%D9%88%D8%A3%D9%85_%D8%A7%D9%84%D8%AE%D9%85%D8%A7%D8%B3%D9%8A_%D8%A7%D9%84%D9%85%D8%AA%D9%85%D8%A7%D8%AB%D9%84",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%A7%D9%84%D8%AA%D9%88%D8%A3%D9%85%20%D8%A7%D9%84%D8%AE%D9%85%D8%A7%D8%B3%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D9%85%D8%A7%D8%AB%D9%84"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B9%D9%8A%D8%AB%D8%A7%D9%86",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D8%B9%D9%8A%D8%AB%D8%A7%D9%86"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%AE%D8%B2%D9%8A%D9%86_%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%AA%D8%AE%D8%B2%D9%8A%D9%86%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%B5%D8%B1%D8%B9",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%B5%D8%B1%D8%B9"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9_%D9%84%D9%84%D8%B1%D8%BA%D8%A8%D9%8A",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%20%D9%84%D9%84%D8%B1%D8%BA%D8%A8%D9%8A"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%B1%D8%B2%D9%8A%D9%82%D8%A9_%D8%B9%D8%AF%D9%86%D8%A7%D9%86%D9%8A",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%B1%D8%B2%D9%8A%D9%82%D8%A9%20%D8%B9%D8%AF%D9%86%D8%A7%D9%86%D9%8A"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B7%D9%88%D9%84%D8%A9_%D8%A3%D9%85%D9%85_%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7_1988",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%A8%D8%B7%D9%88%D9%84%D8%A9%20%D8%A3%D9%85%D9%85%20%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7%201988"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%B1%D8%B6%D8%A7_%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%D9%8A",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%B9%D9%84%D9%8A%20%D8%A7%D9%84%D8%B1%D8%B6%D8%A7%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%D9%8A"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%84%D9%85%D8%B3",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%84%D9%85%D8%B3"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%AE%D8%A7%D9%85%D9%8A%D8%A9_%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D9%86%D8%AE%D8%A7%D9%85%D9%8A%D8%A9%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ar",
+   "url": "https://ar.wikipedia.org/wiki/%D9%85%D9%82%D8%A8%D8%B1%D8%A9_%D8%AA%D8%AD%D9%88%D8%AA_%D9%88%D8%AC%D8%AD%D9%88%D8%AA%D9%8A-%D8%A5%D9%85-%D8%AD%D8%A8",
+   "key_url": "https://ar.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D9%85%D9%82%D8%A8%D8%B1%D8%A9%20%D8%AA%D8%AD%D9%88%D8%AA%20%D9%88%D8%AC%D8%AD%D9%88%D8%AA%D9%8A-%D8%A5%D9%85-%D8%AD%D8%A8"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82_%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BF%D0%BE_%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%83_2011",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%A7%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82%20%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%BF%D0%BE%20%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%83%202011"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D1%8D%D0%BC%D0%B0_(%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC)",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%9D%D0%BE%D1%8D%D0%BC%D0%B0%20%28%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%A4%D0%B8%D0%BF%D0%BF%D1%81",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%A4%D0%B8%D0%BF%D0%BF%D1%81"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%BD%D0%B5%D0%B2,_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B9",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%A2%D0%B0%D0%BD%D0%B5%D0%B2%2C%20%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B9"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B5%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%B2%D0%B0%D1%80%D0%B4%D0%B8%D1%8F",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%9F%D1%80%D0%B5%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D0%B2%D0%B0%D1%80%D0%B4%D0%B8%D1%8F"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D1%8F_%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B3%D0%BE_(%D0%A2%D0%B0%D0%B8%D0%BB%D0%B0%D0%BD%D0%B4)",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D1%8F%20%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B3%D0%BE%20%28%D0%A2%D0%B0%D0%B8%D0%BB%D0%B0%D0%BD%D0%B4%29"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B3%D0%BE%D1%80%D0%BD%D1%8B%D0%B9,_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%9D%D0%B0%D0%B3%D0%BE%D1%80%D0%BD%D1%8B%D0%B9%2C%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9%20%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%D0%B5%D0%BD%D0%BA%D0%BE,_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%D0%B5%D0%BD%D0%BA%D0%BE%2C%20%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%B1%D0%B0%D0%BB%D1%8F%D0%BD,_%D0%98%D1%81%D0%BA%D1%83%D0%B8_%D0%9C%D0%B8%D1%80%D0%B8%D0%BA%D0%BE%D0%B2%D0%BD%D0%B0",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%90%D0%B1%D0%B0%D0%BB%D1%8F%D0%BD%2C%20%D0%98%D1%81%D0%BA%D1%83%D0%B8%20%D0%9C%D0%B8%D1%80%D0%B8%D0%BA%D0%BE%D0%B2%D0%BD%D0%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D0%BD%D0%BE%D0%B3%D0%B8%D0%B4_%D0%B8%D0%B7%D0%B2%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D1%86%D0%B0",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%9A%D0%B8%D0%BD%D0%BE%D0%B3%D0%B8%D0%B4%20%D0%B8%D0%B7%D0%B2%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D1%86%D0%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0_%D0%94%D0%B5-%D0%9B%D0%BE%D0%BD%D0%B3%D0%B0",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%20%D0%94%D0%B5-%D0%9B%D0%BE%D0%BD%D0%B3%D0%B0"
+  },
+  {
+   "source": "wikipedia",
+   "lang": "ru",
+   "url": "https://ru.wikipedia.org/wiki/%D0%A3%D0%BB%D1%8C%D0%B1%D1%80%D0%B8%D1%85%D1%82,_%D0%92%D0%B0%D0%BB%D1%8C%D1%82%D0%B5%D1%80",
+   "key_url": "https://ru.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=%D0%A3%D0%BB%D1%8C%D0%B1%D1%80%D0%B8%D1%85%D1%82%2C%20%D0%92%D0%B0%D0%BB%D1%8C%D1%82%D0%B5%D1%80"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-to",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/reference/headers/content-security-policy/report-to/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/isContentEditable",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/htmlelement/iscontenteditable/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/ScrollTimeline",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/scrolltimeline/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/mediaquerylist/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/find",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/window/find/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainYearMonth/inLeapYear",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/reference/global_objects/temporal/plainyearmonth/inleapyear/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/GPUBindGroup/label",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/gpubindgroup/label/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/write",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/clipboard/write/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/WakeLock",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/wakelock/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/backgroundfetchclick_event",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/serviceworkerglobalscope/backgroundfetchclick_event/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Breadcrumb_navigation",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/how_to/layout_cookbook/breadcrumb_navigation/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileEntry/createWriter",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/filesystemfileentry/createwriter/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/metadata",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/svg/reference/element/metadata/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-inline-start-style",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/reference/properties/border-inline-start-style/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-padding-inline-end",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/reference/properties/scroll-padding-inline-end/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/currentRemoteDescription",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/rtcpeerconnection/currentremotedescription/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/SVGScriptElement",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/svgscriptelement/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sign",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/reference/global_objects/math/sign/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioDestinationNode",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/mediastreamaudiodestinationnode/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/pause",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/speechsynthesis/pause/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemObserver",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/filesystemobserver/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Basic_Terminology",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/indexeddb_api/basic_terminology/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/adopt",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/reference/global_objects/asyncdisposablestack/adopt/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/SVGTextPositioningElement",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/svgtextpositioningelement/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationMessage/linePos",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/gpucompilationmessage/linepos/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/XRSpace",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/xrspace/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerenter_event",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/element/pointerenter_event/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/prefer_related_applications",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/progressive_web_apps/manifest/reference/prefer_related_applications/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setGeolocationOverride",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/webdriver/reference/bidi/modules/emulation/setgeolocationoverride/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Object_Model/CSS_Declaration_Block",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/css_object_model/css_declaration_block/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioTrack",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/audiotrack/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Animation/finish",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/animation/finish/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Text_decoration/Text_shadows",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/guides/text_decoration/text_shadows/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/SVGSVGElement/y",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/svgsvgelement/y/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Tutorials/CycleTracker/JavaScript_functionality",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/progressive_web_apps/tutorials/cycletracker/javascript_functionality/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/data",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/html/reference/elements/data/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/previousElementSibling",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/characterdata/previouselementsibling/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGLBuffer",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/webglbuffer/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Subscriber/complete",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/subscriber/complete/index.md"
+  },
+  {
+   "source": "mdn",
+   "lang": "en",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/setPrototypeOf",
+   "key_url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/reference/global_objects/proxy/proxy/setprototypeof/index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/security/linux-security/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/security/linux-security.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/security/linux-security/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_scheduler.conf/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_scheduler.conf.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_scheduler.conf/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_kube-proxy/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_kube-proxy.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_kube-proxy/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubernetes-api/definitions/field-selector-requirement-v1-meta/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/definitions/field-selector-requirement-v1-meta.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/definitions/field-selector-requirement-v1-meta/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/configure-pod-container/assign-pods-nodes.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/configure-pod-container/assign-pods-nodes/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/administer-cluster/configure-upgrade-etcd.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/administer-cluster/configure-upgrade-etcd/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/config-api/kuberc.v1alpha1/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/config-api/kuberc.v1alpha1.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/config-api/kuberc.v1alpha1/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/working-with-objects/field-selectors.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/working-with-objects/field-selectors/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/security/hardening-guide/dynamic-resource-allocation/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/security/hardening-guide/dynamic-resource-allocation.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/security/hardening-guide/dynamic-resource-allocation/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/configuration/configmap.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/configuration/configmap/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/manage-daemon/create-daemon-set/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/manage-daemon/create-daemon-set.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/manage-daemon/create-daemon-set/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/extend-kubernetes.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/extend-kubernetes/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_certificate/kubectl_certificate_deny/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_certificate/kubectl_certificate_deny.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_certificate/kubectl_certificate_deny/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_preflight/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_preflight.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_preflight/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_etcd-healthcheck-client/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_etcd-healthcheck-client.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_certs/kubeadm_certs_renew_etcd-healthcheck-client/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubernetes-api/storage/volume-attachment-v1/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/storage/volume-attachment-v1.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/storage/volume-attachment-v1/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/manage-kubernetes-objects/declarative-config.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/manage-kubernetes-objects/declarative-config/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubectl/jsonpath/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/jsonpath.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/jsonpath/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/job/parallel-processing-expansion/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/job/parallel-processing-expansion.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/job/parallel-processing-expansion/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-single-cluster/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/access-application-cluster/configure-access-single-cluster.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/access-application-cluster/configure-access-single-cluster/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubernetes-api/storage/storage-class-v1/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/storage/storage-class-v1.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/storage/storage-class-v1/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_post-upgrade/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_post-upgrade.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_upgrade/kubeadm_upgrade_apply_phase_post-upgrade/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/working-with-objects/namespaces.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/working-with-objects/namespaces/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_selector/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_set/kubectl_set_selector.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_set/kubectl_set_selector/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/windows/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/debug/debug-cluster/windows.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/debug/debug-cluster/windows/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_externalname/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_externalname.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_externalname/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/windows/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/windows.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/windows/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/init-containers.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/init-containers/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/scheduling-eviction/scheduling-framework.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/scheduling-eviction/scheduling-framework/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-config/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/kubeadm-config.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/kubeadm-config/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-termination.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-termination/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_all/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_all.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-prepare_all/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/kubernetes-api/scheduling/workload-v1beta1/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/scheduling/workload-v1beta1.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/kubernetes-api/scheduling/workload-v1beta1/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/concepts/overview/kubernetes-api/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/kubernetes-api.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/kubernetes-api/_index.md"
+  },
+  {
+   "source": "k8s",
+   "lang": "en",
+   "url": "https://kubernetes.io/docs/reference/node/node-labels/",
+   "key_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/node/node-labels.md|https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/node/node-labels/_index.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/normalization",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/normalization.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/gopher",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/gopher.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/gofmt",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/gofmt.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/introducing-gofix",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/introducing-gofix.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/go1.13",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/go1.13.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/survey2026-announce",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/survey2026-announce.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/go116-module-changes",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/go116-module-changes.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/2years",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/2years.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/tutorials-go1.18",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/tutorials-go1.18.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/why-generics",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/why-generics.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/go1-preview",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/go1-preview.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/module-compatibility",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/module-compatibility.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/execution-traces-2024",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/execution-traces-2024.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/go2draft",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/go2draft.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/15years",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/15years.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/rebuild",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/rebuild.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/survey2023-q1",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/survey2023-q1.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/cgo",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/cgo.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/gofix",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/gofix.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/go1.24",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/go1.24.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/race-detector",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/race-detector.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/gob",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/gob.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/7years",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/7years.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/survey2020",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/survey2020.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/using-go-modules",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/using-go-modules.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/sydney-gtug",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/sydney-gtug.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/http-connection-reuse",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/http-connection-reuse.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/appengine-dec2013",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/appengine-dec2013.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/hello-china",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/hello-china.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/pgo",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/pgo.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/path-security",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/path-security.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/11years",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/11years.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/gophercon2015",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/gophercon2015.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/protobuf",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/protobuf.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/generics-next-step",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/generics-next-step.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/go1.17",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/go1.17.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/pkgsite-redesign",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/pkgsite-redesign.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/4years",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/4years.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/go2-here-we-come",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/go2-here-we-come.md"
+  },
+  {
+   "source": "goblog",
+   "lang": "en",
+   "url": "https://go.dev/blog/pkgsite-api",
+   "key_url": "https://raw.githubusercontent.com/golang/website/master/_content/blog/pkgsite-api.md"
+  }
+ ]
+}
