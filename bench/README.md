@@ -281,6 +281,12 @@ dev modern macro 0.822 -> 0.832 (trafilatura 0.827); older datasets dev 0.904 (u
 held-out 0.905. The held-out modern split has no list page, so it stays at 0.764. It also
 fixed nested sub-items that were dropped when they were short.
 
+Login and paywall overlays (same day): login, signin, signup, registration, paywall and
+overlay joined the boilerplate class words; dev Google Trends 0.792 -> 0.799, nothing else
+moved (held-out unchanged, 0.905). Tried and dropped: keeping a sibling of the chosen
+container when its prose sits too deep to vote (product feature copy, recipe methods); it
+did not help Google Trends and cost CleanPortalEval 0.967 -> 0.949.
+
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 
 Firecrawl's `/v2/parse` endpoint read the same saved HTML as gleanly (no live-site drift),

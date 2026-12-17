@@ -15,6 +15,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ### Fixed
 
+- Login, sign-up and paywall overlays no longer win over a short article (class names with
+  login, signin, signup, registration, paywall or overlay count as boilerplate).
 - List pages (rulers, works, timelines) are kept when their items say something beside
   their links; before, they were taken for menus and dropped (one Wikipedia list page
   scored 0.01, now 0.96). Short nested list items are no longer lost with them.

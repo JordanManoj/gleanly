@@ -59,7 +59,7 @@ BOILERPLATE_WORDS = {
     "nav", "navbar", "navigation", "menu", "footer", "sidebar", "breadcrumb", "breadcrumbs",
     "cookie", "cookies", "consent", "gdpr", "banner", "advert", "advertisement", "ad", "ads",
     "promo", "promotion", "promotional", "sponsored", "share", "sharing", "social", "related",
-    "newsletter", "subscribe",
+    "newsletter", "subscribe", "login", "signin", "signup", "registration", "paywall", "overlay",
     "comment", "comments", "popup", "modal", "masthead", "topbar", "toolbar", "pagination",
     "skip", "sr-only", "visually-hidden",
 }  # fmt: skip

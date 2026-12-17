@@ -308,3 +308,19 @@ def test_list_page_keeps_its_annotated_lists() -> None:
         assert f"Ruler Number {n}" in text
     assert "Contact" not in text
     assert "newspaper of the time" not in text
+
+
+def test_login_overlay_does_not_beat_a_short_article() -> None:
+    para = (
+        "<p>The singer said on Tuesday that the tour would go ahead in the spring, after "
+        "months of talks with the venues, and that tickets bought last year stay valid.</p>"
+    )
+    overlay = (
+        "<section class='public-login'><div class='overlay-content'>"
+        + "<p>Sign in, or sign up, with Google, Apple, Facebook, X, or email, and we will "
+        "send a confirmation email, which you open, read, and click, within a day.</p>" * 2 + "</div></section>"
+    )
+    html = f"<html><body><article>{para * 3}</article>{overlay}</body></html>"
+    text = " ".join(b.text for b in extract_html(parse_html(html), None).blocks)
+    assert "tour would go ahead" in text
+    assert "confirmation email" not in text
