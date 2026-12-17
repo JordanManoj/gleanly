@@ -21,6 +21,9 @@ from gleanly.models import BlockType
 _WS = re.compile(r"\s+")
 _HSPACE = re.compile(r"[ \t\f\v\r]+")
 _XML_DECL = re.compile(r"^\s*<\?xml[^>]*\?>", re.I)
+# </body> and </html> end nothing a browser would act on: content after them still goes in
+# the body. libxml2 versions differ on what follows them, so they are dropped before parsing.
+_DOC_END = re.compile(r"</(?:body|html)\s*>", re.I)
 _MD_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 _MD_MARKS = re.compile(r"[*`#>|]+")
 _LANG_CLASS = re.compile(r"(?:language|lang)-([\w+#.-]+)", re.I)
@@ -132,7 +135,7 @@ def markdown_to_plain(md: str) -> str:
 
 
 def parse_html(text: str) -> HtmlElement:
-    text = _XML_DECL.sub("", text)
+    text = _DOC_END.sub("", _XML_DECL.sub("", text))
     if not text.strip():
         text = "<html><body></body></html>"
     try:
