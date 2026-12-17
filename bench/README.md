@@ -218,6 +218,32 @@ comments by default; gleanly with `include_comments=True` scores 0.901 there aga
 trafilatura's 0.895). Comments stay off by default because they cost every dataset whose
 labels leave them out (Zyte, CleanPortalEval, L3S, Readability).
 
+## Like for like with trafilatura, and broken HTML repaired (2026-12-17)
+
+Trafilatura keeps reader comments by default and gleanly leaves them out, so the bench now
+runs both settings of both tools (`trafilatura-no-comments` is trafilatura with
+`include_comments=False`). One fix this round: libxml2 mis-nests two kinds of broken page
+that browsers display fine (an unknown tag in `<head>` keeps the whole page in `<head>`; a
+page that ends and starts again leaves several `<body>`s side by side), so `parse_html` now
+repairs the tree the way a browser would. 58 of the ~3,975 pages have such a tree; on dev
+L3S rose 0.917 -> 0.922, no dataset worse.
+
+Held-out (test split), all eight datasets:
+
+| | gleanly | trafilatura 2.3.1 |
+| --- | --- | --- |
+| comments off (gleanly's default) | **0.904** | 0.902 |
+| comments on (trafilatura's default) | 0.908 | **0.910** |
+| ms/page (comments off) | **27** | 36 |
+
+Level on accuracy, about 1.4x faster. Where trafilatura still leads, comments off:
+Zyte articles (0.940 vs 0.962), Google Trends (0.838 vs 0.850), Readability (0.929 vs 0.934).
+Where gleanly leads: L3S (0.941 vs 0.917), CleanPortalEval, Dragnet, CETD (without comments).
+On dev, if gleanly could always pick the better of its two extractors (container scoring vs
+the block classifier) it would reach 0.928 macro: whole-page selectors trained on dev
+(leave-one-dataset-out) did not find it without costing the Zyte set, so the gap lies in
+choosing and extending the container, page by page.
+
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 
 Firecrawl's `/v2/parse` endpoint read the same saved HTML as gleanly (no live-site drift),

@@ -136,9 +136,43 @@ def parse_html(text: str) -> HtmlElement:
     if not text.strip():
         text = "<html><body></body></html>"
     try:
-        return lxml_html.document_fromstring(text)
+        root = lxml_html.document_fromstring(text)
     except (etree.ParserError, ValueError):
         return lxml_html.document_fromstring("<html><body></body></html>")
+    _repair(root)
+    return root
+
+
+# What may stand in <head>; anything else there was meant for the body.
+_HEAD_TAGS = {"title", "meta", "link", "style", "script", "base", "noscript", "template"}
+
+
+def _repair(root: HtmlElement) -> None:
+    """Undo two ways libxml2 mis-nests broken pages that browsers display fine: an
+    unknown tag in <head> keeps the whole page inside <head>, and a second <html> tag
+    nests a whole document (with its own body) inside the first."""
+    for el in [e for e in root.iter("html") if e is not root]:
+        el.drop_tag()
+    head, body = root.find("head"), root.find("body")
+    for el in [e for e in root.iter("head", "body") if e is not head and e is not body]:
+        if el.tag == "head":  # a nested head's text is never content
+            el.getparent().remove(el)
+        else:
+            el.drop_tag()
+    if body is not None:  # whatever the nesting left beside the body belongs at its end
+        for el in [c for c in root if c is not head and c is not body]:
+            body.append(el)
+    if head is None:
+        return
+    misplaced = (i for i, c in enumerate(head) if _is_element(c) and c.tag not in _HEAD_TAGS)
+    stray = next(misplaced, None)
+    if stray is None:
+        return
+    if body is None:
+        body = lxml_html.Element("body")
+        root.append(body)
+    for i, el in enumerate(list(head)[stray:]):
+        body.insert(i, el)
 
 
 def _norm(text: str | None) -> str:

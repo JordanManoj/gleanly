@@ -51,6 +51,12 @@ def _trafilatura(html: str, url: str | None) -> str:
     return trafilatura.extract(html, url=url, favor_precision=False) or ""
 
 
+def _trafilatura_no_comments(html: str, url: str | None) -> str:
+    import trafilatura
+
+    return trafilatura.extract(html, url=url, favor_precision=False, include_comments=False) or ""
+
+
 def _readability(html: str, url: str | None) -> str:
     from readability import Document
 
@@ -67,6 +73,7 @@ def available() -> dict[str, Extractor]:
         import trafilatura  # noqa: F401
 
         out["trafilatura"] = _trafilatura
+        out["trafilatura-no-comments"] = _trafilatura_no_comments  # gleanly's default
     except ImportError:
         pass
     try:

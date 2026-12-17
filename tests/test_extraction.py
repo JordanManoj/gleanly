@@ -215,3 +215,30 @@ def test_page_of_data_tables_keeps_the_tables() -> None:
     out = with_tables(extract_html(root, None), root, None)
     text = "\n".join(b.text for b in out.blocks)
     assert "| Week 8 | NYG | 56 |" in text
+
+
+ARTICLE = (
+    "<p>The council voted on Thursday to join the flood warning network, ending years "
+    "in which each town bought and kept its own river gauges.</p>"
+    "<p>Sirens will sound in all four towns when any gauge passes the red line, and "
+    "text alerts will give the expected peak time and level.</p>"
+)
+
+
+def test_unknown_tag_in_head_does_not_hide_the_page() -> None:
+    # libxml2 keeps everything after an unknown tag in <head>; browsers show it as the body
+    html = f"<html><head><title>T</title><mbox><div>{ARTICLE}</div></head></html>"
+    root = parse_html(html)
+    assert [c.tag for c in root] == ["head", "body"]
+    assert "Sirens will sound" in " ".join(b.text for b in extract_html(root, None).blocks)
+
+
+def test_second_html_tag_is_merged_into_one_body() -> None:
+    # a page that ends and starts again: libxml2 leaves several heads and bodies side by side
+    html = (
+        "<html><head></head><body><p>Menu</p></body></html><script>x</script>"
+        f"<html><head><title>x</title></head><body><div>{ARTICLE}</div></body></html>"
+    )
+    root = parse_html(html)
+    assert [c.tag for c in root] == ["head", "body"]
+    assert "Sirens will sound" in " ".join(b.text for b in extract_html(root, None).blocks)

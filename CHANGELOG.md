@@ -13,6 +13,12 @@ All notable changes to gleanly are listed here. The format follows
   since Wikipedia's search needs almost every word to match. On 100 held-out SimpleQA
   questions the answer is in the top 5 results for 65% of questions (was 31%).
 
+### Fixed
+
+- Broken pages that browsers display fine no longer lose their content: an unknown tag in
+  `<head>` (which kept the whole page inside `<head>`) or a page that ends and starts again
+  (several `<body>`s side by side) is repaired at parse time, as a browser would.
+
 ### Added
 
 - Search benchmark `bench/search.py` (SimpleQA, MIT): answer found in the top k results,
