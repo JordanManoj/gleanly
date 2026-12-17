@@ -53,6 +53,13 @@ BENCHES = [
         lambda: (Path(__file__).parent / "modern_pages.json").exists(),
     ),
     Bench(
+        "structured",
+        ["bench.structured", "run", "--split", "all"],
+        "recipe and shop pages: share of the publisher's recipe or product text captured",
+        "run `python -m bench.structured build` once (downloads the pages)",
+        lambda: (Path(__file__).parent / "structured_pages.json").exists(),
+    ),
+    Bench(
         "confidence",
         ["bench.confidence", "--split", "test"],
         "does gleanly's extraction confidence spot bad pages (AUROC)",

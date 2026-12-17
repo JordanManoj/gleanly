@@ -287,6 +287,29 @@ moved (held-out unchanged, 0.905). Tried and dropped: keeping a sibling of the c
 container when its prose sits too deep to vote (product feature copy, recipe methods); it
 did not help Google Trends and cost CleanPortalEval 0.967 -> 0.949.
 
+## Recipe and shop pages (`bench/structured.py`, 2026-12-18)
+
+Recipe and shop pages are where main-content extractors fail most: the recipe card or the
+product copy sits apart from the story or the reviews. The key is the publisher's own
+schema.org text (a `Recipe`'s ingredients and steps, a `Product`'s description), keeping
+only the lines visible on the page. Score: recall of the key's words (the key is part of
+the content, so precision is not measured), with the median output length beside it.
+Pages picked by hash from each site's sitemap, robots.txt respected: 48 recipes from six
+sites (BBC Good Food, Budget Bytes, Minimalist Baker, Love and Lemons, RecipeTin Eats,
+Marmiton) and 10 product pages (Gymshark, IKEA); the other shops tried blocked honest
+crawlers, hid the description, or had too short a one.
+
+| recall (median words) | gleanly + data | gleanly, page only | trafilatura | readability |
+| --- | --- | --- | --- | --- |
+| recipes (48) | **0.985** (838) | 0.856 (838) | 0.929 (1194) | 0.734 (680) |
+| product pages (10) | **0.957** (302) | 0.448 (173) | 0.858 (372) | 0.103 (85) |
+
+"gleanly + data" is what `load()` returns: it reads the same schema.org data, so its lead
+is partly by design. Page extraction alone trails trafilatura here, on shop pages by far
+(Gymshark: the visible page yields 37-98 words, so the router rightly falls back to the
+app's embedded data, which holds only part of the description; IKEA: an accordion panel is
+taken for the content). Known gap; ten pages from two shops are too few to tune on.
+
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 
 Firecrawl's `/v2/parse` endpoint read the same saved HTML as gleanly (no live-site drift),

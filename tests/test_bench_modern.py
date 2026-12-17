@@ -28,3 +28,31 @@ def test_pages_are_picked_by_hash_not_by_hand() -> None:
     )
     assert a.id != b.id
     assert len(a.id) == 16
+
+
+def test_structured_key_keeps_only_visible_recipe_lines() -> None:
+    structured = pytest.importorskip("bench.structured")
+    import json
+
+    steps = [
+        {"@type": "HowToStep", "text": f"Step {n}: stir the pot well and wait"} for n in range(6)
+    ]
+    data = {
+        "@graph": [
+            {
+                "@type": "Recipe",
+                "recipeIngredient": ["two cups of flour", "a hidden secret spice blend"],
+                "recipeInstructions": [{"@type": "HowToSection", "itemListElement": steps}],
+            }
+        ]
+    }
+    visible = "".join(f"<p>{s['text']}</p>" for s in steps) + "<p>two cups of flour</p>"
+    html = (
+        f'<html><head><script type="application/ld+json">{json.dumps(data)}</script></head>'
+        f"<body>{visible}</body></html>"
+    )
+    assert len(structured.key_lines("recipe", html)) == 8
+    key = structured.visible_key("recipe", html)
+    assert "two cups of flour" in key
+    assert "Step 5" in key
+    assert "secret spice" not in key

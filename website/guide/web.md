@@ -13,6 +13,8 @@ doc = load("https://example.com/article")
 | `doc.markdown` | the main content as Markdown: headings, lists, tables and code kept |
 | `doc.blocks` | the same content as blocks (heading, paragraph, table, code, list), each with its `provenance` |
 | `doc.metadata` | title, author, published and modified dates, language, description, site name, canonical URL and structured data |
+| `doc.metadata.product` | on shop pages: name, brand, price, availability, sizes, codes and rating, from the page's schema.org data (also shown as a facts table at the top) |
+| `doc.metadata.recipe` | on recipe pages: name, servings, times, ingredients and method steps, from the page's schema.org data (added to the Markdown when the page text missed them) |
 | `doc.quality` | quality signals and a `score` from 0 to 1, with human-readable `warnings` |
 | `doc.compliance` | robots.txt, AI-crawler opt-outs, TDMRep, ai.txt, licence, personal data and the `ai_use` verdict |
 | `doc.fetch_trace` | every step of the fetch ladder that was tried, how long it took, and why it stopped |

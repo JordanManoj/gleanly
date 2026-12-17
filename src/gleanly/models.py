@@ -85,6 +85,20 @@ class ProductInfo(_Model):
     description: str | None = None
 
 
+class RecipeInfo(_Model):
+    """A recipe described on the page (from schema.org JSON-LD), for recipe pages."""
+
+    name: str | None = None
+    recipe_yield: str | None = Field(default=None, description='e.g. "4 servings".')
+    prep_time: str | None = Field(default=None, description='ISO 8601 duration, e.g. "PT15M".')
+    cook_time: str | None = Field(default=None, description="ISO 8601 duration.")
+    total_time: str | None = Field(default=None, description="ISO 8601 duration.")
+    ingredients: list[str] = Field(default_factory=list)
+    steps: list[str] = Field(
+        default_factory=list, description="Method steps in order; section names end with ':'."
+    )
+
+
 class Metadata(_Model):
     title: str | None = None
     description: str | None = None
@@ -102,6 +116,9 @@ class Metadata(_Model):
     )
     product: ProductInfo | None = Field(
         default=None, description="The main product, when the page describes one (shop pages)."
+    )
+    recipe: RecipeInfo | None = Field(
+        default=None, description="The recipe, when the page describes one (recipe pages)."
     )
 
 

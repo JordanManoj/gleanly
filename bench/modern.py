@@ -263,7 +263,7 @@ def key_visible(html: str, key: str) -> float:
     root = parse_html(html)
     for el in root.xpath("//script|//style|//noscript"):
         el.drop_tree()
-    page, want = tokens(root.text_content()), tokens(key)
+    page, want = tokens(" ".join(root.itertext())), tokens(key)
     return sum((page & want).values()) / max(1, sum(want.values()))
 
 

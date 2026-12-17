@@ -7,6 +7,9 @@
 2. **Product facts.** When the page describes a product in schema.org JSON-LD, a small
    facts table (price, sizes, codes, ...) is placed right after the title, and the
    product is returned for ``Document.metadata.product``.
+3. **Recipe.** When the page describes a recipe in schema.org JSON-LD and the text chosen
+   lacks its ingredients or method, they are added after it (provenance: the JSON-LD
+   script), and the recipe is returned for ``Document.metadata.recipe``.
 """
 
 from __future__ import annotations
@@ -15,8 +18,9 @@ from lxml.html import HtmlElement
 
 from gleanly.clean.html import Extraction, RawBlock, markdown_to_plain
 from gleanly.clean.product import find_product, product_blocks
+from gleanly.clean.recipe import find_recipe, recipe_blocks
 from gleanly.clean.text import count_words
-from gleanly.models import BlockType, ProductInfo
+from gleanly.models import BlockType, ProductInfo, RecipeInfo
 
 _DEDUPE_TYPES = {BlockType.PARAGRAPH, BlockType.LIST}
 MIN_DEDUPE_WORDS = 4  # short repeats ("Read more", "Share") are left to the extractor
@@ -43,7 +47,9 @@ def _contains(blocks: list[RawBlock], text: str) -> bool:
     return probe in plain
 
 
-def finish_html(extraction: Extraction, root: HtmlElement) -> tuple[Extraction, ProductInfo | None]:
+def finish_html(
+    extraction: Extraction, root: HtmlElement
+) -> tuple[Extraction, ProductInfo | None, RecipeInfo | None]:
     blocks = drop_repeats(extraction.blocks)
     product = None
     found = find_product(root)
@@ -73,10 +79,15 @@ def finish_html(extraction: Extraction, root: HtmlElement) -> tuple[Extraction, 
                 )
                 facts = [title, *facts]
             blocks = blocks[:at] + facts + blocks[at:]
-    if len(blocks) != len(extraction.blocks) or found is not None:
+    recipe = None
+    found_recipe = find_recipe(root)
+    if found_recipe is not None:
+        recipe, script_path = found_recipe
+        blocks = blocks + recipe_blocks(recipe, script_path, blocks)
+    if len(blocks) != len(extraction.blocks) or found is not None or found_recipe is not None:
         extraction.blocks = blocks
         extraction.refresh()
-    return extraction, product
+    return extraction, product, recipe
 
 
 __all__ = ["drop_repeats", "finish_html"]

@@ -6,6 +6,16 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Recipes: `Document.metadata.recipe` (name, yield, times, ingredients, method steps) from
+  the page's schema.org JSON-LD; when the page text gleanly chose lacks the ingredients or
+  the method, they are added as "Ingredients" and "Method" sections with provenance pointing
+  at the JSON-LD. Never repeated when already on the page.
+- Recipe and shop benchmark `bench/structured.py`: 58 pages, keyed by the publisher's
+  visible schema.org text. Recall: recipes 0.985 (trafilatura 0.929), product pages 0.957
+  (trafilatura 0.858).
+
 ## [0.1.0a9] - 2026-12-18
 
 ### Changed

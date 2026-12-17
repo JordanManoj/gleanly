@@ -245,10 +245,11 @@ class Client:
 
             root = parse_html(decode_bytes(data))
             extraction, _ = self._html_extraction(root, uri, None, "file", trace)
-            extraction, product = finish_html(extraction, root)
+            extraction, product, recipe = finish_html(extraction, root)
             json_ld = iter_json_ld(root)
             metadata = extract_metadata(root, url=None, content_type="text/html", json_ld=json_ld)
             metadata.product = product
+            metadata.recipe = recipe
             license_info = detect_license(root, json_ld, None)
             noai = detect_noai({}, root)
             tdm_signals = [s for s in (tdmrep.from_html(root),) if s]
@@ -549,7 +550,7 @@ class Client:
                     js_suspect = False
 
         trace.final_url, trace.final_rung = resp.url, extraction.method
-        extraction, product = finish_html(extraction, final_root)
+        extraction, product, recipe = finish_html(extraction, final_root)
         json_ld = iter_json_ld(final_root)
         metadata = extract_metadata(
             final_root,
@@ -559,6 +560,7 @@ class Client:
             json_ld=json_ld,
         )
         metadata.product = product
+        metadata.recipe = recipe
         html_tdm = tdmrep.from_html(final_root)
         if html_tdm:
             tdm_signals.append(html_tdm)

@@ -1,0 +1,296 @@
+{
+ "description": "Recipe and shop pages for bench/structured.py: URLs only.",
+ "picked": "2026-12-18",
+ "pages": [
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/rhubarb-custard-tart-0"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/crushed-potatoes-sizzled-chicken"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/sticky-lemon-pork"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/pan-bagnat-loaf-stuffed-salade-nicoise"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/tuna-steaks-cucumber-relish"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/mexican-bean-salad"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/cranberry-champagne-sauce"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.bbcgoodfood.com",
+   "url": "https://www.bbcgoodfood.com/recipes/crunchy-cabbage-salad"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/steak-marinade/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/pesto-mozzarella-roll-ups/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/navy-bean-soup/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/creamy-mushroom-chicken-with-crispy-onions/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/cream-of-celery-replacement/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/buffalo-chicken-grilled-cheese/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/roasted-carrots/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.budgetbytes.com",
+   "url": "https://www.budgetbytes.com/chipotle-sweet-potato-burgers/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/white-chocolate-lemon-cheesecake-vegan-gf/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/miso-pumpkin-risotto-with-crispy-sage/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/easy-instant-pot-chili-vegan-oil-free/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/perfect-roasted-green-beans/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/cashew-less-vegan-queso/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/roasted-plantain-black-bean-vegan-bowl/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/peach-oat-smoothie/"
+  },
+  {
+   "kind": "recipe",
+   "site": "minimalistbaker.com",
+   "url": "https://minimalistbaker.com/roasted-salsa-verde-30-minutes/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/wheat-vegan-waffles/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/quick-pickled-radishes/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/aloo-gobi/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/lemon-cake/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/grits-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/peach-salsa-recipe-with-mint/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/sweet-potato-noodles-garlic-kale/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.loveandlemons.com",
+   "url": "https://www.loveandlemons.com/grilled-tomatoes/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/vermouth-jus-sauce/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/chicken-fried-rice/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/how-to-cook-fish-with-crispy-skin/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/chinese-satay-chicken-stir-fry/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/cheeseburger-casserole-homemade-hamburger-helper/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/classic-lamingtons/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/no-washing-up-ham-egg-cheese-bread-bowl/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.recipetineats.com",
+   "url": "https://www.recipetineats.com/filipino-chicken-adobo-flavour-kapow/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_couronnes-de-dinde-forestieres-au-riz_28399.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_cabillaud-a-la-sauce-au-curry_24618.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_fondue-a-la-sauce-sukiyaki-lao-laos_47631.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_fondue-bourguignonne-et-sauces-d-accompagnement_23388.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_emince-de-poulet-au-miel-et-aux-peches_49643.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_gratin-de-ravioli_49074.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_sauce-tahina-pour-falafel_45591.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.marmiton.org",
+   "url": "https://www.marmiton.org/recettes/recette_verrine-d-ete-tricolore_48937.aspx"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-training-straight-leg-short-leggings-leggings-green-aw26"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-element-baselayer-t-shirt-ss-tops"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-track-pants-pants-pink-aw26"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-adapt-x-whitney-zip-front-top-sleeveless-tops-black-aw26"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-storm-seamless-long-sleeve-t-shirt-ls-tops-1"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-adapt-solid-sports-bra-sports-bras-green-aw26"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-lightning-graphic-lever-belt-equipment"
+  },
+  {
+   "kind": "product",
+   "site": "www.gymshark.com",
+   "url": "https://www.gymshark.com/es-US/products/gymshark-poise-light-support-seamless-sports-bra-sports-bras-purple-ss26-b4c1m-pcds"
+  },
+  {
+   "kind": "product",
+   "site": "www.ikea.com",
+   "url": "https://www.ikea.com/ee/et/p/ikea-365-kaanega-toidukarp-ristkuelikukujuline-klaas-bambus-s49269068/"
+  },
+  {
+   "kind": "product",
+   "site": "www.ikea.com",
+   "url": "https://www.ikea.com/ee/et/p/akrehamn-vahtmadrats-jaeik-valge-80508047/"
+  }
+ ]
+}
