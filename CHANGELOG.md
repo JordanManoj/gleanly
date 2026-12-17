@@ -15,6 +15,9 @@ All notable changes to gleanly are listed here. The format follows
 
 ### Fixed
 
+- List pages (rulers, works, timelines) are kept when their items say something beside
+  their links; before, they were taken for menus and dropped (one Wikipedia list page
+  scored 0.01, now 0.96). Short nested list items are no longer lost with them.
 - Articles that wrap every section in its own `<section>` (modern Wikipedia) keep every
   section, not only the biggest.
 - Live blogs and other pages split into a series of posts (each update in its own copy of

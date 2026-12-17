@@ -281,3 +281,30 @@ def test_live_blog_keeps_every_update() -> None:
     for n in range(1, 5):
         assert f"Update {n}:" in text
     assert "Contact us" not in text
+
+
+def test_list_page_keeps_its_annotated_lists() -> None:
+    def ruler(n: int) -> str:
+        return (
+            f"<li><a href='/wiki/Land_{n}'>Land {n}</a><ul><li>King: "
+            f"<a href='/wiki/Ruler_{n}'>Ruler Number {n}</a> (10{n}0-11{n}0)</li></ul></li>"
+        )
+
+    html = (
+        "<html><body><nav><ul><li><a href='/a'>Home</a></li><li><a href='/b'>About</a></li>"
+        "<li><a href='/c'>Contact</a></li></ul></nav><main><h1>Rulers in 1091</h1>"
+        "<section><h2>Africa</h2><ul>" + "".join(ruler(n) for n in range(1, 4)) + "</ul>"
+        "</section><section><h2>Asia</h2><ul>" + "".join(ruler(n) for n in range(4, 8)) + "</ul>"
+        "</section><section><h2>Sources</h2><ol>"
+        + "".join(
+            f"<li><a href='#back{n}'>^</a> <a href='https://news.example/{n}'>Report {n} in "
+            "a newspaper of the time</a> 1091</li>"
+            for n in range(3)
+        )
+        + "</ol></section></main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(html), "https://wiki.example/x").blocks)
+    for n in range(1, 8):
+        assert f"Ruler Number {n}" in text
+    assert "Contact" not in text
+    assert "newspaper of the time" not in text

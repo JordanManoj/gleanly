@@ -272,8 +272,14 @@ Dev (133 pages): gleanly 0.822, trafilatura 0.827, readability 0.772. Level with
 trafilatura on today's pages and about twice as fast. Tuned this round on dev: modern
 Wikipedia wraps every section in its own class-less `<section>`, and gleanly kept only the
 biggest; the series rule now covers `<section>`/`<article>` siblings (dev Hebrew 0.774 ->
-0.804, Hindi 0.895 -> 0.905; the older datasets unchanged). Known gap: list pages made
-almost entirely of links (one German list page scores 0.01 vs 0.82).
+0.804, Hindi 0.895 -> 0.905; the older datasets unchanged).
+
+List pages (same day): a list whose items carry words or dates of their own beside their
+links ("King: Dunama I (1080-1133)") is content, not a menu; footnote and external-link
+lists do not count. One German list page 0.01 -> 0.96; dev German Wikipedia 0.736 -> 0.830,
+dev modern macro 0.822 -> 0.832 (trafilatura 0.827); older datasets dev 0.904 (unchanged),
+held-out 0.905. The held-out modern split has no list page, so it stays at 0.764. It also
+fixed nested sub-items that were dropped when they were short.
 
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 

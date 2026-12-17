@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 from lxml import etree  # pyright: ignore[reportAttributeAccessIssue]
 from lxml import html as lxml_html
@@ -81,6 +81,12 @@ STRONG_BOILERPLATE = {
 SUBSTANTIAL_TEXT = 500
 # How far up from the best block to look for repeated copies of it (split articles).
 LOOKALIKE_LEVELS = 3
+# A link list inside the content is kept when this share of its items (at least
+# ANNOTATED_ITEMS of them) carry this many letters or digits of their own beside their links.
+ANNOTATED_ITEMS = 3
+ANNOTATED_SHARE = 0.6
+ANNOTATION_CHARS = 4
+_WORD_CHARS = re.compile(r"[^\W_]")
 # How far up to look for a series of posts that holds the best block (live blogs), and how
 # much prose each other post of the series needs.
 SERIES_LEVELS = 8
@@ -395,11 +401,13 @@ class HtmlExtractor:
             if links or el.find(".//img") is not None:
                 link_text = sum(len(_norm(a.text_content()).strip()) for a in links)
                 own = len(text) - link_text
-                if own < 20:  # nothing but links/images
+                if own < 20:  # nothing but links/images...
                     result = True
                 elif text and link_text / len(text) > 0.5 and len(links) >= 2:
-                    # ...unless real prose sits next to the links (article + link sidebar).
+                    # ...unless real prose sits next to the links (article + link sidebar)
                     result = self._prose_paragraphs(el) < 3
+                # ...or each item says something of its own (a list of rulers, of works)
+                result = result and not self._annotated_list(el)
         self._link_cache[el] = result
         return result
 
@@ -436,6 +444,49 @@ class HtmlExtractor:
                     result = not self._is_substantial(el)
         self._hint_cache[el] = result
         return result
+
+    def _annotated_list(self, el: HtmlElement) -> bool:
+        """Lists (or a section of lists) whose items mostly carry their own words or dates
+        beside their links
+        ("Kaiser: Kedus Harbe (1079-1119)"): content, unlike a menu, where each item is
+        only a link. A short list is judged with its neighbours: the nearest enclosing
+        element with enough items. Reference lists and external-link lists (items that
+        link to other sites or to footnotes) are not content of this kind."""
+        if el.tag not in ("ul", "ol", "section", "div") or el.find(".//li") is None:
+            return False
+        scope = el
+        items = self._leaf_items(scope)
+        while len(items) < ANNOTATED_ITEMS:
+            parent = scope.getparent()
+            if parent is None or parent.tag in ("body", "html") or scope is self._container:
+                return False
+            scope = parent
+            items = self._leaf_items(scope)
+        annotated = 0
+        for li in items:
+            if any(self._off_page(a.get("href") or "") for a in li.iter("a")):
+                continue
+            own = _norm(li.text_content())
+            for a in li.iter("a"):
+                own = own.replace(_norm(a.text_content()), " ", 1)
+            if len(_WORD_CHARS.findall(own)) >= ANNOTATION_CHARS:
+                annotated += 1
+        return annotated >= ANNOTATED_SHARE * len(items)
+
+    def _off_page(self, href: str) -> bool:
+        """A footnote anchor, or a link to another site."""
+        if href.startswith("#"):
+            return True
+        if not href.startswith(("http://", "https://", "//")):
+            return False
+        return urlsplit(href).netloc != urlsplit(self.base_url or "").netloc
+
+    @staticmethod
+    def _leaf_items(el: HtmlElement) -> list[HtmlElement]:
+        """Innermost list items that hold a link (plain bullets say nothing about links)."""
+        return [
+            li for li in el.iter("li") if li.find(".//li") is None and li.find(".//a") is not None
+        ]
 
     @staticmethod
     def _prose_paragraphs(el: HtmlElement) -> int:
