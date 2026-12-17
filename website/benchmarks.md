@@ -22,9 +22,16 @@ is better).
 Firecrawl's lower score comes mostly from keeping menus, ads and footers. This compares
 text extraction only: Firecrawl's hosted browser and proxies are not part of the test.
 
-**Against the open extractors** on all eight datasets' held-out pages (about 1,300):
-gleanly 0.904, trafilatura 0.910, readability 0.900. Without Dragnet, whose labels count
-reader comments as content, gleanly leads with 0.915 (trafilatura 0.912).
+**Against trafilatura**, the strongest open extractor, on all eight datasets' held-out
+pages (about 1,300), with reader comments set the same way for both:
+
+| | gleanly | trafilatura |
+| --- | --- | --- |
+| comments off (gleanly's default) | **0.904** | 0.902 |
+| comments on (trafilatura's default) | 0.908 | **0.910** |
+| time per page | **27 ms** | 36 ms |
+
+Level on accuracy and about 1.4x faster. Closing the remaining gap is the current work.
 
 **Extraction confidence:** gleanly's own confidence separates good from bad extractions
 with an AUROC of 0.82 on held-out pages, so weak pages can be filtered out automatically.

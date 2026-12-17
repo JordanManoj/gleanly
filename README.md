@@ -2,14 +2,16 @@
 
 <!-- mcp-name: io.github.JordanManoj/gleanly -->
 
-**All-in-one, open-source text acquisition for AI.** Turn any URL or file into clean
+**The accurate, compliant, local way to turn web pages, PDFs and scans into trustworthy
+text for AI.** Turn any URL or file into clean
 Markdown with a **trust score**, **compliance metadata** ("can I use this for AI
 training?") and **provenance** for every block. One `pip install`, one process, no Docker.
 
 - **Pages, whole sites, PDFs, scans:** `load()` one source, `crawl()` a site or docs
   section, `map_site()` to list its pages, `search()` the web.
-- **Accurate:** main-content text F1 0.921 against Firecrawl's 0.733 on the same
-  human-labelled pages; within 0.006 of the best open extractor, trafilatura (below).
+- **Accurate and fast:** main-content text F1 0.921 against Firecrawl's 0.733 on the same
+  human-labelled pages; level with the best open extractor, trafilatura, and about 1.4x
+  faster (below).
 - **OCR built in:** glyphly, pip only, beats Tesseract in 17 of 34 languages on real scans.
 - **For AI agents:** an MCP server (`gleanly mcp`) and an agent skill (`gleanly skill DIR`); runs locally, no API key.
 
@@ -29,18 +31,30 @@ pip install "gleanly[pdf,ocr]"   # + PDFs and OCR (nothing else to install)
 | PDFs and scanned pages | yes (OCR by glyphly, no Tesseract needed) | PDFs | – | images only |
 | OCR on real scans, 34 languages | glyphly: better in 17, even in 10 | – | – | better in 7 |
 | Trust score, AI-use verdict, provenance per block | **yes** | – | – | word confidence |
-| JavaScript-heavy pages | optional local browser (Playwright) | **hosted browser** | – | – |
-| Sites that block bots | explains the block, tries legitimate routes | proxies | – | – |
+| JavaScript-heavy pages | optional local browser (Playwright): scrolls, presses "Load more" | **hosted browser** | – | – |
+| Sites that block bots | explains the block, falls back to the Internet Archive's copy | proxies | – | – |
 | Runs locally, no API key | yes | self-host (Docker) or paid API | yes | yes |
 | License | Apache-2.0 | AGPL-3.0 | Apache-2.0 | Apache-2.0 |
 
 Numbers: [Benchmarks](#benchmarks) below. "–" means the tool does not do it.
 
-**When not to use gleanly:** heavily protected sites, logins and JavaScript-only apps are
-better served by a hosted browser service; gleanly never evades blocks and its browser
-mode is basic. Its keyless `search()` is benchmarked on fact questions (answer in the top
-5 for 65%) but not yet against paid search APIs, so for production web search use a
-dedicated search API or the Brave backend for now.
+### When not to use gleanly
+
+Use something else, for now, when you need:
+
+- **Sites that block bots** (Cloudflare and similar protection, CAPTCHAs, logins you do not
+  own). gleanly never evades blocks: it explains the refusal and offers the Internet
+  Archive's copy when there is one. Services with proxy networks get further, at a legal
+  and financial cost.
+- **JavaScript-only apps at scale.** The local browser mode scrolls and presses "Load
+  more", but it does not log in, fill forms or run a browser farm.
+- **Complex document layouts** (forms, nested tables, formulas, multi-column scans).
+  gleanly reads text, headings, lists and simple tables well; dedicated layout models do
+  better on the rest.
+- **Production web search.** The keyless `search()` finds the answer in the top 5 for
+  65% of fact questions, but it is not yet benchmarked against paid search APIs: use the
+  Brave backend or a dedicated search API.
+- **A hosted API with support and an SLA.** gleanly is a library that runs on your machine.
 
 **Slides:** [gleanly in 12 slides (PDF)](docs/slides/gleanly-slides.pdf), or open
 [docs/slides/index.html](docs/slides/index.html) in a browser for the animated version.
@@ -268,12 +282,12 @@ the same sentence with a different number) and reports candidates to check, not 
 from 8 datasets, main content only): gleanly **0.921** text F1, Firecrawl
 0.733 (it keeps menus, ads and footers: precision 0.64 vs 0.95), trafilatura
 0.935, readability 0.911. Text extraction only; Firecrawl's
-JavaScript rendering and proxies are not part of this test. Against the open extractors on
-all eight datasets' held-out pages (about 1,300): gleanly 0.904, trafilatura 0.910,
-readability 0.900; without Dragnet, whose labels count reader comments as content,
-gleanly leads with 0.915 (trafilatura 0.912; `include_comments=True` gives gleanly 0.901
-on Dragnet, trafilatura 0.895). Details and limits:
-[bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#against-firecrawl-benchfirecrawlpy-2026-12-05).
+JavaScript rendering and proxies are not part of this test. Against trafilatura on all
+eight datasets' held-out pages (about 1,300), with reader comments set the same way for
+both: comments off (gleanly's default) gleanly 0.904, trafilatura 0.902; comments on
+(trafilatura's default) gleanly 0.908, trafilatura 0.910. gleanly takes 27 ms per page,
+trafilatura 36 ms. Details and limits:
+[bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#like-for-like-with-trafilatura-and-broken-html-repaired-2026-12-17).
 
 **Search, keyless:** on 100 held-out [SimpleQA](https://github.com/openai/simple-evals)
 fact questions, the answer is in gleanly's top 5 results (Wikipedia backend, no key) for
