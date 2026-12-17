@@ -87,5 +87,6 @@ says no, you get a clear explanation instead.
 
 - [Keyless search finds the answer twice as often](updates/posts/2026-12-16-search-benchmark.md) (16 Dec 2026)
 - [glyphly 0.2.0a12: Python 3.10 fix and per-script tests](updates/posts/2026-12-16-glyphly-0-2-0a12.md) (16 Dec 2026)
+- [gleanly 0.1.0a9: fewer dead ends, more of the page](updates/posts/2026-12-18-gleanly-0-1-0a9.md) (18 Dec 2026)
 - [gleanly 0.1.0a8: LangChain and LlamaIndex](updates/posts/2026-12-15-gleanly-0-1-0a8.md) (15 Dec 2026)
 - [All updates](updates/index.md)

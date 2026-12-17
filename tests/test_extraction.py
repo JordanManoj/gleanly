@@ -318,7 +318,9 @@ def test_login_overlay_does_not_beat_a_short_article() -> None:
     overlay = (
         "<section class='public-login'><div class='overlay-content'>"
         + "<p>Sign in, or sign up, with Google, Apple, Facebook, X, or email, and we will "
-        "send a confirmation email, which you open, read, and click, within a day.</p>" * 2 + "</div></section>"
+        "send a confirmation email, which you open, read, and click, within a day.</p>"
+        * 2
+        + "</div></section>"
     )
     html = f"<html><body><article>{para * 3}</article>{overlay}</body></html>"
     text = " ".join(b.text for b in extract_html(parse_html(html), None).blocks)

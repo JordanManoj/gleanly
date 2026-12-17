@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a9] - 2026-12-18
+
 ### Changed
 
 - Keyless search (Wikipedia backend) sends a question as its names and numbers
@@ -25,7 +27,6 @@ All notable changes to gleanly are listed here. The format follows
 - Live blogs and other pages split into a series of posts (each update in its own copy of
   the same container, deep in the page) keep every post, not just one. Held-out: Zyte
   articles 0.940 -> 0.945, Google Trends 0.838 -> 0.841, CleanEval 0.891 -> 0.889.
-
 - Broken pages that browsers display fine no longer lose their content: an unknown tag in
   `<head>` (which kept the whole page inside `<head>`) or a page that ends and starts again
   (several `<body>`s side by side) is repaired at parse time, as a browser would.

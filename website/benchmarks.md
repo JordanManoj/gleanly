@@ -27,11 +27,23 @@ pages (about 1,300), with reader comments set the same way for both:
 
 | | gleanly | trafilatura |
 | --- | --- | --- |
-| comments off (gleanly's default) | **0.904** | 0.902 |
+| comments off (gleanly's default) | **0.905** | 0.902 |
 | comments on (trafilatura's default) | 0.908 | **0.910** |
 | time per page | **27 ms** | 36 ms |
 
 Level on accuracy and about 1.4x faster. Closing the remaining gap is the current work.
+
+**Today's pages**, labelled by their publishers: 202 current pages (Wikipedia in 7
+languages, MDN, Kubernetes docs, the Go blog), each scored against the publisher's own
+plain text or Markdown source. Held-out pages (69):
+
+| | gleanly | trafilatura | readability |
+| --- | --- | --- | --- |
+| F1 | 0.764 | **0.766** | 0.761 |
+| time per page | **~50 ms** | ~90 ms | ~100+ ms |
+
+Level again, and about twice as fast. Shop pages are missing: no shop publishes its pages'
+source. [Details](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md)
 
 **Extraction confidence:** gleanly's own confidence separates good from bad extractions
 with an AUROC of 0.82 on held-out pages, so weak pages can be filtered out automatically.
