@@ -15,12 +15,15 @@ third-party content). `--save` writes per-page scores to `bench/results/`.
 
 ## Reproduce the README numbers
 
-Each headline number has one command. Datasets download on first use into `bench/data/`
-(git-ignored, third-party pages); nothing else is needed but `uv sync --group bench`.
+Each headline number has one command, and `uv run python -m bench all` runs them all in
+turn (`python -m bench list` shows what will run and what each needs; a benchmark whose
+key or program is missing is skipped with the reason). Datasets download on first use into
+`bench/data/` (git-ignored, third-party pages); nothing else is needed but
+`uv sync --group bench`.
 
 | README number | Command |
 | --- | --- |
-| Main-content F1 on all 8 datasets, held-out pages (gleanly 0.904, trafilatura 0.910, readability 0.900) | `uv run python -m bench.run -d all --split test` |
+| Main-content F1 on all 8 datasets, held-out pages (comments off: gleanly 0.904, trafilatura 0.902; comments on: 0.908 vs 0.910) | `uv run python -m bench.run -d all --split test` |
 | Against Firecrawl, 89 held-out pages (gleanly 0.921, Firecrawl 0.733) | `uv run python -m bench.firecrawl --per-dataset 15` (needs your own `FIRECRAWL_API_KEY`; about 89 credits, cached after the first run) |
 | Extraction confidence spots bad pages (AUROC 0.82) | `uv run python -m bench.confidence --split test` |
 | OCR on generated pages, held-out | `uv run python -m bench.ocr --split test` |
