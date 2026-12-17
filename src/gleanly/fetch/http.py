@@ -95,7 +95,7 @@ def explain_status(status: int, headers: dict[str, str]) -> str:
     if status == 403:
         return (
             "HTTP 403: the server refused access. The site may block automated clients; "
-            "this library does not try to evade blocks. Archive/RSS/API fallbacks are planned."
+            "this library does not try to evade blocks."
         )
     if status in (404, 410):
         return f"HTTP {status}: the page was not found."

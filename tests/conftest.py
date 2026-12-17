@@ -46,5 +46,5 @@ def mock_http() -> Iterator[respx.MockRouter]:
 
 @pytest.fixture
 async def client() -> AsyncIterator[Client]:
-    async with Client(min_delay=0, browser="never") as c:
+    async with Client(min_delay=0, browser="never", archive="never") as c:
         yield c

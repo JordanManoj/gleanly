@@ -213,8 +213,8 @@ class ComplianceInfo(_Model):
 
 class FetchStep(_Model):
     rung: str = Field(
-        description="robots | tdmrep | ai.txt | http | embedded | browser | file | pdf | ocr "
-        "| text-check"
+        description="robots | tdmrep | ai.txt | http | archive | embedded | browser | file | pdf "
+        "| ocr | text-check"
     )
     url: str | None = None
     ok: bool
@@ -228,6 +228,11 @@ class FetchTrace(_Model):
     final_url: str | None = None
     final_rung: str | None = None
     failure_reason: str | None = None
+    archived_from: str | None = Field(
+        default=None,
+        description="Wayback Machine snapshot the content came from, when the live page "
+        "was unavailable.",
+    )
 
 
 def _now() -> datetime:

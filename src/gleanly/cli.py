@@ -53,6 +53,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Do not OCR images or scanned PDF pages (they are reported instead).",
     )
     p.add_argument(
+        "--no-archive",
+        action="store_true",
+        help="When the live page is blocked or down, fail instead of using the Internet "
+        "Archive's copy.",
+    )
+    p.add_argument(
         "--ocr-engine",
         choices=["auto", "glyphly", "tesseract"],
         default="auto",
@@ -385,6 +391,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             include_comments=args.comments,
             only_main_content=not args.full_page,
             ocr="never" if args.no_ocr else "auto",
+            archive="never" if args.no_archive else "auto",
             ocr_lang=args.ocr_lang,
             ocr_engine=args.ocr_engine,
         )

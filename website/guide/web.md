@@ -29,7 +29,14 @@ gleanly tries legitimate routes, cheapest first:
    `playwright install chromium`), only when the page needs it: `browser="auto"`
    (default), `"never"` or `"always"`.
 
-When a site refuses, gleanly stops and explains: the error carries the same trace.
+4. **The Internet Archive**, only when the live page is blocked (403, 429), down (5xx)
+   or unreachable: gleanly loads the Wayback Machine's latest copy, warns that it may be
+   out of date, and names the snapshot in `doc.fetch_trace.archived_from`. Turn it off
+   with `archive="never"` (`--no-archive`).
+
+gleanly never works round a refusal: when robots.txt says no, it stops before any fetch
+(the archive is not asked either), and a page that is gone (404) or withheld for legal
+reasons (451) stays an error. Every error explains itself and carries the same trace.
 
 ## Options
 
@@ -40,9 +47,10 @@ load(url, only_main_content=False)  # whole visible page: menus, sidebars, foote
 load(url, include_comments=True)  # keep reader comments (off by default)
 load(url, browser="never", timeout=10)
 load(url, min_delay=2.0)  # seconds between requests to one site
+load(url, archive="never")  # fail instead of using the Internet Archive's copy
 ```
 
-On the command line: `--full-page`, `--comments`, `--browser`, `--timeout`.
+On the command line: `--full-page`, `--comments`, `--browser`, `--timeout`, `--no-archive`.
 
 ## Accuracy
 

@@ -31,6 +31,7 @@ from gleanly.errors import (
     UnsupportedSourceError,
 )
 from gleanly.fetch import router
+from gleanly.fetch.archive import ARCHIVE_STATUSES, Snapshot, fetch_snapshot, find_snapshot
 from gleanly.fetch.browser import render_page
 from gleanly.fetch.embedded import extract_embedded
 from gleanly.fetch.http import (
@@ -338,37 +339,106 @@ class Client:
         return robots, tdm_wk, ai_file
 
     async def _load_url(self, url: str, source: str) -> Document:
-        o = self.options
         trace = FetchTrace()
         robots, tdm_wk, ai_file = await self._check_origin(url, trace)
-        host = urlsplit(url).netloc.lower()
+        resp, snapshot, live_failure = await self._fetch(url, robots, trace)
+        doc = await self._load_response(
+            url, source, resp, trace, robots, tdm_wk, ai_file, archived=snapshot is not None
+        )
+        if snapshot is not None:
+            doc.fetch_trace.final_rung = "archive"
+            doc.fetch_trace.archived_from = snapshot.url
+            doc.quality.warnings.append(
+                f"The live page was unavailable ({live_failure}); this is the Internet "
+                f"Archive's copy from {snapshot.date}, which may be out of date."
+            )
+        return doc
 
-        # Rung 1: plain HTTP
-        await self._limiter.wait(host, robots.crawl_delay)
+    async def _fetch(
+        self, url: str, robots: RobotsVerdict, trace: FetchTrace
+    ) -> tuple[HttpResponse, Snapshot | None, str]:
+        """Rung 1 (plain HTTP), then the archive rung when the live page failed."""
+        o = self.options
+        await self._limiter.wait(urlsplit(url).netloc.lower(), robots.crawl_delay)
+        status: int | None = None
         try:
             resp = await http_get(self._http, url, max_bytes=o.max_bytes)
-        except httpx.TimeoutException as exc:
-            raise self._fail(trace, url, f"Timed out after {o.timeout}s.") from exc
-        except httpx.TooManyRedirects as exc:
-            raise self._fail(trace, url, "Too many redirects.") from exc
+        except httpx.TimeoutException:
+            failure = f"Timed out after {o.timeout}s."
+        except httpx.TooManyRedirects:
+            failure = "Too many redirects."
         except httpx.HTTPError as exc:
-            raise self._fail(trace, url, f"Network error: {type(exc).__name__}: {exc}") from exc
+            failure = f"Network error: {type(exc).__name__}: {exc}"
+        else:
+            ok = 200 <= resp.status_code < 300
+            trace.steps.append(
+                FetchStep(
+                    rung="http",
+                    url=resp.url,
+                    ok=ok,
+                    status_code=resp.status_code,
+                    duration_ms=resp.elapsed_ms,
+                    detail=f"{resp.content_type or 'unknown type'}, {len(resp.content)} bytes",
+                )
+            )
+            if ok:
+                return resp, None, ""
+            status = resp.status_code
+            failure = explain_status(resp.status_code, resp.headers)
+        if status is None:
+            trace.steps.append(FetchStep(rung="http", url=url, ok=False, detail=failure))
+        if o.archive == "auto" and (status is None or status in ARCHIVE_STATUSES):
+            archived = await self._from_archive(url, trace)
+            if archived is not None:
+                return archived[0], archived[1], failure
+        trace.failure_reason = failure
+        raise FetchError(failure, url=url, trace=trace)
 
-        ok = 200 <= resp.status_code < 300
+    async def _from_archive(
+        self, url: str, trace: FetchTrace
+    ) -> tuple[HttpResponse, Snapshot] | None:
+        snapshot = await find_snapshot(self._http, url)
+        if snapshot is None:
+            trace.steps.append(
+                FetchStep(rung="archive", url=url, ok=False, detail="no Wayback Machine snapshot")
+            )
+            return None
+        verdict = await self._robots.check(snapshot.url)
+        if verdict.allowed is False and self.options.respect_robots:
+            trace.steps.append(
+                FetchStep(rung="archive", url=snapshot.url, ok=False, detail="archive's robots.txt")
+            )
+            return None
+        await self._limiter.wait(urlsplit(snapshot.url).netloc.lower(), verdict.crawl_delay)
+        resp = await fetch_snapshot(self._http, snapshot, url, max_bytes=self.options.max_bytes)
         trace.steps.append(
             FetchStep(
-                rung="http",
-                url=resp.url,
-                ok=ok,
-                status_code=resp.status_code,
-                duration_ms=resp.elapsed_ms,
-                detail=f"{resp.content_type or 'unknown type'}, {len(resp.content)} bytes",
+                rung="archive",
+                url=snapshot.url,
+                ok=resp is not None,
+                status_code=resp.status_code if resp else None,
+                duration_ms=resp.elapsed_ms if resp else None,
+                detail=f"Wayback Machine snapshot of {snapshot.date}"
+                if resp
+                else "the archive did not serve its snapshot",
             )
         )
-        if not ok:
-            reason = explain_status(resp.status_code, resp.headers)
-            trace.failure_reason = reason
-            raise FetchError(reason, url=url, trace=trace)
+        return (resp, snapshot) if resp is not None else None
+
+    async def _load_response(
+        self,
+        url: str,
+        source: str,
+        resp: HttpResponse,
+        trace: FetchTrace,
+        robots: RobotsVerdict,
+        tdm_wk: tdmrep.TdmSignal | None,
+        ai_file: aitxt.AiTxt | None,
+        *,
+        archived: bool,
+    ) -> Document:
+        o = self.options
+        host = urlsplit(url).netloc.lower()
         if origin_of(resp.url) != origin_of(url):  # redirected to another site
             robots, tdm_wk, ai_file = await self._check_origin(resp.url, trace)
 
@@ -434,8 +504,9 @@ class Client:
 
         # Rung 3: browser
         final_root = root
-        want_browser = o.browser == "always" or (
-            o.browser == "auto" and router.is_poor(extraction) and js_suspect
+        want_browser = not archived and (
+            o.browser == "always"
+            or (o.browser == "auto" and router.is_poor(extraction) and js_suspect)
         )
         if want_browser:
             await self._limiter.wait(host, robots.crawl_delay)

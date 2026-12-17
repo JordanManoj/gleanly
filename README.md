@@ -299,6 +299,7 @@ skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest releas
 | --- | --- |
 | Web page → Markdown + metadata | Done (v0) |
 | Fetch ladder: HTTP → embedded data (JSON-LD, `__NEXT_DATA__`) → Playwright | Done (v0) |
+| Archive fallback (Wayback Machine) when a page is blocked or down | Done |
 | robots.txt (RFC 9309), per-host rate limiting, honest User-Agent | Done |
 | Compliance: TDMRep, `ai.txt`, `noai`, AI-crawler opt-outs, license detection, PII flags | Done (v0) |
 | Quality report + trust score | Done (v0, uncalibrated) |
@@ -309,7 +310,7 @@ skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest releas
 | Agent skill (`gleanly skill`), benchmark against Firecrawl | Done |
 | MCP server (`gleanly mcp`): load, crawl, map, search as tools | Done (v0) |
 | LangChain loaders and LlamaIndex reader with trust metadata | Done (v0) |
-| Archive fallbacks, Firecrawl/Tavily-compatible server mode, trust-score calibration | Phase 4 |
+| Firecrawl/Tavily-compatible server mode, trust-score calibration | Phase 4 |
 
 ## Ethics by design
 

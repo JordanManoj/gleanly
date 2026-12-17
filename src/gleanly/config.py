@@ -29,6 +29,12 @@ class LoadOptions(BaseModel):
         description="auto: render with Playwright only when the page looks JS-rendered and "
         "cheaper rungs failed. Requires the [browser] extra.",
     )
+    archive: Literal["auto", "never"] = Field(
+        default="auto",
+        description="auto: when the live page is blocked (403, 429), down (5xx) or "
+        "unreachable, load the Internet Archive's latest copy instead, with a warning and "
+        "the snapshot in fetch_trace.archived_from. Never used when robots.txt refuses.",
+    )
     min_delay: float = Field(
         default=1.0, ge=0, description="Minimum seconds between page requests to the same host."
     )

@@ -339,3 +339,71 @@ async def test_ai_txt_html_not_found_page_is_ignored(
 def test_missing_file_is_reported_not_fetched_as_a_domain(name: str) -> None:
     with pytest.raises(UnsupportedSourceError, match="File not found"):
         load(name)
+
+
+ARCHIVE_API = "https://archive.org/wayback/available"
+SNAPSHOT = f"https://web.archive.org/web/20250301120000id_/{PAGE}"
+
+
+def _snapshot(router: respx.MockRouter, *, available: bool = True) -> None:
+    closest = {"available": True, "status": "200", "timestamp": "20250301120000"}
+    router.get(ARCHIVE_API).mock(
+        return_value=httpx.Response(
+            200, json={"archived_snapshots": {"closest": closest} if available else {}}
+        )
+    )
+    router.get("https://web.archive.org/robots.txt").mock(return_value=httpx.Response(404))
+
+
+@pytest.mark.parametrize("status", [403, 429, 503])
+async def test_blocked_page_falls_back_to_the_archive(
+    mock_http: respx.MockRouter, status: int
+) -> None:
+    _site(mock_http)
+    mock_http.get(PAGE).mock(return_value=httpx.Response(status))
+    _snapshot(mock_http)
+    _page(mock_http, SNAPSHOT, fixture_text("article.html"))
+    async with Client(min_delay=0, browser="never") as c:
+        doc = await c.aload(PAGE)
+    assert doc.markdown.startswith("# Understanding Tide Pools")
+    assert doc.url == PAGE  # relative links resolve against the real site
+    assert doc.fetch_trace.final_rung == "archive"
+    assert doc.fetch_trace.archived_from == SNAPSHOT
+    assert any("Internet Archive's copy from 2025-03-01" in w for w in doc.quality.warnings)
+
+
+async def test_unreachable_page_falls_back_to_the_archive(mock_http: respx.MockRouter) -> None:
+    _site(mock_http)
+    mock_http.get(PAGE).mock(side_effect=httpx.ConnectError("refused"))
+    _snapshot(mock_http)
+    _page(mock_http, SNAPSHOT, fixture_text("article.html"))
+    async with Client(min_delay=0, browser="never") as c:
+        doc = await c.aload(PAGE)
+    assert doc.fetch_trace.final_rung == "archive"
+
+
+async def test_no_snapshot_keeps_the_live_error(mock_http: respx.MockRouter) -> None:
+    _site(mock_http)
+    mock_http.get(PAGE).mock(return_value=httpx.Response(403))
+    _snapshot(mock_http, available=False)
+    async with Client(min_delay=0, browser="never") as c:
+        with pytest.raises(FetchError) as info:
+            await c.aload(PAGE)
+    assert "refused access" in str(info.value)
+    assert info.value.trace is not None
+    assert info.value.trace.steps[-1].rung == "archive"
+
+
+async def test_archive_never_used_for_a_missing_page_or_robots_refusal(
+    mock_http: respx.MockRouter,
+) -> None:
+    _site(mock_http, robots="User-agent: *\nDisallow: /guides/\n")
+    async with Client(min_delay=0, browser="never") as c:
+        with pytest.raises(RobotsDisallowed):
+            await c.aload(PAGE)
+    gone = f"{SITE}/gone"
+    mock_http.get(gone).mock(return_value=httpx.Response(404))
+    async with Client(min_delay=0, browser="never", respect_robots=False) as c:
+        with pytest.raises(FetchError):
+            await c.aload(gone)
+    assert all("archive.org" not in str(call.request.url) for call in mock_http.calls)
