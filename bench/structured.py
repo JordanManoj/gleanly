@@ -34,7 +34,7 @@ import re
 import statistics
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -52,7 +52,7 @@ MANIFEST = HERE / "structured_pages.json"
 ROOT = DATA_DIR / "structured"
 PER_SITE = 8
 CANDIDATES = 30  # pages tried per site to find PER_SITE with a usable key
-LINE_VISIBLE = 0.8  # a key line counts when this share of its words is on the page
+LINE_VISIBLE = 0.5  # a key line counts when this share of its 4-word runs is on the page
 MIN_KEY_WORDS = 40
 
 # Sites chosen for publishing schema.org data, across countries and platforms; which pages
@@ -85,6 +85,34 @@ SITES: dict[str, list[str]] = {
         "www.ikea.com",
         "www.lego.com",
         "www.thomann.de",
+        "www.bombas.com",
+        "www.brooklinen.com",
+        "ruggable.com",
+        "kotn.com",
+        "www.taylorstitch.com",
+        "www.peakdesign.com",
+        "nomadgoods.com",
+        "bluebottlecoffee.com",
+        "www.deathwishcoffee.com",
+        "ugmonk.com",
+        "knix.com",
+        "www.adafruit.com",
+        "www.sparkfun.com",
+        "shop.pimoroni.com",
+        "thepihut.com",
+        "shop.fairphone.com",
+        "www.backmarket.co.uk",
+        "www.waterstones.com",
+        "www.halfords.com",
+        "www.otto.de",
+        "www.bol.com",
+        "www.johnlewis.com",
+        "www.argos.co.uk",
+        "www.newegg.com",
+        "www.rei.com",
+        "www.zalando.co.uk",
+        "www.hema.nl",
+        "www.coolblue.nl",
     ],
 }
 _HINTS = {"recipe": ("recipe", "post", "rezept", "ricetta", "recette"), "product": ("product",)}
@@ -170,17 +198,30 @@ def key_lines(kind: str, html: str) -> list[str]:
     return []
 
 
+def _words(text: str) -> list[str]:
+    return re.findall(r"\w+", text.casefold())
+
+
+def _shown(line: str, page: str) -> bool:
+    """True if the page shows ``line``: at least LINE_VISIBLE of its 4-word runs appear in
+    the page's visible words in that order (the whole line, if shorter). Shared words
+    alone are not enough: a page can use a description's words in other sentences."""
+    words = _words(line)
+    if not words:
+        return False
+    if len(words) < 4:
+        return f" {' '.join(words)} " in page
+    grams = [" ".join(words[i : i + 4]) for i in range(len(words) - 3)]
+    return sum(f" {g} " in page for g in grams) >= LINE_VISIBLE * len(grams)
+
+
 def visible_key(kind: str, html: str) -> str:
     """The key lines that a reader sees on the page, joined; empty if too little is left."""
     root = parse_html(html)
     for el in root.xpath("//script|//style|//noscript|//template"):
         el.drop_tree()
-    page = tokens(" ".join(root.itertext()))
-    kept = []
-    for line in key_lines(kind, html):
-        want = tokens(line)
-        if want and sum((page & want).values()) >= LINE_VISIBLE * sum(want.values()):
-            kept.append(line)
+    page = " " + " ".join(_words(" ".join(root.itertext()))) + " "
+    kept = [line for line in key_lines(kind, html) if _shown(line, page)]
     text = "\n".join(kept)
     if kind == "recipe" and len(kept) < 5:
         return ""
@@ -225,31 +266,61 @@ async def _site_urls(client: Client, kind: str, host: str) -> list[str]:
     return pages
 
 
-async def build(pick: bool) -> list[Entry]:
+def why_not(kind: str, html: str) -> str:
+    """Why a page has no usable key (for the build report)."""
+    lines = key_lines(kind, html)
+    if not lines:
+        return f"no schema.org {kind}"
+    words = len(" ".join(lines).split())
+    if kind == "product" and words < MIN_KEY_WORDS:
+        return "description too short"
+    return "key not visible on the page"
+
+
+def _product_url(url: str) -> bool:
+    path = urlsplit(url).path.lower()
+    return bool(re.search(r"/(products?|p|item|dp|artikel|produit|prodotto)/", path + "/"))
+
+
+async def build(pick: bool, only: list[str] | None = None) -> list[Entry]:
+    """Download pages and build keys. ``pick``: choose pages again for every site;
+    ``only``: choose pages for these sites, keeping the other sites' pages as they are."""
     ROOT.mkdir(parents=True, exist_ok=True)
     entries = [] if pick else load_manifest()
+    if only:
+        entries = [e for e in entries if e.site not in only]
     kept: list[Entry] = []
+    reasons: dict[str, Counter[str]] = defaultdict(Counter)
     async with Client(min_delay=1.0, archive="never", browser="never") as client:
-        if pick or not entries:
+        if pick or only or not entries:
             for kind, hosts in SITES.items():
                 for host in hosts:
-                    urls = await _site_urls(client, kind, host)
-                    urls = sorted(set(urls), key=_rank)[:CANDIDATES]
-                    entries += [Entry(kind, host, u) for u in urls]
-                    print(f"  {host}: {len(urls)} candidates", flush=True)
+                    if only and host not in only:
+                        continue
+                    urls = set(await _site_urls(client, kind, host))
+                    if kind == "product":
+                        urls = {u for u in urls if _product_url(u)} or urls
+                    picked = sorted(urls, key=_rank)[:CANDIDATES]
+                    entries += [Entry(kind, host, u) for u in picked]
+                    print(f"  {host}: {len(picked)} candidates", flush=True)
         per_site: dict[str, int] = defaultdict(int)
         for e in entries:
             if per_site[e.site] >= PER_SITE:
                 continue
             html_file, key_file = ROOT / f"{e.id}.html", ROOT / f"{e.id}.key.txt"
             if not html_file.exists():
+                if not await client.robots_allows(e.url):
+                    reasons[e.site]["robots.txt disallows"] += 1
+                    continue
                 resp = await client.fetch_raw(e.url)
                 if resp is None or "html" not in resp.content_type:
+                    reasons[e.site]["fetch failed or refused"] += 1
                     continue
                 html_file.write_text(resp.text(), encoding="utf-8")
             html = html_file.read_text(encoding="utf-8")
             key = visible_key(e.kind, html)
             if not key:
+                reasons[e.site][why_not(e.kind, html)] += 1
                 html_file.unlink()
                 key_file.unlink(missing_ok=True)
                 continue
@@ -257,6 +328,12 @@ async def build(pick: bool) -> list[Entry]:
             per_site[e.site] += 1
             kept.append(e)
             print(f"  {e.kind:<7} {e.url}", flush=True)
+    for site in sorted(reasons):
+        print(
+            f"  {site}: kept {per_site[site]}; "
+            + ", ".join(f"{n} {r}" for r, n in reasons[site].most_common()),
+            flush=True,
+        )
     return kept
 
 
@@ -341,12 +418,13 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="Download the pages and build the keys.")
     b.add_argument("--pick", action="store_true", help="Choose new pages first.")
+    b.add_argument("--sites", help="Comma-separated hosts to (re)pick, keeping the rest.")
     r = sub.add_parser("run", help="Score the extractors.")
     r.add_argument("--split", default="test", choices=["all", "dev", "test"])
     r.add_argument("-e", "--extractors", help="Comma-separated subset.")
     args = parser.parse_args(argv)
     if args.cmd == "build":
-        kept = asyncio.run(build(args.pick))
+        kept = asyncio.run(build(args.pick, args.sites.split(",") if args.sites else None))
         save_manifest(kept)
         print(f"{len(kept)} pages with keys in {ROOT}")
         return 0

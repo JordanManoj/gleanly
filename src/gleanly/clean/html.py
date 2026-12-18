@@ -7,6 +7,7 @@ element in the original document (block-level provenance).
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from urllib.parse import urljoin, urlsplit
@@ -81,6 +82,12 @@ STRONG_BOILERPLATE = {
 SUBSTANTIAL_TEXT = 500
 # How far up from the best block to look for repeated copies of it (split articles).
 LOOKALIKE_LEVELS = 3
+# A product description declared in schema.org data (at least DECLARED_WORDS words) that is
+# visible outside the chosen container: its box (the nearest element, at most
+# DECLARED_LEVELS up, holding DECLARED_SHARE of its words) is kept too.
+DECLARED_WORDS = 20
+DECLARED_LEVELS = 6
+DECLARED_SHARE = 0.6
 # A link list inside the content is kept when this share of its items (at least
 # ANNOTATED_ITEMS of them) carry this many letters or digits of their own beside their links.
 ANNOTATED_ITEMS = 3
@@ -191,6 +198,50 @@ def _norm(text: str | None) -> str:
     return _WS.sub(" ", text) if text else ""
 
 
+def _word_bag(text: str) -> Counter[str]:
+    return Counter(re.findall(r"\w+", text.casefold()))
+
+
+def _probes(text: str) -> list[str]:
+    """Five-word runs from a few places in ``text`` (not only its start, which markup
+    often glues to a heading: "ESSENTIALSWith comfy ...")."""
+    words = text.split()
+    out = []
+    for at in (8, 20, 3, 32):
+        run = words[at : at + 5]
+        if len(run) == 5:
+            out.append(" ".join(run))
+    return out
+
+
+def declared_texts(root: HtmlElement) -> list[str]:
+    """Text the page declares in its schema.org data as its content: a product's
+    description (at least DECLARED_WORDS words), tags removed."""
+    from gleanly.clean.metadata import iter_json_ld, json_ld_objects
+
+    for _, data in iter_json_ld(root):
+        for obj in json_ld_objects(data):
+            types = obj.get("@type")
+            values = types if isinstance(types, list) else [types]
+            kinds = {v.rsplit("/", 1)[-1].lower() for v in values if isinstance(v, str)}
+            desc = obj.get("description")
+            if kinds & {"product", "productgroup"} and isinstance(desc, str):
+                desc = _norm(re.sub(r"<[^>]+>", " ", desc)).strip()
+                if len(desc.split()) >= DECLARED_WORDS:
+                    return [desc]
+    return []
+
+
+def holds_declared(root: HtmlElement, extraction: Extraction) -> bool:
+    """True if the extraction already holds most of the text the page declares."""
+    texts = declared_texts(root)
+    if not texts:
+        return False
+    got = _word_bag(" ".join(markdown_to_plain(b.text) for b in extraction.blocks))
+    want = _word_bag(texts[0])
+    return sum((got & want).values()) >= DECLARED_SHARE * sum(want.values())
+
+
 def _clean_lines(text: str) -> str:
     lines = (_HSPACE.sub(" ", line).strip() for line in text.split("\n"))
     return "\n".join(line for line in lines if line)
@@ -238,6 +289,8 @@ class HtmlExtractor:
         self._container: HtmlElement | None = None
         self._hint_cache: dict[HtmlElement, bool] = {}
         self._link_cache: dict[HtmlElement, bool] = {}
+        self._holders: list[tuple[HtmlElement, str]] | None = None
+        self._declared_cache: list[str] | None = None
         self._density_cache: dict[HtmlElement, float] = {}
         self._keep_roots: set[HtmlElement] = set()
         self._keep_path: set[HtmlElement] = set()
@@ -615,9 +668,64 @@ class HtmlExtractor:
                     keep.add(sib)
         keep |= self._lookalikes(top)
         keep |= self._series(top)
+        keep |= self._declared(top)
         if len(keep) == 1:
             return top
         return self._restrict_to(keep)
+
+    def _declared(self, top: HtmlElement) -> set[HtmlElement]:
+        """The visible element that holds the text the page declares in its schema.org
+        data (a product's description), when it lies outside ``top``: shop pages spread
+        their content over separate boxes (a description tab, a features box). The text
+        kept is the page's own, with its real location; the data only points to it."""
+        found: set[HtmlElement] = set()
+        for text in self._declared_texts():
+            want = _word_bag(text)
+            box = self._declared_box(text, want, sum(want.values()))
+            if box is None:
+                continue
+            inside = box is top or any(a is top for a in box.iterancestors())
+            holds_top = any(a is box for a in top.iterancestors())
+            if not inside and not holds_top:
+                found.add(box)
+        return found
+
+    def _declared_box(self, text: str, want: Counter[str], total: int) -> HtmlElement | None:
+        """The first visible, not skipped box holding most of ``text`` (pages often show a
+        description twice: in a slide-over panel and in the page)."""
+        for probe in _probes(text):
+            for start, holder_text in self._text_holders():
+                if probe not in holder_text:
+                    continue
+                el = start
+                for _ in range(DECLARED_LEVELS):  # up to the box holding most of the text
+                    got = _word_bag(_norm(el.text_content()))
+                    if sum((got & want).values()) >= DECLARED_SHARE * total:
+                        break
+                    parent = el.getparent()
+                    if parent is None or parent.tag in ("body", "html"):
+                        break
+                    el = parent
+                else:
+                    continue
+                if not self._skipped_or_under_skipped(el, self.root):
+                    return el
+        return None
+
+    def _declared_texts(self) -> list[str]:
+        if self._declared_cache is None:
+            self._declared_cache = declared_texts(self.root)
+        return self._declared_cache
+
+    def _text_holders(self) -> list[tuple[HtmlElement, str]]:
+        """Paragraph-like elements with their normalised text, in page order (cached)."""
+        if self._holders is None:
+            self._holders = [
+                (el, " ".join(_norm(el.text_content()).split()))
+                for el in self.root.iter("p", "li", "span", "div", "td", "dd")
+                if el.find(".//p") is None and el.find(".//div") is None
+            ]
+        return self._holders
 
     def _lookalikes(self, top: HtmlElement) -> set[HtmlElement]:
         """Repeated containers with the same tag and class as ``top`` (split articles).

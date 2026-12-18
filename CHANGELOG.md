@@ -12,9 +12,16 @@ All notable changes to gleanly are listed here. The format follows
   the page's schema.org JSON-LD; when the page text gleanly chose lacks the ingredients or
   the method, they are added as "Ingredients" and "Method" sections with provenance pointing
   at the JSON-LD. Never repeated when already on the page.
-- Recipe and shop benchmark `bench/structured.py`: 58 pages, keyed by the publisher's
-  visible schema.org text. Recall: recipes 0.985 (trafilatura 0.929), product pages 0.957
-  (trafilatura 0.858).
+- Recipe and shop benchmark `bench/structured.py`: 83 pages (48 recipes from six sites, 35
+  product pages from six shops), keyed by the publisher's schema.org text that the page
+  shows. Recall: recipes 0.985 (trafilatura 0.929), product pages 0.998 (trafilatura 0.926).
+
+### Fixed
+
+- Shop pages whose description sits in a tab apart from the main box keep it: when the
+  page declares a product description in schema.org data and shows it outside the chosen
+  container, that box is kept too (the page's own text and location). Such pages are no
+  longer taken for JavaScript apps because they are short.
 
 ## [0.1.0a9] - 2026-12-18
 

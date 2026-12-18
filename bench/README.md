@@ -292,23 +292,35 @@ did not help Google Trends and cost CleanPortalEval 0.967 -> 0.949.
 Recipe and shop pages are where main-content extractors fail most: the recipe card or the
 product copy sits apart from the story or the reviews. The key is the publisher's own
 schema.org text (a `Recipe`'s ingredients and steps, a `Product`'s description), keeping
-only the lines visible on the page. Score: recall of the key's words (the key is part of
-the content, so precision is not measured), with the median output length beside it.
-Pages picked by hash from each site's sitemap, robots.txt respected: 48 recipes from six
-sites (BBC Good Food, Budget Bytes, Minimalist Baker, Love and Lemons, RecipeTin Eats,
-Marmiton) and 10 product pages (Gymshark, IKEA); the other shops tried blocked honest
-crawlers, hid the description, or had too short a one.
+only the lines the page shows: at least half of a line's 4-word runs must appear, in order,
+in the page's visible text (shared words alone are not enough; one shop uses its
+description's words in other sentences, and its pages were dropped). Score: recall of the
+key's words (the key is part of the content, so precision is not measured), with the
+median output length beside it. Pages picked by hash from each site's sitemap, robots.txt
+respected: 48 recipes from six sites (BBC Good Food, Budget Bytes, Minimalist Baker, Love
+and Lemons, RecipeTin Eats, Marmiton) and 35 product pages from six shops (Gymshark, IKEA,
+Ruggable, Adafruit, Halfords, HEMA). Of 36 shops tried, the rest had no schema.org
+product, refused or failed the fetch, or had too short a description (the build prints
+the reasons per site).
 
 | recall (median words) | gleanly + data | gleanly, page only | trafilatura | readability |
 | --- | --- | --- | --- | --- |
 | recipes (48) | **0.985** (838) | 0.856 (838) | 0.929 (1194) | 0.734 (680) |
-| product pages (10) | **0.957** (302) | 0.448 (173) | 0.858 (372) | 0.103 (85) |
+| product pages (35) | **0.998** (210) | 0.904 (158) | 0.926 (326) | 0.737 (163) |
 
 "gleanly + data" is what `load()` returns: it reads the same schema.org data, so its lead
-is partly by design. Page extraction alone trails trafilatura here, on shop pages by far
-(Gymshark: the visible page yields 37-98 words, so the router rightly falls back to the
-app's embedded data, which holds only part of the description; IKEA: an accordion panel is
-taken for the content). Known gap; ten pages from two shops are too few to tune on.
+is partly by design. Page only, per shop: Ruggable, Adafruit, Halfords and HEMA (shops not
+looked at while tuning) gleanly 0.999, trafilatura 0.964; Gymshark 0.754 (0.829); IKEA
+0.322 (0.975), the gap left.
+
+Tuned on Gymshark (the first ten shop pages): its description sits in a tab apart from the
+"designed for" box gleanly chose, and its pages are short, so the router took them for a
+JavaScript app and switched to the app's embedded data. Now (1) a product description
+declared in schema.org data and visible outside the chosen container brings its page box
+along (the text and location are the page's own; the data only points to it), and (2) a
+short page whose extraction holds that declared text is not taken for a JavaScript app.
+Gymshark page-only 0.479 -> 0.754; no change on the other shops, on the eight older
+datasets or on the modern pages (none declare a product).
 
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 

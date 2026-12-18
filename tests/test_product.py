@@ -196,3 +196,51 @@ def test_score_cannot_contradict_low_confidence() -> None:
     assert sure.score > 0.8
     assert unsure.score <= 0.18 + 0.3
     assert any("Low extraction confidence" in w for w in unsure.warnings)
+
+
+SHOP_DESC = (
+    "Seamless training top cut from a soft, quick-drying knit that moves with you through "
+    "every lift, with ribbed panels at the sides and a curved hem that stays in place."
+)
+SHOP_PRODUCT = {"@type": "Product", "name": "Storm Top", "description": SHOP_DESC}
+FEATURES = (
+    "<div class='features'><h2>Designed for lifting</h2>"
+    + "<p>Built for the heaviest sessions of the week, with stretch where you need it, "
+    "support where you want it, and nothing in the way of a full range of motion.</p>"
+    * 2
+    + "</div>"
+)
+
+
+def test_description_in_a_separate_tab_is_kept() -> None:
+    from gleanly.clean import extract_html
+
+    page = (
+        f"<html><head>{_ld(SHOP_PRODUCT)}</head><body><main><h1>Storm Top</h1>{FEATURES}"
+        f"<aside class='sheet'><div><p>{SHOP_DESC}</p></div></aside>"
+        "<div class='tabs'><div class='tab'><div class='description'>"
+        f"<p>{SHOP_DESC[:80]}</p><p>{SHOP_DESC[80:]}</p></div></div></div>"
+        "</main></body></html>"
+    )
+    blocks = extract_html(parse_html(page), "https://shop.example/p/storm").blocks
+    text = " ".join(b.text for b in blocks)
+    assert "Designed for lifting" in text
+    assert "quick-drying knit" in text
+    paths = [b.dom_path for b in blocks if "quick-drying" in b.text]
+    assert paths
+    assert all("aside" not in p for p in paths)  # the page's copy, not the slide-over's
+
+
+def test_short_page_holding_its_declared_text_is_not_taken_for_an_app() -> None:
+    from gleanly.clean import extract_html
+    from gleanly.fetch import router
+
+    scripts = "".join(f"<script src='/app{n}.js'></script>" for n in range(4))
+    page = (
+        f"<html><head>{_ld(SHOP_PRODUCT)}{scripts}</head><body><div id='__next'><main>"
+        f"<h1>Storm Top</h1><p>{SHOP_DESC}</p></main></div></body></html>"
+    )
+    root = parse_html(page)
+    extraction = extract_html(root, None)
+    assert extraction.word_count < 150
+    assert not router.looks_js_rendered(root, extraction)
