@@ -107,3 +107,38 @@ def test_recipe_already_on_the_page_is_not_repeated(tmp_path: Path) -> None:
     assert doc.metadata.recipe is not None
     assert doc.markdown.count("2 ripe pears") == 1
     assert doc.markdown.count("Bake for two hours") == 1
+
+
+def test_ingredient_list_beside_the_method_is_kept() -> None:
+    from gleanly.clean import extract_html
+
+    steps = "".join(
+        f"<li><div class='step'><p>Step {n}: heat the oil in a wide pan, add the onions and "
+        "cook them gently, stirring now and then, until soft and golden.</p></div></li>"
+        for n in range(1, 5)
+    )
+    ingredients = (
+        "<ul class='ingredients'><li>2 tbsp <a href='/glossary/olive-oil'>olive oil</a></li>"
+        "<li>375g pack shortcrust pastry</li><li>½ lemon, juiced</li><li>3 large eggs</li></ul>"
+    )
+    rating = (
+        "<ul class='rate'>"
+        + "".join(f"<li><button>{n} star</button></li>" for n in range(1, 6))
+        + "</ul>"
+    )
+    related = (
+        "<ul class='related'>"
+        + "".join(f"<li><a href='/n{n}'>{n} ways to cook with leeks</a></li>" for n in range(3, 7))
+        + "</ul>"
+    )
+    page = (
+        "<html><body><main><h1>Onion tart</h1><div class='recipe'>"
+        f"<section>{ingredients}{rating}</section><section><ol>{steps}</ol></section>"
+        f"{related}</div></main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "Step 4: heat the oil" in text
+    assert "375g pack shortcrust pastry" in text
+    assert "olive oil" in text
+    assert "star" not in text
+    assert "ways to cook with leeks" not in text

@@ -19,8 +19,9 @@ from gleanly.clean.html import RawBlock, markdown_to_plain
 from gleanly.clean.metadata import iter_json_ld, json_ld_objects
 from gleanly.models import BlockType, RecipeInfo
 
-# Ingredients or steps count as present when this share of them is already in the text.
-PRESENT = 0.5
+# Ingredients or steps count as present when this share of them is already in the text;
+# below it, the whole list is added (a partial list on the page is not the recipe).
+PRESENT = 0.8
 _TAG = re.compile(r"<[^>]+>")
 _SPACE_PUNCT = re.compile(r"\s+([,.;:!?)])")
 

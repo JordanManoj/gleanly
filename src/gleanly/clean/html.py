@@ -82,6 +82,14 @@ STRONG_BOILERPLATE = {
 SUBSTANTIAL_TEXT = 500
 # How far up from the best block to look for repeated copies of it (split articles).
 LOOKALIKE_LEVELS = 3
+# Ingredient-style lists beside the chosen container (at most QUANTITY_LEVELS up): at least
+# QUANTITY_ITEMS items, QUANTITY_SHARE of them short and starting with a quantity.
+QUANTITY_LEVELS = 4
+QUANTITY_ITEMS = 3
+QUANTITY_SHARE = 0.6
+QUANTITY_CHARS = 90
+_LETTER = re.compile(r"[^\W\d_]")
+_QUANTITY = re.compile(r"^\W{0,3}(?:\d|[\u00bc-\u00be\u2150-\u215e])")
 # A product description declared in schema.org data (at least DECLARED_WORDS words) that is
 # visible outside the chosen container: its box (the nearest element, at most
 # DECLARED_LEVELS up, holding DECLARED_SHARE of its words) is kept too.
@@ -669,9 +677,45 @@ class HtmlExtractor:
         keep |= self._lookalikes(top)
         keep |= self._series(top)
         keep |= self._declared(top)
+        keep |= self._quantity_lists(top)
         if len(keep) == 1:
             return top
         return self._restrict_to(keep)
+
+    def _quantity_lists(self, top: HtmlElement) -> set[HtmlElement]:
+        """Ingredient-style lists near ``top``: most items short and starting with a
+        quantity ("375g pastry", "2 tbsp olive oil", "½ citron"). A recipe's method wins
+        the content vote with its long steps, and its ingredients, too short to vote,
+        sit beside it."""
+        found: set[HtmlElement] = set()
+        for anc in list(top.iterancestors())[:QUANTITY_LEVELS]:
+            if anc.tag in ("body", "html"):
+                break
+            for lst in anc.iter("ul", "ol"):
+                if lst in found or lst is top or any(a is top for a in lst.iterancestors()):
+                    continue
+                if any(a is lst for a in top.iterancestors()):
+                    continue
+                items = [li for li in lst if _is_element(li) and li.tag == "li"]
+                if len(items) < QUANTITY_ITEMS:
+                    continue
+                texts = [_norm(self._visible_text(li)).strip() for li in items]
+                short = sum(len(t) <= QUANTITY_CHARS for t in texts)
+                counted = sum(  # a headline list's items are whole links; ingredients not
+                    bool(_QUANTITY.match(t))
+                    and len(_LETTER.findall(t)) >= 3  # "2 tbsp oil", not a rating's "1 2 3"
+                    and self._link_density(li) < 0.7
+                    for li, t in zip(items, texts, strict=True)
+                )
+                if (
+                    short >= QUANTITY_SHARE * len(texts)
+                    and counted >= QUANTITY_SHARE * len(texts)
+                    and not self._skipped_or_under_skipped(lst, self.root)
+                ):
+                    found.add(lst)
+            if found:
+                break
+        return found
 
     def _declared(self, top: HtmlElement) -> set[HtmlElement]:
         """The visible element that holds the text the page declares in its schema.org

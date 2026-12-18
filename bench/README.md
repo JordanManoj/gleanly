@@ -305,8 +305,8 @@ the reasons per site).
 
 | recall (median words) | gleanly + data | gleanly, page only | trafilatura | readability |
 | --- | --- | --- | --- | --- |
-| recipes (48) | **0.985** (838) | 0.856 (838) | 0.929 (1194) | 0.734 (680) |
-| product pages (35) | **0.998** (210) | 0.904 (158) | 0.926 (326) | 0.737 (163) |
+| recipes (48) | **1.000** (838) | 0.896 (838) | 0.929 (1194) | 0.734 (680) |
+| product pages (35) | **0.998** (219) | 0.904 (158) | 0.926 (326) | 0.737 (163) |
 
 "gleanly + data" is what `load()` returns: it reads the same schema.org data, so its lead
 is partly by design. Page only, per shop: Ruggable, Adafruit, Halfords and HEMA (shops not
@@ -321,6 +321,19 @@ along (the text and location are the page's own; the data only points to it), an
 short page whose extraction holds that declared text is not taken for a JavaScript app.
 Gymshark page-only 0.479 -> 0.754; no change on the other shops, on the eight older
 datasets or on the modern pages (none declare a product).
+
+Recipes, page only, per site: Minimalist Baker, Budget Bytes, Love and Lemons and
+RecipeTin Eats gleanly 0.997-1.000 (trafilatura 0.818-1.000); BBC Good Food 0.857 (0.941);
+Marmiton 0.524 (0.823). Tuned on BBC Good Food, where the method list won the content vote
+and its ingredient list, too short to vote, was dropped: a list beside the chosen container
+whose items are mostly short and start with a quantity ("375g pastry", "½ lemon") is kept,
+reading only the text a reader sees and not counting items that are whole links (a
+headline list) or have no words (a rating's "1 2 3"). It uses no schema.org data, so it
+also works on sites without any. BBC Good Food 0.617 -> 0.857; older datasets and modern
+pages unchanged (dev, every dataset equal or better). Marmiton, kept aside as an unseen
+check, did not move: every ingredient there is a whole link card, which looks like a link
+list and is left as a known gap. With the data, a recipe list is now added whole unless 80%
+of it is already on the page (was 50%): recipes 0.985 -> 1.000.
 
 ## Against Firecrawl (`bench/firecrawl.py`, 2026-12-05)
 
