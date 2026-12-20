@@ -6,6 +6,15 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Recipe method steps written as a plain numbered list now count when gleanly picks the
+  main content, so a sign-up form or teaser no longer wins over them (Jamie Oliver, page
+  text alone: 0.17 -> 1.00 of the recipe).
+- Sections whose class names them as a jump target ("navigation_anchor_reference") are no
+  longer dropped as navigation (CuisineAZ: 0.28 -> 1.00).
+- Ingredient lists written as one paragraph per line are kept beside the method.
+
 ## [0.1.0a10] - 2026-12-20
 
 ### Added

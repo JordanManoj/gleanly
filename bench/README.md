@@ -328,6 +328,43 @@ gleanly and trafilatura; gleanly loses on the three others, Jamie Oliver 0.173 (
 0.998. Furniture: on HEMA gleanly keeps the footer's newsletter box (0.272 of its words).
 Both gaps are open and not yet looked at; a fix will need fresh held-out sites again.
 
+Second round (2026-12-20), recipe sites outside WordPress. Before any change, twenty more
+recipe sites were added and left unseen; three gave usable pages for a first look
+(Betty Bossi, Delish, Kotikokki) and three more later (Food.com, Olive, Taste of Home), 48
+pages. Jamie Oliver, CuisineAZ and Lecker then became tuning sites (moved to `TUNED_ON`).
+Found and changed:
+
+- Jamie Oliver's method is a numbered list of plain `<li>` steps, which had no vote, so a
+  sign-up form won. An item of a numbered list with at least 150 characters of its own
+  text now votes like a paragraph, for the element holding its list. Allowing every list
+  (`<ul>` too) cost held-out Malayalam Wikipedia 0.677 -> 0.624 and CleanEval 0.889 ->
+  0.887, so it is limited to `<ol>`.
+- CuisineAZ marks its ingredient and method sections `navigation_anchor_reference`: a
+  place the page's menu jumps to, read as navigation. A class token holding "anchor" is
+  no longer a boilerplate hint.
+- Jamie Oliver's ingredients are one `<p>` per line in a `<div>`, five levels from the
+  method: the ingredient-list rule now also takes a `<div>` of paragraphs and looks five
+  levels up (six cost Lecker).
+- Lecker was not fixed: its steps sit two wrappers deep and an image block whose class
+  says "content" wins. Not voting with text inside a link (its teaser cards are links)
+  made it worse (0.773 -> 0.278) and was dropped.
+
+| page only, recall | before | after | trafilatura |
+| --- | --- | --- | --- |
+| Jamie Oliver (tuned) | 0.173 | **1.000** | 0.911 |
+| CuisineAZ (tuned) | 0.282 | **1.000** | 0.829 |
+| Lecker (tuned) | 0.773 | 0.773 | **0.989** |
+| 13 held-out recipe sites (104 pages) | 0.869 | 0.875 | **0.938** |
+| older datasets, held out | 0.905 | 0.905 | 0.902 |
+| modern pages, held out | 0.764 | 0.764 | 0.766 |
+
+On the held-out recipe sites the changes barely carry over (+0.006: Food.com 0.291 ->
+0.428, Delish 0.931 -> 0.883). gleanly from the page alone stays behind there, most on
+Food.com (0.428 vs 0.978) and Betty Bossi (0.499 vs 0.914). With the page's recipe data
+(what `load()` returns) every group is 0.998-0.999. Every site in this benchmark
+publishes recipe data by construction, so the page-only number matters for sites that
+publish none, which this set cannot include.
+
 "gleanly + data" is what `load()` returns: it reads the same schema.org data, so its lead
 is partly by design. Page only, per shop: Ruggable, Adafruit, Halfords and HEMA (shops not
 looked at while tuning) gleanly 0.999, trafilatura 0.964; Gymshark 0.754 (0.829); IKEA

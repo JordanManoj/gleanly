@@ -142,3 +142,53 @@ def test_ingredient_list_beside_the_method_is_kept() -> None:
     assert "olive oil" in text
     assert "star" not in text
     assert "ways to cook with leeks" not in text
+
+
+def test_method_steps_in_plain_list_items_beat_a_signup_form() -> None:
+    from gleanly.clean import extract_html
+
+    form = (
+        "<div class='header'><div class='auth'>"
+        "<p>Share your review and contribute to our community!</p>"
+        "<p>Save and access your favourite recipes and products.</p></div></div>"
+    )
+    steps = "".join(
+        f"<li>Step {n}: heat two tablespoons of olive oil in a large pan over a medium heat, add "
+        "the pancetta and the fennel seeds, then fry for three minutes, stirring now and then.</li>"
+        for n in range(1, 6)
+    )
+    ingredients = (
+        "<div class='ingredients'>"
+        + "".join(
+            f"<p>{q}</p>"
+            for q in ("olive oil", "75g pancetta", "1 large carrot", "2 sticks of celery")
+        )
+        + "</div>"
+    )
+    page = (
+        f"<html><body>{form}<main><h1>Ribollita</h1><div class='grid'>"
+        f"<div><div>{ingredients}</div></div><div><div class='method'><ol>{steps}</ol></div></div>"
+        "</div></main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "Step 5: heat two tablespoons" in text
+    assert "75g pancetta" in text
+    assert "favourite recipes" not in text
+
+
+def test_section_named_as_a_jump_target_is_not_navigation() -> None:
+    from gleanly.clean import extract_html
+
+    steps = "".join(
+        f"<p>Étape {n} : faites revenir les oignons dans le beurre, ajoutez la courge, salez, "
+        "poivrez et laissez cuire doucement pendant vingt minutes.</p>"
+        for n in range(1, 4)
+    )
+    page = (
+        "<html><body><main><h1>Courge rôtie</h1><p>Une recette simple, douce et parfumée, "
+        "pour les soirs d'automne, avec des noix, du miel et de la cannelle.</p>"
+        f"<section class='recipe_section instructions navigation_anchor_reference'>{steps}"
+        "</section></main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "Étape 3 : faites revenir" in text

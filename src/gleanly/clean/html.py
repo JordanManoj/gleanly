@@ -82,9 +82,15 @@ STRONG_BOILERPLATE = {
 SUBSTANTIAL_TEXT = 500
 # How far up from the best block to look for repeated copies of it (split articles).
 LOOKALIKE_LEVELS = 3
+# Class words that name a jump target: a class holding one says where a menu jumps to.
+_JUMP_TARGET = {"anchor", "anchors"}
+# An item of a numbered list (method steps) whose own text, not its links', is at least
+# this long votes like a paragraph.
+LI_PROSE_CHARS = 150
+LI_VOTING_LISTS = ("ol",)
 # Ingredient-style lists beside the chosen container (at most QUANTITY_LEVELS up): at least
 # QUANTITY_ITEMS items, QUANTITY_SHARE of them short and starting with a quantity.
-QUANTITY_LEVELS = 4
+QUANTITY_LEVELS = 5
 QUANTITY_ITEMS = 3
 QUANTITY_SHARE = 0.6
 QUANTITY_CHARS = 90
@@ -253,6 +259,11 @@ def holds_declared(root: HtmlElement, extraction: Extraction) -> bool:
 def _clean_lines(text: str) -> str:
     lines = (_HSPACE.sub(" ", line).strip() for line in text.split("\n"))
     return "\n".join(line for line in lines if line)
+
+
+def _parent_tag(el: HtmlElement) -> str | None:
+    parent = el.getparent()
+    return parent.tag if parent is not None else None
 
 
 def _is_element(node: object) -> bool:
@@ -483,6 +494,8 @@ class HtmlExtractor:
             return cached
         result = False
         hint = f"{el.get('class') or ''} {el.get('id') or ''}".lower()
+        # "navigation_anchor_reference" names a place the page's own menu jumps to, not a menu
+        hint = " ".join(t for t in hint.split() if not _JUMP_TARGET & set(re.split(r"[-_]+", t)))
         if hint.strip():
             words = set(re.split(r"[\s_]+", hint))
             parts = {part for w in words for part in w.split("-")}
@@ -621,7 +634,10 @@ class HtmlExtractor:
                 continue
             commas = text.count(",") + text.count("，")  # noqa: RUF001 (fullwidth CJK comma)
             value = 1 + commas + min(len(text) // 100, 3)
-            for level, anc in enumerate(list(p.iterancestors())[:3]):
+            ancestors = list(p.iterancestors())
+            if p.tag == "li" and ancestors and ancestors[0].tag in ("ul", "ol"):
+                ancestors = ancestors[1:]  # a step votes for what holds its list, like a paragraph
+            for level, anc in enumerate(ancestors[:3]):
                 if anc is body.getparent():
                     break
                 if anc not in scores:
@@ -686,18 +702,20 @@ class HtmlExtractor:
         """Ingredient-style lists near ``top``: most items short and starting with a
         quantity ("375g pastry", "2 tbsp olive oil", "½ citron"). A recipe's method wins
         the content vote with its long steps, and its ingredients, too short to vote,
-        sit beside it."""
+        sit beside it. Lists are <ul>/<ol>, or a <div> holding only paragraphs, one per
+        ingredient."""
         found: set[HtmlElement] = set()
         for anc in list(top.iterancestors())[:QUANTITY_LEVELS]:
             if anc.tag in ("body", "html"):
                 break
-            for lst in anc.iter("ul", "ol"):
+            for lst in anc.iter("ul", "ol", "div"):
                 if lst in found or lst is top or any(a is top for a in lst.iterancestors()):
                     continue
                 if any(a is lst for a in top.iterancestors()):
                     continue
-                items = [li for li in lst if _is_element(li) and li.tag == "li"]
-                if len(items) < QUANTITY_ITEMS:
+                kids = [k for k in lst if _is_element(k)]
+                items = [k for k in kids if k.tag == ("p" if lst.tag == "div" else "li")]
+                if len(items) < QUANTITY_ITEMS or (lst.tag == "div" and len(items) < len(kids)):
                     continue
                 texts = [_norm(self._visible_text(li)).strip() for li in items]
                 short = sum(len(t) <= QUANTITY_CHARS for t in texts)
@@ -884,15 +902,22 @@ class HtmlExtractor:
         return " ".join(parts).strip()
 
     def _paragraph_like(self, body: HtmlElement) -> Iterator[HtmlElement]:
-        """<p>, <pre>, <blockquote>, plus <div>/<section>/<td> that hold prose directly.
+        """<p>, <pre>, <blockquote>, plus <div>/<section>/<td> that hold prose directly, and
+        list items holding a sentence of their own (a recipe's method steps).
 
         Many CMSs (CNN, forums, older blogs) use <div> or <br>-separated text instead of <p>.
         """
         for el in body.iter():
             if not _is_element(el):
                 continue
-            if el.tag in _PARA_TAGS or (
-                el.tag in ("div", "section", "td") and len(_norm(self._own_text(el))) >= 25
+            if (
+                el.tag in _PARA_TAGS
+                or (el.tag in ("div", "section", "td") and len(_norm(self._own_text(el))) >= 25)
+                or (
+                    el.tag == "li"
+                    and _parent_tag(el) in LI_VOTING_LISTS
+                    and len(_norm(self._own_text(el)).strip()) >= LI_PROSE_CHARS
+                )
             ):
                 yield el
 
