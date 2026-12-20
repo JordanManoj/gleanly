@@ -7,9 +7,16 @@ that part for search engines as schema.org JSON-LD (``Recipe``: ingredients and 
 the lines that are visible on the page itself, so a key is something a reader sees and any
 extractor could get.
 
-Score: recall, the share of the key's words found in the extractor's output (the key is
-part of the content, not all of it, so precision is not measured), with the output's length
-in words beside it so a bloated output is visible.
+Scores, per kind and separately for the sites looked at while tuning gleanly and for
+sites added afterwards and never looked at (``TUNED_ON``):
+
+- recall: the share of the key's words found in the extractor's output;
+- furniture: the share of the output's words that are page furniture, lines shown only in
+  the page's navigation, header, footer or sidebars, as the page itself marks them (HTML5
+  ``nav``/``header``/``footer``/``aside`` outside ``main``/``article``, or the matching ARIA
+  roles), never by guessing from class names. Lower is better. It is a lower bound on junk:
+  a sidebar built from plain ``div``s is not counted, nor are comments or reviews;
+- the output's median length in words.
 
 Honesty note: gleanly also reads that JSON-LD (it adds the recipe or product description
 when its page extraction missed it). "gleanly" below is page extraction alone; "gleanly+data"
@@ -55,6 +62,23 @@ CANDIDATES = 30  # pages tried per site to find PER_SITE with a usable key
 LINE_VISIBLE = 0.5  # a key line counts when this share of its 4-word runs is on the page
 MIN_KEY_WORDS = 40
 
+# Sites looked at while tuning gleanly (its rules or thresholds); every other site was added
+# after the tuning and never looked at, so its numbers are held out.
+TUNED_ON = {
+    "www.bbcgoodfood.com",
+    "www.budgetbytes.com",
+    "minimalistbaker.com",
+    "www.loveandlemons.com",
+    "www.recipetineats.com",
+    "www.marmiton.org",
+    "www.gymshark.com",
+    "www.ikea.com",
+    "ruggable.com",
+    "www.adafruit.com",
+    "www.halfords.com",
+    "www.hema.nl",
+}
+
 # Sites chosen for publishing schema.org data, across countries and platforms; which pages
 # are used is decided by hash, not by hand.
 SITES: dict[str, list[str]] = {
@@ -73,6 +97,23 @@ SITES: dict[str, list[str]] = {
         "www.marmiton.org",
         "www.giallozafferano.it",
         "www.indianhealthyrecipes.com",
+        # added 2026-12-20, after tuning: held out
+        "www.jamieoliver.com",
+        "www.kingarthurbaking.com",
+        "www.taste.com.au",
+        "www.justonecookbook.com",
+        "www.hebbarskitchen.com",
+        "www.kwestiasmaku.com",
+        "www.cuisineaz.com",
+        "www.lecker.de",
+        "pinchofyum.com",
+        "www.skinnytaste.com",
+        "sallysbakingaddiction.com",
+        "www.gimmesomeoven.com",
+        "smittenkitchen.com",
+        "www.maangchi.com",
+        "natashaskitchen.com",
+        "www.spendwithpennies.com",
     ],
     "product": [
         "www.allbirds.com",
@@ -377,39 +418,86 @@ def recall(text: str, key: str) -> float:
     return sum((tokens(text) & want).values()) / max(1, sum(want.values()))
 
 
+_FURNITURE_TAGS = ("nav", "header", "footer", "aside")
+_FURNITURE_ROLES = ("navigation", "banner", "contentinfo", "complementary")
+
+
+def furniture_pages(html: str) -> tuple[str, str]:
+    """The visible words of the page's furniture and of the rest, each padded for
+    ``_shown``. Furniture is what the page itself marks as such: HTML5 nav, header, footer
+    and aside elements (or the matching ARIA roles) outside main and article."""
+    root = parse_html(html)
+    for el in root.xpath("//script|//style|//noscript|//template"):
+        el.drop_tree()
+    found = [
+        el
+        for el in root.iter()
+        if isinstance(el.tag, str)
+        and (el.tag in _FURNITURE_TAGS or el.get("role") in _FURNITURE_ROLES)
+        and not el.xpath("ancestor::main|ancestor::article|.//main|.//article")
+    ]
+    outer = [el for el in found if not any(a in found for a in el.iterancestors())]
+    parts = [" ".join(el.itertext()) for el in outer]
+    for el in outer:
+        el.drop_tree()
+
+    def pad(text: str) -> str:
+        return " " + " ".join(_words(text)) + " "
+
+    return pad(" ".join(parts)), pad(" ".join(root.itertext()))
+
+
+def furniture(text: str, pages_: tuple[str, str]) -> float:
+    """Share of the output's words on lines shown only in the page's furniture."""
+    junk_page, rest_page = pages_
+    total = junk = 0
+    for line in text.split("\n"):
+        n = len(_words(line))
+        total += n
+        if n and _shown(line, junk_page) and not _shown(line, rest_page):
+            junk += n
+    return junk / total if total else 0.0
+
+
 def run(split: Split, wanted: list[str] | None) -> int:
     extractors = {"gleanly+data": gleanly_with_data, **available()}
     extractors.pop("gleanly-comments", None)
     extractors.pop("trafilatura-no-comments", None)
     if wanted:
         extractors = {k: v for k, v in extractors.items() if k in wanted}
+
     rec: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
-    words: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
+    junk: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    words: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    sites: dict[str, set[str]] = defaultdict(set)
     n = 0
     for e, html, key in pages(split):
         n += 1
+        group = f"{e.kind} ({'tuned on' if e.site in TUNED_ON else 'held out'})"
+        sites[group].add(e.site)
+        regions = furniture_pages(html)
         for name, fn in extractors.items():
             try:
                 text = fn(html, e.url)
             except Exception:
                 text = ""
-            rec[e.kind][name].append(recall(text, key))
-            words[e.kind][name].append(len(text.split()))
+            rec[group][name].append(recall(text, key))
+            junk[group][name].append(furniture(text, regions))
+            words[group][name].append(len(text.split()))
     if not n:
         print("No pages yet: run `python -m bench.structured build` first.", file=sys.stderr)
         return 1
     names = list(extractors)
-    print(f"\nRecipe and shop pages, split={split}: {n} pages; recall of the publisher's text")
-    print(
-        f"(median words output in brackets)\n\n{'kind':<9}{'pages':>6} "
-        + "".join(f"{x:>22}" for x in names)
-    )
-    for kind in sorted(rec):
+    print(f"\nRecipe and shop pages, split={split}: {n} pages")
+    print("recall of the publisher's text / share of output that is page furniture / median words")
+    print(f"\n{'group':<22}{'pages':>6}{'sites':>6} " + "".join(f"{x:>22}" for x in names))
+    for group in sorted(rec):
         cells = "".join(
-            f"{statistics.mean(rec[kind][x]):>14.3f} ({statistics.median(words[kind][x]):>5.0f})"
+            f"{statistics.mean(rec[group][x]):>8.3f} /{statistics.mean(junk[group][x]):>5.3f}"
+            f" /{statistics.median(words[group][x]):>5.0f}"
             for x in names
         )
-        print(f"{kind:<9}{len(rec[kind][names[0]]):>6} {cells}")
+        print(f"{group:<22}{len(rec[group][names[0]]):>6}{len(sites[group]):>6} {cells}")
     return 0
 
 

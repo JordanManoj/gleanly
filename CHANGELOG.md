@@ -12,9 +12,12 @@ All notable changes to gleanly are listed here. The format follows
   the page's schema.org JSON-LD; when the page text gleanly chose lacks the ingredients or
   the method, they are added as "Ingredients" and "Method" sections with provenance pointing
   at the JSON-LD. Never repeated when already on the page.
-- Recipe and shop benchmark `bench/structured.py`: 83 pages (48 recipes from six sites, 35
+- Recipe and shop benchmark `bench/structured.py`: 163 pages (128 recipes from 16 sites, 35
   product pages from six shops), keyed by the publisher's schema.org text that the page
-  shows. Recall: recipes 1.000 (trafilatura 0.929), product pages 0.998 (trafilatura 0.926).
+  shows, scored apart for sites used while tuning and ten held-out recipe sites, with a
+  furniture (precision) check. Held-out recipes: gleanly with the page's data 0.998 recall;
+  from the page text alone 0.822, behind trafilatura's 0.970 (it misses most of the recipe
+  on Jamie Oliver, CuisineAZ and Lecker).
 
 ### Fixed
 

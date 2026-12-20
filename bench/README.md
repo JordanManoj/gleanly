@@ -303,10 +303,30 @@ Ruggable, Adafruit, Halfords, HEMA). Of 36 shops tried, the rest had no schema.o
 product, refused or failed the fetch, or had too short a description (the build prints
 the reasons per site).
 
-| recall (median words) | gleanly + data | gleanly, page only | trafilatura | readability |
+Updated 2026-12-20: sixteen more recipe sites were added after all tuning and never looked
+at; ten published usable recipe data (80 pages: Jamie Oliver, CuisineAZ, Lecker, Natasha's
+Kitchen, Pinch of Yum, Sally's Baking Addiction, Gimme Some Oven, Hebbar's Kitchen,
+Skinnytaste, Spend With Pennies; Smitten Kitchen, King Arthur, Maangchi, Just One
+Cookbook, Taste and Kwestia Smaku gave none). Results are reported apart for sites looked
+at while tuning (`TUNED_ON`) and these held-out ones.
+
+A furniture check was added as a precision measure: the share of the output's words on
+lines shown only in what the page itself marks as navigation, header, footer or sidebar
+(HTML5 elements outside `main`/`article`, or ARIA roles), never judged by class names, so
+gleanly's own rules play no part. It is a lower bound: most of these sites do not mark
+their furniture that way, so it reads 0 for almost every extractor and page.
+
+| recall / furniture (median words) | gleanly + data | gleanly, page only | trafilatura | readability |
 | --- | --- | --- | --- | --- |
-| recipes (48) | **1.000** (838) | 0.896 (838) | 0.929 (1194) | 0.734 (680) |
-| product pages (35) | **0.998** (219) | 0.904 (158) | 0.926 (326) | 0.737 (163) |
+| recipes, tuned on (48, 6 sites) | **1.000** / 0 (838) | 0.896 / 0 (838) | 0.929 / 0 (1194) | 0.734 / 0 (680) |
+| recipes, held out (80, 10 sites) | **0.998** / 0 (897) | 0.822 / 0 (897) | 0.970 / 0 (812) | 0.734 / 0 (750) |
+| product pages, tuned on (35, 6 shops) | **0.998** / 0.048 (219) | 0.904 / 0.062 (158) | 0.926 / 0 (326) | 0.737 / 0 (163) |
+
+Held out, page only: the seven WordPress recipe-plugin sites are 0.994-1.000 for both
+gleanly and trafilatura; gleanly loses on the three others, Jamie Oliver 0.173 (trafilatura
+0.911), CuisineAZ 0.282 (0.829) and Lecker 0.773 (0.989). With the data, all ten are
+0.998. Furniture: on HEMA gleanly keeps the footer's newsletter box (0.272 of its words).
+Both gaps are open and not yet looked at; a fix will need fresh held-out sites again.
 
 "gleanly + data" is what `load()` returns: it reads the same schema.org data, so its lead
 is partly by design. Page only, per shop: Ruggable, Adafruit, Halfords and HEMA (shops not

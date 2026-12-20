@@ -1,6 +1,6 @@
 {
  "description": "Recipe and shop pages for bench/structured.py: URLs only.",
- "picked": "2026-12-18",
+ "picked": "2026-12-20",
  "pages": [
   {
    "kind": "recipe",
@@ -416,6 +416,406 @@
    "kind": "product",
    "site": "www.hema.nl",
    "url": "https://www.hema.nl/dames/beenmode/sokken/sokken-voor-volwassenen-just-bee-yourself-zalmroze-4101025SALMONPINK.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/vegetables/rae-s-ribollita/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/lamb/scotch-broth-with-winter-root-veg/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/seafood/super-surf-turf-mixed-grill/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/aubergine/aubergine-involtini/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/bread/pol-roti/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/pork/honey-mustard-pork-chops-with-watercress-grains/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/pasta/honeymoon-spaghetti/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.jamieoliver.com",
+   "url": "https://www.jamieoliver.com/recipes/pork/jamaican-style-jerk-pork/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/kn/paal-cake-recipe-eggless-soft-juicy/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/kn/south-indian-onion-chutney-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/kn/zingy-parcel-recipe-dominos-style-paneer/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/kn/easy-eggless-banana-cake-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/kn/stuffed-baby-onion-curry-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/kn/veg-burnt-garlic-fried-rice-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/hi/grilled-cheese-pizza-sandwich-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.hebbarskitchen.com",
+   "url": "https://hebbarskitchen.com/kn/bun-dosa-recipe-soft-spongy-thick-dosa/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/courges-aux-epices-de-josette-3655.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/canard-aux-myrtilles-et-aux-echalotes-confites-1495.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/pudding-de-saumon-816.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/asperges-sauce-maltaise-1470.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/soupe-de-potiron-d-angelique-8389.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/brownies-de-caroline-8526.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/tarte-aux-pommes-et-aux-raisins-blonds-8440.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.cuisineaz.com",
+   "url": "https://www.cuisineaz.com/recettes/bombes-au-cafe-chocolat-et-whisky-8677.aspx"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/putenroellchen-mit-parmaschinken-1481.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/zucchini-kartoffel-gratin-9591.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/seelachs-saltimbocca-mit-mediterranem-gemuese-16833.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/filetspiesse-mit-metaxa-sosse-7349.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/kabeljau-unter-der-mozzarellakruste-mit-ravioli-und-spinat-14544.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/julschinken-8854.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/rahmkartoffeln-mit-gemuese-und-wachsweichem-ei-11060.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.lecker.de",
+   "url": "https://www.lecker.de/melonen-sanddorn-sangria-18791.html"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/one-pot-spicy-eggs-and-potatoes"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/farmers-market-flatbread-pizza"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/brownie-fudge-trifle"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/spicy-chicken-sweet-potato-meal-prep-magic"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/golden-soup"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/back-pocket-stir-fry"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/chili-crunch-tofu"
+  },
+  {
+   "kind": "recipe",
+   "site": "pinchofyum.com",
+   "url": "https://pinchofyum.com/winter-grain-bowl-with-balsamic-dressing"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/vanilla-bean-panna-cotta-with/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/swiss-chard-eggs-benedict/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/short-rib-soup-instant-pot-or-stove/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/lightened-up-green-bean-casserole-with/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/grilled-pesto-chicken-and-tomato-kebabs/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/lemon-cranberry-scones/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/autumn-penne-pasta-with-sauteed/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.skinnytaste.com",
+   "url": "https://www.skinnytaste.com/mussels-in-basil-cream-sauce/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/homemade-wedding-cake/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/homemade-chocolate-croissants/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/black-and-white-cookies/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/spumoni-cookies/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/homemade-cinnamon-raisin-bagels/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/caramelized-banana-pudding/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/best-sugar-cookies/"
+  },
+  {
+   "kind": "recipe",
+   "site": "sallysbakingaddiction.com",
+   "url": "https://sallysbakingaddiction.com/vanilla-buttercream/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/miso-soup-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/how-to-cook-quinoa-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/pomegranate-vinaigrette/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/stuffed-mushrooms-with-goat-cheese-and-sun-dried-tomatoes/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/garlic-parmesan-mashed-sweet-potatoes/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/hummingbird-cake/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/pimms-cup-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.gimmesomeoven.com",
+   "url": "https://www.gimmesomeoven.com/sopa-azteca-tortilla-soup/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/banana-bread-recipe-video/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/chocolate-spartak-cake-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/perfect-strawberry-scones/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/cobb-salad/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/chocolate-lasagna/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/strawberry-party-punch/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/instant-pot-rice-recipe-beef-plov/"
+  },
+  {
+   "kind": "recipe",
+   "site": "natashaskitchen.com",
+   "url": "https://natashaskitchen.com/cabbage-and-bell-pepper-salad-recipe/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/bacon-wrapped-shrimp/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/cranberry-jalapeno-dip/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/french-toast-roll-ups/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/pizookie/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/creamy-chicken-tortellini-soup-2/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/fruit-cake/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/the-best-spinach-artichoke-dip/"
+  },
+  {
+   "kind": "recipe",
+   "site": "www.spendwithpennies.com",
+   "url": "https://www.spendwithpennies.com/baby-chick-deviled-eggs/"
   }
  ]
 }
