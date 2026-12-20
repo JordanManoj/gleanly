@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a10] - 2026-12-20
+
 ### Added
 
 - Recipes: `Document.metadata.recipe` (name, yield, times, ingredients, method steps) from

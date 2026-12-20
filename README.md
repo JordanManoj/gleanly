@@ -310,7 +310,7 @@ Every number can be re-run with one command; see
 
 Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the agent
 skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest release:
-0.1.0a9 on [PyPI](https://pypi.org/project/gleanly/). See
+0.1.0a10 on [PyPI](https://pypi.org/project/gleanly/). See
 [docs/status.md](https://github.com/JordanManoj/gleanly/blob/main/docs/status.md).
 
 | Capability | Status |
