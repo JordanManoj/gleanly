@@ -329,9 +329,9 @@ gleanly and trafilatura; gleanly loses on the three others, Jamie Oliver 0.173 (
 Both gaps are open and not yet looked at; a fix will need fresh held-out sites again.
 
 Second round (2026-12-20), recipe sites outside WordPress. Before any change, twenty more
-recipe sites were added and left unseen; three gave usable pages for a first look
-(Betty Bossi, Delish, Kotikokki) and three more later (Food.com, Olive, Taste of Home), 48
-pages. Jamie Oliver, CuisineAZ and Lecker then became tuning sites (moved to `TUNED_ON`).
+recipe sites were added and left unseen; six gave usable pages (Betty Bossi, Delish,
+Food.com, Kotikokki, Olive, Taste of Home: 48 pages), the rest had no recipe data or
+refused the fetch. Jamie Oliver, CuisineAZ and Lecker then became tuning sites (moved to `TUNED_ON`).
 Found and changed:
 
 - Jamie Oliver's method is a numbered list of plain `<li>` steps, which had no vote, so a
