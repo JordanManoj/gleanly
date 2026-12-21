@@ -86,6 +86,14 @@ LOOKALIKE_LEVELS = 3
 # their mark earlier in the page) are left out unless references are asked for.
 FOOTNOTE_ITEMS = 3
 FOOTNOTE_SHARE = 0.6
+# The declared description is taken from a slide-over panel when the page shows it nowhere
+# else (a "Description" button opening a sheet).
+OPENABLE_PANELS = True
+# The declared description's box replaces a container it holds (at most DECLARED_LEVELS up).
+DECLARED_ENCLOSING = True
+# A tab panel the page marks hidden (not the open tab) is still read: the reader opens it
+# with one click.
+OPENABLE_TABS = True
 # Class words that name a jump target: a class holding one says where a menu jumps to.
 _JUMP_TARGET = {"anchor", "anchors"}
 # An item of a numbered list (method steps) whose own text, not its links', is at least
@@ -317,6 +325,7 @@ class HtmlExtractor:
         self._holders: list[tuple[HtmlElement, str]] | None = None
         self._declared_cache: list[str] | None = None
         self._order: dict[HtmlElement, int] | None = None
+        self._unskip: set[HtmlElement] = set()
         self._by_id: dict[str, HtmlElement] | None = None
         self._density_cache: dict[HtmlElement, float] = {}
         self._keep_roots: set[HtmlElement] = set()
@@ -390,6 +399,8 @@ class HtmlExtractor:
 
     # --------------------------------------------------------------- skipping
     def _is_skipped(self, el: HtmlElement) -> bool:
+        if el in self._unskip:  # the way to a declared description in a slide-over panel
+            return False
         tag = el.tag
         if tag in SKIP_TAGS and not (self.full_page and tag in FULL_PAGE_TAGS):
             return True
@@ -418,7 +429,9 @@ class HtmlExtractor:
             return len(_norm(el.text_content()).strip()) < FORM_TEXT
         if tag == "header":
             return not self._inside_content(el)
-        if el.get("hidden") is not None or el.get("aria-hidden") == "true":
+        if (el.get("hidden") is not None or el.get("aria-hidden") == "true") and not (
+            OPENABLE_TABS and (el.get("role") or "").lower() == "tabpanel"
+        ):  # a closed tab is one click away, unlike hidden text
             return True
         style = (el.get("style") or "").replace(" ", "").lower()
         if "display:none" in style or "visibility:hidden" in style:
@@ -710,6 +723,10 @@ class HtmlExtractor:
 
     def _with_siblings(self, top: HtmlElement, final: dict[HtmlElement, float]) -> HtmlElement:
         """Add siblings and look-alike cousins that also hold content (split articles)."""
+        enclosing = self._declared_enclosing(top)
+        if enclosing is not None:  # top is one panel of the declared description's box
+            final.setdefault(enclosing, final[top])
+            top = enclosing
         parent = top.getparent()
         if parent is None or parent.tag in ("html",):
             return top
@@ -785,13 +802,33 @@ class HtmlExtractor:
                 continue
             inside = box is top or any(a is top for a in box.iterancestors())
             holds_top = any(a is box for a in top.iterancestors())
-            if not inside and not holds_top:
+            if holds_top:
+                continue
+            if self._skipped_or_under_skipped(box, self.root):  # in a slide-over panel
+                self._unskip |= {box, *box.iterancestors()}
+            if not inside:
                 found.add(box)
         return found
 
+    def _declared_enclosing(self, top: HtmlElement) -> HtmlElement | None:
+        """The declared description's box when it holds ``top`` close by (at most
+        DECLARED_LEVELS up): ``top`` won the vote as one panel inside it ("good to know"
+        inside the product-details tab), and the whole box is the content."""
+        if not DECLARED_ENCLOSING:
+            return None
+        near = list(top.iterancestors())[:DECLARED_LEVELS]
+        for text in self._declared_texts():
+            want = _word_bag(text)
+            box = self._declared_box(text, want, sum(want.values()))
+            if box is not None and box is not top and any(a is box for a in near):
+                return box
+        return None
+
     def _declared_box(self, text: str, want: Counter[str], total: int) -> HtmlElement | None:
         """The first visible, not skipped box holding most of ``text`` (pages often show a
-        description twice: in a slide-over panel and in the page)."""
+        description twice: in a slide-over panel and in the page); failing that, the box
+        in a slide-over panel, when that is the only place the page shows it."""
+        fallback: HtmlElement | None = None
         for probe in _probes(text):
             for start, holder_text in self._text_holders():
                 if probe not in holder_text:
@@ -809,7 +846,17 @@ class HtmlExtractor:
                     continue
                 if not self._skipped_or_under_skipped(el, self.root):
                     return el
-        return None
+                if fallback is None and self._in_panel(el):
+                    fallback = el
+        return fallback if OPENABLE_PANELS else None
+
+    @staticmethod
+    def _in_panel(el: HtmlElement) -> bool:
+        """Inside a slide-over or dialog panel that a button on the page opens."""
+        return any(
+            a.tag in ("aside", "dialog") or (a.get("role") or "").lower() == "dialog"
+            for a in el.iterancestors()
+        )
 
     def _declared_texts(self) -> list[str]:
         if self._declared_cache is None:

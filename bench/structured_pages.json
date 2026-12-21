@@ -1,6 +1,6 @@
 {
  "description": "Recipe and shop pages for bench/structured.py: URLs only.",
- "picked": "2026-12-20",
+ "picked": "2026-12-21",
  "pages": [
   {
    "kind": "recipe",
@@ -1056,6 +1056,131 @@
    "kind": "recipe",
    "site": "www.bettybossi.ch",
    "url": "https://www.bettybossi.ch/fr/recettes/recette/pain-depeautre-au-sarrasin-10011468/"
+  },
+  {
+   "kind": "product",
+   "site": "www.sweatybetty.com",
+   "url": "https://www.sweatybetty.com/us/shop/sweaty-betty-gift-card-GIFTV_Grey.html"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/frederic-malle-northern-love-eau-de-parfum-10ml/18002831/"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/innisfree-green-tea-hydrating-nourishing-sheet-mask-22ml/17645471/"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/mac-pro-longwear-paint-pot-eye-shadow-various-shades/11471155/"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/aesop-parsley-seed-anti-oxidant-toner-200ml/10366662/"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/hermes-un-jardin-sur-le-nil-eau-de-toilette-100ml/13715561/"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/sisley-paris-ombre-eclat-liquide-eyeshadow-6.5ml-various-shades/14869879/"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/vt-cosmetics-spot-patch-3sets-48ea/17620570/"
+  },
+  {
+   "kind": "product",
+   "site": "www.cultbeauty.co.uk",
+   "url": "https://www.cultbeauty.co.uk/p/glow-recipe-watermelon-glow-niacinamide-dewy-flush-brightening-serum-blush-dragon-fruit/16988328/"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/sovevaerelse/senge/elevationssenge/elevationssenge/elevationsseng-140x200cm-tondra-resa-sand-91-medium"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/sovevaerelse/madrasser/boxmadrasser/boxmadras-150x200cm-fjelna-ekso-sort-06-medium"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/sovevaerelse/dyner/fiberdyner/sherpadyne-135x200-bagn-varm-blaa"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/jul/juletekstil/viskestykke-engel-50x70-2-stk-pk"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/gardiner/plissegardiner/lysdaempende-plissegardiner/plissegardin-eika-140x130-hvid-down"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/sovevaerelse/dyner/dundyner/andedunsdyne-135x220-falketind-varm"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/sovevaerelse/senge/kontinentalsenge/kontinentalseng-90x200cm-gaula-brya-sand-91-medium"
+  },
+  {
+   "kind": "product",
+   "site": "jysk.dk",
+   "url": "https://jysk.dk/kontor/kontorstole/kontorstol-marbjerg-graa-sort-kunstlaeder"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/geberit-waschtisch-smyle-55-cm-weiss-500227011/10193111/"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/regenwassernutzungsanlage-autoperfekt-12-000-liter/7624736/"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/kaldewei-handwaschbecken-cono-55-x-30-cm-alpinweiss-glaenzend-mit-beschichtung-emailliert-908006013001/10040816/"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/hammerite-metallschutzlack-glaenzend-schwarz-250-ml/3063283/"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/fototapete-vlies-18598-rainforest-at-ang-ka-7-tlg-350-x-260-cm/10196552/"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/windhager-sonnensegel-dreieckig-hdpe-grau-500x500x500-cm/10406762/"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/haustuer-dw25-kiefer-eiche-s12-honig-1000x2100-mm-din-links-nach-innen-oeffnend/12445690/"
+  },
+  {
+   "kind": "product",
+   "site": "www.hornbach.de",
+   "url": "https://www.hornbach.de/p/aron-vorbaurollladen-pvc-grau-1650-x-965-mm-kasten-aluminium-ral-8003-lehmbraun-gurtzug-links/10504762/"
   }
  ]
 }

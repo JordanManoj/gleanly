@@ -379,6 +379,18 @@ short page whose extraction holds that declared text is not taken for a JavaScri
 Gymshark page-only 0.479 -> 0.754; no change on the other shops, on the eight older
 datasets or on the modern pages (none declare a product).
 
+Tuned on IKEA and Gymshark again (21 Dec): IKEA keeps its description in a tab panel the
+page marks `hidden` until clicked, and Gymshark on some pages only in a slide-over sheet
+opened by a "Description" button. Now a hidden `role="tabpanel"` counts as visible (one
+click away; other hidden text is still dropped), the declared description's box replaces
+a panel inside it that won the vote, and a description found only in a slide-over panel
+is taken from there. Page only: IKEA 0.322 -> 1.000, Gymshark 0.754 -> 0.926; tuned shops
+0.845 -> 0.987. No change on the eight older datasets or the modern pages. Before this
+work, 40 more shops were picked as held-out (none looked at while tuning): only 3 shops
+and one single page gave usable keys (most publish no schema.org product, a description
+too short to test, or refuse the download). On those, gleanly and trafilatura both score
+1.000 on the 3 shops, before and after; the held-out evidence for this change is thin.
+
 Recipes, page only, per site: Minimalist Baker, Budget Bytes, Love and Lemons and
 RecipeTin Eats gleanly 0.997-1.000 (trafilatura 0.818-1.000); BBC Good Food 0.857 (0.941);
 Marmiton 0.524 (0.823). Tuned on BBC Good Food, where the method list won the content vote

@@ -244,3 +244,58 @@ def test_short_page_holding_its_declared_text_is_not_taken_for_an_app() -> None:
     extraction = extract_html(root, None)
     assert extraction.word_count < 150
     assert not router.looks_js_rendered(root, extraction)
+
+
+def test_description_in_a_closed_tab_is_kept() -> None:
+    from gleanly.clean import extract_html
+
+    page = (
+        f"<html><head>{_ld(SHOP_PRODUCT)}</head><body><main><h1>Storm Top</h1>"
+        "<div class='tabs'><div role='tablist'><button role='tab'>Overview</button>"
+        "<button role='tab'>Details</button></div>"
+        f"<div role='tabpanel' id='overview'>{FEATURES}</div>"
+        "<div role='tabpanel' id='details' hidden><div class='details'>"
+        f"<p>{SHOP_DESC[:80]}</p><p>{SHOP_DESC[80:]}</p></div></div></div>"
+        "<div hidden><p>Text the page never shows to anyone at all, not even later.</p></div>"
+        "</main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "quick-drying knit" in text
+    assert "never shows" not in text
+
+
+def test_description_box_replaces_one_of_its_panels() -> None:
+    from gleanly.clean import extract_html
+
+    good_to_know = (
+        "<ul class='accordion'><li><div class='item'><div class='panel'>"
+        + "<p>Wash before first use, dry it flat, keep it away from heat, and expect the "
+        "colour to vary slightly, as it does with every natural, hand-dyed knit.</p>"
+        * 3
+        + "</div></div></li></ul>"
+    )
+    half = len(SHOP_DESC) // 2  # the description split over two boxes, as IKEA does
+    page = (
+        f"<html><head>{_ld(SHOP_PRODUCT)}</head><body><main><h1>Storm Top</h1>"
+        f"<div class='details'><div class='intro'><p>{SHOP_DESC[:half]}</p></div>"
+        f"{good_to_know}<div class='more'><p>{SHOP_DESC[half:]}</p></div></div>"
+        "</main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "quick-drying knit" in text
+    assert "Wash before first use" in text
+
+
+def test_description_only_in_a_slide_over_panel_is_kept() -> None:
+    from gleanly.clean import extract_html
+
+    page = (
+        f"<html><head>{_ld(SHOP_PRODUCT)}</head><body><main><h1>Storm Top</h1>{FEATURES}"
+        "<button>Description</button><div role='dialog' class='sheet'><aside><div>"
+        f"<p>{SHOP_DESC}</p></div></aside></div><div role='dialog'><p>Sign up for our "
+        "newsletter and get ten percent off your first order today.</p></div>"
+        "</main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "quick-drying knit" in text
+    assert "newsletter" not in text
