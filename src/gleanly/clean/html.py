@@ -82,6 +82,10 @@ STRONG_BOILERPLATE = {
 SUBSTANTIAL_TEXT = 500
 # How far up from the best block to look for repeated copies of it (split articles).
 LOOKALIKE_LEVELS = 3
+# Footnote lists (at least FOOTNOTE_ITEMS items, FOOTNOTE_SHARE of them linking back to
+# their mark earlier in the page) are left out unless references are asked for.
+FOOTNOTE_ITEMS = 3
+FOOTNOTE_SHARE = 0.6
 # Class words that name a jump target: a class holding one says where a menu jumps to.
 _JUMP_TARGET = {"anchor", "anchors"}
 # An item of a numbered list (method steps) whose own text, not its links', is at least
@@ -292,8 +296,10 @@ class HtmlExtractor:
         path_prefix: str = "",
         kind: str = "html",
         full_page: bool = False,
+        include_references: bool = True,
     ) -> None:
         self.full_page = full_page
+        self.include_references = include_references
         self.root = root
         self.tree = root.getroottree()
         self.base_url = base_url
@@ -310,6 +316,8 @@ class HtmlExtractor:
         self._link_cache: dict[HtmlElement, bool] = {}
         self._holders: list[tuple[HtmlElement, str]] | None = None
         self._declared_cache: list[str] | None = None
+        self._order: dict[HtmlElement, int] | None = None
+        self._by_id: dict[str, HtmlElement] | None = None
         self._density_cache: dict[HtmlElement, float] = {}
         self._keep_roots: set[HtmlElement] = set()
         self._keep_path: set[HtmlElement] = set()
@@ -417,6 +425,8 @@ class HtmlExtractor:
             return True
         if (el.get("role") or "").lower() in SKIP_ROLES:
             return True
+        if tag in ("ol", "ul") and self._footnote_list(el):
+            return True
         if tag in _LINK_CHECKED and self._link_heavy(el):
             return True
         if tag not in NEVER_HINT:
@@ -518,6 +528,33 @@ class HtmlExtractor:
                     result = not self._is_substantial(el)
         self._hint_cache[el] = result
         return result
+
+    def _footnote_list(self, el: HtmlElement) -> bool:
+        """Footnotes: a list whose items each link back to their mark earlier in the text
+        (Wikipedia's "↑", WordPress's "↩"). Sources cited by the text, not the text."""
+        if self.include_references:
+            return False
+        items = [li for li in el if _is_element(li) and li.tag == "li"]
+        if len(items) < FOOTNOTE_ITEMS:
+            return False
+        if self._order is None:
+            self._order = {node: i for i, node in enumerate(self.root.iter())}
+            self._by_id = {}
+            for node in self.root.iter():
+                if _is_element(node) and node.get("id"):
+                    self._by_id.setdefault(node.get("id"), node)
+        order, by_id = self._order, self._by_id or {}
+        start = order.get(el, 0)
+
+        def backlinked(li: HtmlElement) -> bool:
+            for a in li.iter("a"):
+                href = a.get("href") or ""
+                target = by_id.get(href[1:]) if href.startswith("#") and len(href) > 1 else None
+                if target is not None and order.get(target, start) < start:
+                    return True
+            return False
+
+        return sum(backlinked(li) for li in items) >= FOOTNOTE_SHARE * len(items)
 
     def _annotated_list(self, el: HtmlElement) -> bool:
         """Lists (or a section of lists) whose items mostly carry their own words or dates
@@ -1132,13 +1169,15 @@ def extract_html(
     *,
     method: str = "http",
     include_comments: bool = False,
+    include_references: bool = True,
     full_page: bool = False,
 ) -> Extraction:
     """Main content as Markdown blocks; ``full_page`` keeps every visible part of the
-    page (navigation, sidebars, footer) instead."""
-    return HtmlExtractor(root, base_url, full_page=full_page).extract(
-        method, include_comments=include_comments and not full_page
-    )
+    page (navigation, sidebars, footer) instead. ``include_references=False`` leaves out
+    footnote lists (sources the text cites)."""
+    return HtmlExtractor(
+        root, base_url, full_page=full_page, include_references=include_references
+    ).extract(method, include_comments=include_comments and not full_page)
 
 
 def extract_fragment(

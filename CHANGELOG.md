@@ -6,6 +6,13 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `include_references=False` (CLI `--no-references`) leaves out footnote lists: lists whose
+  items link back to their mark earlier in the text (Wikipedia's "↑", WordPress's "↩").
+  Held-out modern pages 0.764 -> 0.833 (trafilatura 0.766); older datasets 0.905 -> 0.904,
+  whose hand labels count footnotes as content.
+
 ### Fixed
 
 - Recipe method steps written as a plain numbered list now count when gleanly picks the

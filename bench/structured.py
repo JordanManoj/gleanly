@@ -486,6 +486,7 @@ def furniture(text: str, pages_: tuple[str, str]) -> float:
 def run(split: Split, wanted: list[str] | None) -> int:
     extractors = {"gleanly+data": gleanly_with_data, **available()}
     extractors.pop("gleanly-comments", None)
+    extractors.pop("gleanly-no-refs", None)
     extractors.pop("trafilatura-no-comments", None)
     if wanted:
         extractors = {k: v for k, v in extractors.items() if k in wanted}

@@ -326,3 +326,38 @@ def test_login_overlay_does_not_beat_a_short_article() -> None:
     text = " ".join(b.text for b in extract_html(parse_html(html), None).blocks)
     assert "tour would go ahead" in text
     assert "confirmation email" not in text
+
+
+def test_footnote_list_left_out_only_when_asked() -> None:
+    from gleanly.clean import extract_html, parse_html
+
+    prose = "".join(
+        f"<p id='p{n}'>Paragraph {n} of the article, with a claim that needs a source and "
+        f"gets one<sup id='ref{n}'><a href='#note{n}'>[{n}]</a></sup>, then carries on.</p>"
+        for n in range(1, 5)
+    )
+    toc = (
+        "<ol class='toc'>"
+        + "".join(f"<li><a href='#s{n}'>Section {n} of the article</a></li>" for n in range(1, 4))
+        + "</ol>"
+    )
+    notes = (
+        "<ol>"
+        + "".join(
+            f"<li id='note{n}'><a href='#ref{n}'>↑</a> Source number {n}, a book, page {n}.</li>"
+            for n in range(1, 5)
+        )
+        + "</ol>"
+    )
+    sections = "".join(f"<h2 id='s{n}'>Section {n}</h2>" for n in range(1, 2))
+    page = (
+        f"<html><body><article><h1>Topic</h1>{toc}{sections}{prose}{notes}</article></body></html>"
+    )
+
+    kept = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "Source number 4" in kept
+    dropped = " ".join(
+        b.text for b in extract_html(parse_html(page), None, include_references=False).blocks
+    )
+    assert "Source number" not in dropped
+    assert "Paragraph 4 of the article" in dropped

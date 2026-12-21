@@ -19,11 +19,21 @@ Extractor = Callable[[str, "str | None"], str]
 
 
 def gleanly_pipeline(
-    html: str, url: str | None, *, include_comments: bool = False
+    html: str,
+    url: str | None,
+    *,
+    include_comments: bool = False,
+    include_references: bool = True,
 ) -> tuple[Extraction, HtmlElement]:
     """gleanly's offline pipeline: visible-text extraction, then the embedded-data rung."""
     root = parse_html(html)
-    extraction = extract_html(root, url, method="http", include_comments=include_comments)
+    extraction = extract_html(
+        root,
+        url,
+        method="http",
+        include_comments=include_comments,
+        include_references=include_references,
+    )
     if router.is_poor(extraction) or router.looks_js_rendered(root, extraction):
         embedded = extract_embedded(root, url)
         if router.better(embedded, extraction) and embedded is not None:
@@ -37,6 +47,11 @@ def gleanly_pipeline(
 
 def gleanly_extract(html: str, url: str | None) -> str:
     extraction, _ = gleanly_pipeline(html, url)
+    return "\n".join(markdown_to_plain(b.text) for b in extraction.blocks)
+
+
+def gleanly_no_refs_extract(html: str, url: str | None) -> str:
+    extraction, _ = gleanly_pipeline(html, url, include_references=False)
     return "\n".join(markdown_to_plain(b.text) for b in extraction.blocks)
 
 
@@ -68,6 +83,7 @@ def available() -> dict[str, Extractor]:
     out: dict[str, Extractor] = {
         "gleanly": gleanly_extract,
         "gleanly-comments": gleanly_comments_extract,  # include_comments=True
+        "gleanly-no-refs": gleanly_no_refs_extract,  # include_references=False
     }
     try:
         import trafilatura  # noqa: F401

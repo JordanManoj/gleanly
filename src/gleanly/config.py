@@ -50,6 +50,11 @@ class LoadOptions(BaseModel):
         description="Append reader comments after the main content (blocks get "
         "role='comment'). Off by default: for most AI uses comments are noise.",
     )
+    include_references: bool = Field(
+        default=True,
+        description="Keep footnote lists (a page's references, the sources its text cites). "
+        "False leaves them out: lists whose items link back to their mark in the text.",
+    )
     ocr: Literal["auto", "never"] = Field(
         default="auto",
         description="auto: OCR images and PDF pages without a text layer when an OCR engine "

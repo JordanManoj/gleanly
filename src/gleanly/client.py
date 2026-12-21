@@ -533,6 +533,7 @@ class Client:
                     page.url,
                     method="browser",
                     include_comments=o.include_comments,
+                    include_references=o.include_references,
                     full_page=not o.only_main_content,
                 )
                 use = o.browser == "always" or router.better(rendered, extraction)
@@ -814,7 +815,13 @@ class Client:
         if not o.only_main_content:
             whole = extract_html(root, base, method=method, full_page=True)
             return whole, router.looks_js_rendered(root, whole)
-        first = extract_html(root, base, method=method, include_comments=o.include_comments)
+        first = extract_html(
+            root,
+            base,
+            method=method,
+            include_comments=o.include_comments,
+            include_references=o.include_references,
+        )
         js_suspect = router.looks_js_rendered(root, first)
         extraction = self._try_embedded(root, url, first, trace, js_suspect)
         rescued = rescue(first, root)
