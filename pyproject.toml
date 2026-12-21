@@ -5,16 +5,21 @@ build-backend = "hatchling.build"
 [project]
 name = "gleanly"
 dynamic = ["version"]
-description = "All-in-one text acquisition for AI: scraping, OCR and search with trust scores, compliance metadata and provenance."
+description = "Web pages, whole sites, PDFs and scans to clean Markdown for LLMs and RAG. Local and free, with a trust score, AI-use compliance and provenance."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Jordan Manoj" }]
-keywords = ["scraping", "markdown", "rag", "llm", "ocr", "search", "provenance", "compliance"]
+keywords = [
+    "web-scraping", "web-crawler", "html-to-markdown", "website-to-markdown", "markdown",
+    "rag", "llm", "pdf-to-markdown", "document-parsing", "ocr", "firecrawl-alternative",
+    "mcp-server", "robots-txt", "ai-compliance", "data-provenance",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -24,6 +29,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
     "Topic :: Text Processing :: Markup :: HTML",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
 ]
 # Core stays light. Every dependency's license is recorded in docs/dependencies.md.
@@ -55,7 +63,8 @@ llamaindex = ["llama-index-core>=0.12,<0.15"]
 gleanly = "gleanly.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/JordanManoj/gleanly"
+Homepage = "https://jordanmanoj.github.io/gleanly/"
+Documentation = "https://jordanmanoj.github.io/gleanly/docs/"
 Source = "https://github.com/JordanManoj/gleanly"
 Issues = "https://github.com/JordanManoj/gleanly/issues"
 Changelog = "https://github.com/JordanManoj/gleanly/blob/main/CHANGELOG.md"

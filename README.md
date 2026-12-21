@@ -1,6 +1,16 @@
-# gleanly
+# gleanly: web pages, PDFs and scans to clean Markdown for AI
 
 <!-- mcp-name: io.github.JordanManoj/gleanly -->
+
+[![PyPI](https://img.shields.io/pypi/v/gleanly)](https://pypi.org/project/gleanly/)
+[![Python](https://img.shields.io/pypi/pyversions/gleanly)](https://pypi.org/project/gleanly/)
+[![CI](https://github.com/JordanManoj/gleanly/actions/workflows/ci.yml/badge.svg)](https://github.com/JordanManoj/gleanly/actions/workflows/ci.yml)
+[![Downloads](https://static.pepy.tech/badge/gleanly)](https://pepy.tech/project/gleanly)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+[Website](https://jordanmanoj.github.io/gleanly/) ·
+[Docs](https://jordanmanoj.github.io/gleanly/docs/) ·
+[Benchmarks](bench/README.md) · [Changelog](CHANGELOG.md)
 
 **The accurate, compliant, local way to turn web pages, PDFs and scans into trustworthy
 text for AI.** Turn any URL or file into clean
@@ -18,6 +28,13 @@ training?") and **provenance** for every block. One `pip install`, one process, 
 ```bash
 pip install gleanly              # core
 pip install "gleanly[pdf,ocr]"   # + PDFs and OCR (nothing else to install)
+```
+
+```python
+import gleanly
+
+doc = gleanly.load("https://example.com/article")  # or a PDF, an image, a local file
+print(doc.markdown, doc.quality.score, doc.compliance.ai_use)
 ```
 
 ![A news web page with menus, cookie banner and ads next to the clean Markdown gleanly extracts from it, with its quality score and AI-use verdict](https://raw.githubusercontent.com/JordanManoj/gleanly/main/docs/img/gleanly-before-after.png)

@@ -1,0 +1,33 @@
+# gleanly
+
+> Open-source Python library (Apache-2.0) that turns web pages, whole sites, PDFs and scans into clean Markdown for LLMs and RAG. It runs locally with no API key. Every document comes with a quality score, an AI-use verdict (robots.txt, ai.txt, TDMRep opt-outs, licence) and the source location of every block. OCR is done by its sister project glyphly (pip only, no Tesseract needed).
+
+Install: `pip install gleanly` (web pages), `pip install "gleanly[pdf,ocr]"` (adds PDFs and scans), `gleanly[browser]` (optional local Playwright for JavaScript pages), `gleanly[mcp]` (MCP server for AI agents).
+
+Main functions (async versions: aload, acrawl, asearch):
+
+- `gleanly.load(source)`: one URL or file to a Document (markdown, blocks, metadata, quality, compliance, fetch_trace)
+- `gleanly.crawl(url)`: a whole site or docs section
+- `gleanly.map_site(url)`: list a site's pages without loading them
+- `gleanly.search(query)`: web search (Wikipedia keyless, Brave, SearXNG), every hit loaded and ranked
+- CLI: `gleanly load URL -o out.md`, `gleanly crawl URL`, `gleanly map URL`, `gleanly search "query"`, `gleanly mcp`
+
+It never evades bot blocks: it respects robots.txt, uses an honest User-Agent, rate-limits per domain and falls back to the Internet Archive's copy when a site refuses.
+
+## Docs
+
+- [Get started](https://jordanmanoj.github.io/gleanly/docs/start/): install and first calls
+- [Web pages](https://jordanmanoj.github.io/gleanly/docs/guide/web/): load() and its options
+- [Whole sites](https://jordanmanoj.github.io/gleanly/docs/guide/sites/): crawl() and map_site()
+- [PDFs and scans](https://jordanmanoj.github.io/gleanly/docs/guide/pdf-ocr/): text layer, OCR and the cross-check between them
+- [Search](https://jordanmanoj.github.io/gleanly/docs/guide/search/): search() backends and ranking
+- [Trust and compliance](https://jordanmanoj.github.io/gleanly/docs/guide/trust/): the quality score and the AI-use verdict
+- [AI agents](https://jordanmanoj.github.io/gleanly/docs/guide/ai/): MCP server, agent skill, LangChain and LlamaIndex adapters
+- [Benchmarks](https://jordanmanoj.github.io/gleanly/docs/benchmarks/): extraction F1 against trafilatura, readability and Firecrawl; OCR against Tesseract
+
+## Optional
+
+- [glyphly](https://jordanmanoj.github.io/gleanly/glyphly/): the OCR engine, 34 tested languages
+- [Source code](https://github.com/JordanManoj/gleanly)
+- [PyPI](https://pypi.org/project/gleanly/)
+- [Changelog](https://github.com/JordanManoj/gleanly/blob/main/CHANGELOG.md)

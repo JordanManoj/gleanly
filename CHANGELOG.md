@@ -24,6 +24,17 @@ All notable changes to gleanly are listed here. The format follows
 - When gleanly falls back to reading the page block by block, it now leaves out the page's
   `<footer>` as the main extractor does (a shop's newsletter box no longer appears in its
   product pages).
+- Shop pages: a product description in a closed tab (`role="tabpanel"` marked `hidden`)
+  is kept, since it is one click away; other hidden text is still left out. When the
+  description's box holds the panel that won the content vote, the whole box is kept; a
+  description shown only in a slide-over panel ("Description" button) is taken from there.
+  Page text alone, six shops used for tuning: IKEA 0.32 -> 1.00, Gymshark 0.75 -> 0.93.
+
+### Changed
+
+- PyPI summary, keywords and links (website, docs); README badges and a three-line
+  quickstart. The website now serves `llms.txt` (a plain summary for AI assistants) and a
+  sitemap; `CITATION.cff` added.
 
 ## [0.1.0a10] - 2026-12-20
 

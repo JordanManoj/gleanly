@@ -24,7 +24,7 @@ jobs:
           NO_MKDOCS_2_WARNING: "1"
         run: uv run --locked --only-group docs mkdocs build --strict -d _site/docs
       - name: Add the landing pages (CSS is prebuilt in web/assets/site.css)
-        run: cp -r web/index.html web/glyphly web/assets _site/
+        run: cp -r web/index.html web/glyphly web/assets web/llms.txt web/sitemap.xml _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
