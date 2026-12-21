@@ -192,3 +192,61 @@ def test_section_named_as_a_jump_target_is_not_navigation() -> None:
     )
     text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
     assert "Étape 3 : faites revenir" in text
+
+
+def _recipe_ld(ingredients: list[str], steps: list[str]) -> str:
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": "Tuna salad",
+        "recipeIngredient": ingredients,
+        "recipeInstructions": [{"@type": "HowToStep", "text": t} for t in steps],
+    }
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>'
+
+
+def test_short_recipe_beside_a_long_author_bio_is_found_by_its_declared_lines() -> None:
+    from gleanly.clean import extract_html
+
+    ingredients = [
+        "3 cans tuna in olive oil, drained",
+        "2 hard-boiled eggs, chopped fine",
+        "2 stalks celery, diced small",
+        "1 carrot, peeled and shredded",
+        "1 tablespoon mayonnaise or plain yogurt",
+    ]
+    steps = [
+        "Dice all the vegetables and the eggs.",
+        "Mix everything together in a large bowl.",
+        "Chill for an hour before you serve it.",
+    ]
+    bio = (
+        "<p>I have cooked for my family for thirty years, and my first original recipe was "
+        "a cheese sandwich I invented at seven, with a toasted muffin and far too much "
+        "butter, which my brothers still remind me about at every holiday dinner.</p>"
+    ) * 4
+    page = (
+        f"<html><head>{_recipe_ld(ingredients, steps)}</head><body><main><h1>Tuna salad</h1>"
+        "<section class='ingredients'><ul>"
+        + "".join(f"<li><span>{i}</span></li>" for i in ingredients)
+        + "</ul></section><section class='directions'><ul>"
+        + "".join(f"<li>{s}</li>" for s in steps)
+        + f"</ul></section><div class='contributor'><div class='bio'>{bio}</div></div>"
+        "</main></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "hard-boiled eggs" in text
+    assert "Mix everything together" in text
+
+
+def test_declared_recipe_lines_all_short_do_not_break_extraction() -> None:
+    from gleanly.clean import extract_html
+
+    short = ["salt", "pepper", "2 eggs", "1 lemon", "olive oil", "fresh basil"] * 4
+    page = (
+        f"<html><head>{_recipe_ld(short, [])}</head><body><article><h1>Eggs</h1>"
+        + "<p>Crack the eggs into a warm pan with the oil and cook them slowly until set.</p>" * 3
+        + "</article></body></html>"
+    )
+    text = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
+    assert "Crack the eggs" in text

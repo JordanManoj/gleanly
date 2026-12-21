@@ -391,6 +391,17 @@ and one single page gave usable keys (most publish no schema.org product, a desc
 too short to test, or refuse the download). On those, gleanly and trafilatura both score
 1.000 on the 3 shops, before and after; the held-out evidence for this change is thin.
 
+Recipes, third round (21 Dec): tuned on Food.com and Betty Bossi, the two worst held-out
+sites, after adding 20 fresh recipe sites as held out (7 gave usable keys: the rest
+publish no recipe data or refuse the download). Food.com's recipe is short and its long
+author bio won the vote; the fix is the product rule applied to recipes: the
+ingredients and method declared in schema.org lead to their boxes on the page (probes
+taken inside single lines, since ingredients are one per line). Page only, tuned sites
+0.825 -> 0.970 (Food.com 0.43 -> 1.00, Betty Bossi 0.50 -> 0.98, Marmiton 0.52 -> 0.78,
+Lecker 0.77 -> 0.94). Held out, 18 sites, looked at once: 0.910 -> 0.952, trafilatura
+0.917. Worst held out: Archana's Kitchen 0.50 (trafilatura 0.80), Tudo Gostoso 0.85
+(1.00). No change on the eight older datasets, the modern pages or the shops.
+
 Recipes, page only, per site: Minimalist Baker, Budget Bytes, Love and Lemons and
 RecipeTin Eats gleanly 0.997-1.000 (trafilatura 0.818-1.000); BBC Good Food 0.857 (0.941);
 Marmiton 0.524 (0.823). Tuned on BBC Good Food, where the method list won the content vote

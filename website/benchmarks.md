@@ -45,21 +45,21 @@ plain text or Markdown source. Held-out pages (69):
 Level again, and about twice as fast.
 
 **Recipe and shop pages**, keyed by the recipe or product text the publisher declares in
-schema.org data and the page visibly shows: 236 pages. Share of that text captured
+schema.org data and the page visibly shows: 291 pages. Share of that text captured
 (recall):
 
 | | gleanly | gleanly, page text only | trafilatura | readability |
 | --- | --- | --- | --- | --- |
-| recipes, 13 held-out sites (104) | **0.998** | 0.875 | 0.938 | 0.776 |
-| recipes, 9 sites used in tuning (72) | **0.999** | 0.906 | 0.923 | 0.599 |
+| recipes, 18 held-out sites (143) | **0.997** | **0.952** | 0.917 | 0.720 |
+| recipes, 11 sites used in tuning (88) | **0.999** | **0.970** | 0.927 | 0.592 |
 | product pages, 4 held-out shops (25) | **1.000** | 0.967 | 0.971 | 0.843 |
 | product pages, 6 shops used in tuning (35) | **0.998** | **0.982** | 0.926 | 0.737 |
 
-"gleanly" is what `load()` returns: it reads the same schema.org data, so its lead is
-partly by design; it means you get the whole recipe or description whenever a site
-publishes one. From the page text alone gleanly now leads on the shops it was tuned on
-(IKEA and Gymshark fixed) and is level on unseen shops, but is still behind on recipes,
-most on Food.com and Betty Bossi.
+"gleanly" is what `load()` returns: it adds the recipe from the page's schema.org data
+when the page text lacks it, so its lead there is partly by design. "Page text only" uses
+that data just to find where the page shows the recipe or description; the text kept is
+the page's own. On that measure gleanly is ahead on unseen recipe sites and level on
+unseen shops.
 [Details](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md)
 
 **Extraction confidence:** gleanly's own confidence separates good from bad extractions

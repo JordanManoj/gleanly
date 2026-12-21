@@ -6,6 +6,15 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Recipe pages: the ingredients and method a page declares in its schema.org data now
+  lead gleanly to where the page shows them, as a product description already did, so a
+  short recipe no longer loses to a long author bio or story (page text alone: Food.com
+  0.43 -> 1.00, Betty Bossi 0.50 -> 0.98, Lecker 0.77 -> 0.94). On 18 recipe sites never
+  looked at while tuning: 0.910 -> 0.952 of the recipe (trafilatura 0.917). The kept text
+  is the page's own, with its real location; the data only points to it.
+
 ## [0.1.0a11] - 2026-12-21
 
 ### Added

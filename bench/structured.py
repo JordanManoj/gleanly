@@ -80,6 +80,8 @@ TUNED_ON = {
     "www.adafruit.com",
     "www.halfords.com",
     "www.hema.nl",
+    "www.food.com",
+    "www.bettybossi.ch",
 }
 
 # Sites chosen for publishing schema.org data, across countries and platforms; which pages
@@ -138,6 +140,27 @@ SITES: dict[str, list[str]] = {
         "www.food.com",
         "www.thekitchn.com",
         "www.bettybossi.ch",
+        # added 2026-12-21 before the Food.com / Betty Bossi work: held out
+        "www.bbc.co.uk",
+        "www.bettycrocker.com",
+        "www.pillsbury.com",
+        "www.hellofresh.co.uk",
+        "www.gousto.co.uk",
+        "www.kitchenstories.com",
+        "www.ica.se",
+        "www.arla.se",
+        "www.tudogostoso.com.br",
+        "www.marthastewart.com",
+        "www.foodandwine.com",
+        "www.thepioneerwoman.com",
+        "www.bestrecipes.com.au",
+        "www.delicious.com.au",
+        "www.kochbar.de",
+        "www.lekkerensimpel.com",
+        "www.mccormick.com",
+        "www.myfoodandfamily.com",
+        "www.archanaskitchen.com",
+        "www.thewoksoflife.com",
     ],
     "product": [
         "www.allbirds.com",

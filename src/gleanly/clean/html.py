@@ -86,6 +86,11 @@ LOOKALIKE_LEVELS = 3
 # their mark earlier in the page) are left out unless references are asked for.
 FOOTNOTE_ITEMS = 3
 FOOTNOTE_SHARE = 0.6
+# A recipe's declared ingredients and method lead to their boxes on the page, as a product's
+# description does.
+DECLARED_RECIPE = True
+# Probes in one-item-per-line declared text come from lines of at least this many words.
+PROBE_LINE_WORDS = 4
 # The declared description is taken from a slide-over panel when the page shows it nowhere
 # else (a "Description" button opening a sheet).
 OPENABLE_PANELS = True
@@ -231,6 +236,13 @@ def _word_bag(text: str) -> Counter[str]:
 def _probes(text: str) -> list[str]:
     """Five-word runs from a few places in ``text`` (not only its start, which markup
     often glues to a heading: "ESSENTIALSWith comfy ...")."""
+    if "\n" in text:  # one item per line (ingredients, steps): runs inside a single line
+        lines = [ln.split() for ln in text.split("\n")]
+        long = [w for w in lines if len(w) >= PROBE_LINE_WORDS]
+        if not long:
+            return []
+        picks = [long[i] for i in sorted({0, len(long) // 3, 2 * len(long) // 3, len(long) - 1})]
+        return [" ".join(w[1:6] if len(w) > 5 else w) for w in picks]
     words = text.split()
     out = []
     for at in (8, 20, 3, 32):
@@ -245,6 +257,7 @@ def declared_texts(root: HtmlElement) -> list[str]:
     description (at least DECLARED_WORDS words), tags removed."""
     from gleanly.clean.metadata import iter_json_ld, json_ld_objects
 
+    found: list[str] = []
     for _, data in iter_json_ld(root):
         for obj in json_ld_objects(data):
             types = obj.get("@type")
@@ -255,7 +268,17 @@ def declared_texts(root: HtmlElement) -> list[str]:
                 desc = _norm(re.sub(r"<[^>]+>", " ", desc)).strip()
                 if len(desc.split()) >= DECLARED_WORDS:
                     return [desc]
-    return []
+    if DECLARED_RECIPE:  # a recipe's ingredients and method, each a list of lines
+        from gleanly.clean.recipe import find_recipe
+
+        recipe = find_recipe(root)
+        if recipe is not None:
+            for items in (recipe[0].ingredients, recipe[0].steps):
+                lines = [" ".join(_norm(i).split()) for i in items if not i.endswith(":")]
+                text = "\n".join(ln for ln in lines if ln)
+                if len(text.split()) >= DECLARED_WORDS:
+                    found.append(text)
+    return found
 
 
 def holds_declared(root: HtmlElement, extraction: Extraction) -> bool:
@@ -746,7 +769,8 @@ class HtmlExtractor:
                     keep.add(sib)
         keep |= self._lookalikes(top)
         keep |= self._series(top)
-        keep |= self._declared(top)
+        # a declared box inside one already kept adds nothing and must not narrow it
+        keep |= {d for d in self._declared(top) if not any(a in keep for a in d.iterancestors())}
         keep |= self._quantity_lists(top)
         if len(keep) == 1:
             return top
