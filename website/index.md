@@ -85,6 +85,7 @@ says no, you get a clear explanation instead.
 
 ## Latest updates
 
+- [gleanly 0.1.0a11: recipe sites, shop tabs and footnotes](updates/posts/2026-12-21-gleanly-0-1-0a11.md) (21 Dec 2026)
 - [gleanly 0.1.0a10: whole recipes and product descriptions](updates/posts/2026-12-20-gleanly-0-1-0a10.md) (20 Dec 2026)
 - [Keyless search finds the answer twice as often](updates/posts/2026-12-16-search-benchmark.md) (16 Dec 2026)
 - [glyphly 0.2.0a12: Python 3.10 fix and per-script tests](updates/posts/2026-12-16-glyphly-0-2-0a12.md) (16 Dec 2026)

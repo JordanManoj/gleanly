@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a11] - 2026-12-21
+
 ### Added
 
 - `include_references=False` (CLI `--no-references`) leaves out footnote lists: lists whose

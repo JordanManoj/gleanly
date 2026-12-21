@@ -3,7 +3,7 @@
   "name": "io.github.JordanManoj/gleanly",
   "title": "gleanly",
   "description": "Web pages, PDFs and scans to clean Markdown, with trust score, AI-use verdict and provenance.",
-  "version": "0.1.0a10",
+  "version": "0.1.0a11",
   "repository": {
     "url": "https://github.com/JordanManoj/gleanly",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "gleanly",
-      "version": "0.1.0a10",
+      "version": "0.1.0a11",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {
