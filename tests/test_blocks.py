@@ -73,3 +73,20 @@ def test_post_wrapper_with_author_class_is_not_a_byline() -> None:
     text = _text(html)
     assert "committee met" in text
     assert "Jane Doe" not in text
+
+
+def test_block_extractor_leaves_out_the_page_footer() -> None:
+    prose = "".join(
+        f"<p>Paragraph {n} of the product story: soft cotton, a deep grey colour, and a cut "
+        "that keeps its shape after many washes, which is why people keep buying it.</p>"
+        for n in range(3)
+    )
+    footer = (
+        "<footer><div><p>Sign up for the newsletter and get 10% off straight away. Several "
+        "times a week the latest offers, online and in the shops. You can unsubscribe at any "
+        "time.</p></div></footer>"
+    )
+    root = parse_html(f"<html><body><div>{prose}</div>{footer}</body></html>")
+    text = " ".join(b.text for b in extract_blocks(root, "http").blocks)
+    assert "Paragraph 2 of the product story" in text
+    assert "newsletter" not in text

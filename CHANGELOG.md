@@ -14,6 +14,9 @@ All notable changes to gleanly are listed here. The format follows
 - Sections whose class names them as a jump target ("navigation_anchor_reference") are no
   longer dropped as navigation (CuisineAZ: 0.28 -> 1.00).
 - Ingredient lists written as one paragraph per line are kept beside the method.
+- When gleanly falls back to reading the page block by block, it now leaves out the page's
+  `<footer>` as the main extractor does (a shop's newsletter box no longer appears in its
+  product pages).
 
 ## [0.1.0a10] - 2026-12-20
 

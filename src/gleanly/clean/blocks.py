@@ -72,6 +72,10 @@ class Segment:
         return count_words(self.text)
 
 
+# Tags the block view leaves out when it is used as the extractor.
+FOOTER_TAGS = frozenset({"footer"})
+
+
 def _page_root(root: HtmlElement) -> HtmlElement:
     """The <body>, unless broken markup left the text outside it."""
     body = root.find("body")
@@ -175,8 +179,10 @@ def classify(segs: list[Segment]) -> list[bool]:
     return keep
 
 
-def content_segments(root: HtmlElement) -> list[Segment]:
-    segs = segments(root)
+def content_segments(
+    root: HtmlElement, skip: frozenset[str] | set[str] = SKIP_TAGS
+) -> list[Segment]:
+    segs = segments(root, skip)
     return [s for s, k in zip(segs, classify(segs), strict=True) if k]
 
 
@@ -196,7 +202,10 @@ def extract_blocks(root: HtmlElement, method: str) -> Extraction:
     tree = root.getroottree()
     blocks: list[RawBlock] = []
     link_chars = 0
-    for seg in content_segments(root):
+    # As an extractor, also leave out the page's <footer>s, as the main extractor does
+    # (newsletter boxes, shop addresses); the confidence checks still read them.
+    skip = SKIP_TAGS | FOOTER_TAGS
+    for seg in content_segments(root, skip):
         if len(seg.text) <= CONSENT_CHARS and CONSENT_TEXT.search(seg.text):
             continue  # a cookie or privacy notice
         path = tree.getpath(seg.el)
