@@ -35,6 +35,12 @@ typing-extensions (PSF-2.0), **certifi (MPL-2.0)**.
 | `mcp` | cryptography (via pyjwt), python-multipart (transitive) | Apache-2.0 OR BSD-3-Clause, Apache-2.0 |
 | `mcp` | cffi (transitive) | MIT-0 |
 | `mcp` | pywin32 (Windows only, transitive) | PSF-2.0 |
+| `server` | [fastapi](https://github.com/fastapi/fastapi) | MIT |
+| `server` | [uvicorn](https://github.com/encode/uvicorn) | BSD-3-Clause |
+| `server` | starlette, click (transitive) | BSD-3-Clause |
+| `server` | annotated-doc, h11, typing-inspection (transitive) | MIT |
+| `server` | opentelemetry-api (transitive, via fastapi; an interface only: sends nothing unless an OpenTelemetry SDK is set up) | Apache-2.0 |
+| `server` | colorama (Windows only, via click) | BSD-3-Clause |
 | `langchain` | [langchain-core](https://github.com/langchain-ai/langchain) | MIT |
 | `langchain` | langsmith, langchain-protocol, pyyaml, truststore, sniffio (transitive) | MIT (sniffio: MIT OR Apache-2.0) |
 | `langchain` | jsonpatch, jsonpointer, httpx2, httpcore2, websockets, zstandard, uuid-utils, xxhash (transitive) | BSD-3-Clause (xxhash: BSD-2-Clause) |

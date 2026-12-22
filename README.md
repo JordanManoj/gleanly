@@ -218,6 +218,22 @@ All four are read-only. robots.txt is always respected (the server has no switch
 ignore it), only http(s) URLs are fetched, local files only inside `--allow-dir` folders,
 and answers are size-capped so one page cannot flood the assistant's context.
 
+## Run it as a server (HTTP API)
+
+For workflow tools (n8n, Dify, Flowise, Langflow) and other languages:
+
+```bash
+pip install "gleanly[server,pdf,ocr]"
+gleanly serve        # http://127.0.0.1:8787, API docs at /docs
+curl -s localhost:8787/v1/load -H "content-type: application/json" \
+  -d '{"source": "https://example.com/article"}'
+```
+
+`POST /v1/load`, `/v1/map`, `/v1/search` and `/v1/crawl` (a job; `GET /v1/crawl/{id}`
+for its pages) return the same JSON as the MCP tools. Same safety rules; it listens on
+127.0.0.1 only unless `GLEANLY_API_KEY` is set. See
+[the docs](https://jordanmanoj.github.io/gleanly/docs/guide/server/).
+
 ## LangChain
 
 ```bash

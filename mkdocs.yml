@@ -89,6 +89,7 @@ nav:
       - PDFs and scans: guide/pdf-ocr.md
       - Search: guide/search.md
       - AI assistants and frameworks: guide/ai.md
+      - Run as a server: guide/server.md
       - Trust, compliance, provenance: guide/trust.md
   - Benchmarks: benchmarks.md
   - glyphly OCR: glyphly.md

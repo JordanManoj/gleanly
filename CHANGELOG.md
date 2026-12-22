@@ -6,6 +6,15 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `gleanly serve` (extra `gleanly[server]`: FastAPI + uvicorn): a local HTTP API for
+  workflow tools and other languages. `POST /v1/load`, `/v1/map`, `/v1/search`,
+  `/v1/crawl` (an async job; `GET /v1/crawl/{id}` for status and pages), `GET /health`,
+  OpenAPI docs at `/docs`. Same safety as the MCP server (robots.txt always, local files
+  only with `--allow-dir`, size caps, at most 4 crawls at once). Listens on 127.0.0.1;
+  any other address needs `GLEANLY_API_KEY` (sent as `Authorization: Bearer`).
+
 ## [0.1.0a12] - 2026-12-22
 
 ### Changed

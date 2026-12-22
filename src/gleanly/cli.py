@@ -162,6 +162,29 @@ def _build_parser() -> argparse.ArgumentParser:
     mc.add_argument("--min-delay", type=float, default=1.0, help="Seconds between requests/host.")
     mc.add_argument("--no-ocr", action="store_true", help="Never run OCR.")
 
+    sv = sub.add_parser(
+        "serve",
+        help='Serve gleanly as a local HTTP API (docs at /docs); needs "gleanly[server]".',
+    )
+    sv.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Address to listen on (default 127.0.0.1, this machine only). Any other "
+        "address needs GLEANLY_API_KEY set.",
+    )
+    sv.add_argument("--port", type=int, default=8787)
+    sv.add_argument(
+        "--allow-dir",
+        action="append",
+        default=[],
+        metavar="FOLDER",
+        help="Let callers read local files inside FOLDER (repeatable). Default: web only.",
+    )
+    sv.add_argument("--browser", choices=["auto", "never", "always"], default="auto")
+    sv.add_argument("--timeout", type=float, default=20.0, help="Seconds per request.")
+    sv.add_argument("--min-delay", type=float, default=1.0, help="Seconds between requests/host.")
+    sv.add_argument("--no-ocr", action="store_true", help="Never run OCR.")
+
     s = sub.add_parser("search", help="Search the web; every result is fetched and scored.")
     s.add_argument("query")
     s.add_argument("-n", "--max-results", type=int, default=5)
@@ -362,6 +385,24 @@ def _run_mcp(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_serve(args: argparse.Namespace) -> int:
+    try:
+        from gleanly.config import LoadOptions
+        from gleanly.server import run
+
+        options = LoadOptions(
+            browser=args.browser,
+            timeout=args.timeout,
+            min_delay=args.min_delay,
+            ocr="never" if args.no_ocr else "auto",
+        )
+        run(args.host, args.port, args.allow_dir, options)
+    except (ImportError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
@@ -371,6 +412,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "mcp":
         return _run_mcp(args)
+    if args.command == "serve":
+        return _run_serve(args)
     if args.command == "search":
         return _run_search(args)
     if args.command == "skill":
