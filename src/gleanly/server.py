@@ -120,17 +120,19 @@ class _Jobs:
         self._jobs: OrderedDict[str, _Job] = OrderedDict()
 
     def running(self) -> int:
-        return sum(1 for j in self._jobs.values() if j.status == "running")
+        return sum(1 for j in self._jobs.values() if j.finished is None)
 
-    def add(self, job: _Job) -> None:
+    def add(self, job: Any) -> None:
         self._prune()
         self._jobs[job.id] = job
 
-    def get(self, job_id: str) -> _Job | None:
+    def get(self, job_id: str) -> Any:
         self._prune()
         return self._jobs.get(job_id)
 
     def _prune(self) -> None:
+        # holds gleanly's own jobs and Firecrawl-style ones (gleanly.compat.firecrawl):
+        # anything with ``id`` and ``finished`` (None while running)
         now = time.time()
         for jid in [
             j.id
@@ -138,7 +140,7 @@ class _Jobs:
             if j.finished is not None and now - j.finished > JOB_TTL_S
         ]:
             del self._jobs[jid]
-        done = [j.id for j in self._jobs.values() if j.status != "running"]
+        done = [j.id for j in self._jobs.values() if j.finished is not None]
         for jid in done[: max(0, len(done) - MAX_KEPT_JOBS)]:
             del self._jobs[jid]
 
@@ -178,10 +180,15 @@ def build_app(
     allow_dirs: Sequence[str | Path] = (),
     options: LoadOptions | None = None,
     api_key: str | None = None,
+    firecrawl: bool = False,
 ):
-    """Create the FastAPI app. Needs the ``server`` extra."""
+    """Create the FastAPI app. Needs the ``server`` extra.
+
+    With ``firecrawl=True`` the app answers in Firecrawl's API format at ``/v1/...`` and
+    ``/v2/...`` (see :mod:`gleanly.compat.firecrawl`) in place of gleanly's own API: the
+    paths overlap, and Firecrawl clients always call them at the root of the server."""
     try:
-        from fastapi import Depends, FastAPI, Request
+        from fastapi import APIRouter, Depends, FastAPI, Request
         from fastapi.responses import JSONResponse
     except ImportError as exc:  # pragma: no cover - exercised by hand
         raise ImportError(
@@ -226,12 +233,13 @@ def build_app(
             )
 
     auth = [Depends(check_key)]
+    own = APIRouter()
 
     @app.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok", "version": __version__}
 
-    @app.post("/v1/load", dependencies=auth)
+    @own.post("/v1/load", dependencies=auth)
     async def load(body: LoadRequest) -> dict[str, Any]:
         """One web page, PDF or image as clean Markdown with its quality score, AI-use
         verdict and evidence."""
@@ -248,7 +256,7 @@ def build_app(
             raise ApiError.of(exc) from exc
         return document_json(doc, max_chars=body.max_chars, include_blocks=body.include_blocks)
 
-    @app.post("/v1/map", dependencies=auth)
+    @own.post("/v1/map", dependencies=auth)
     async def map_site(body: MapRequest) -> dict[str, Any]:
         """A site's page URLs (sitemaps + links), without loading their content."""
         try:
@@ -260,7 +268,7 @@ def build_app(
             raise ApiError.of(exc) from exc
         return res.model_dump(mode="json", exclude_none=True)
 
-    @app.post("/v1/search", dependencies=auth)
+    @own.post("/v1/search", dependencies=auth)
     async def search(body: SearchRequest) -> dict[str, Any]:
         """Web search; every result is loaded and scored."""
         try:
@@ -320,7 +328,7 @@ def build_app(
         finally:
             job.finished = time.time()
 
-    @app.post("/v1/crawl", dependencies=auth, status_code=202)
+    @own.post("/v1/crawl", dependencies=auth, status_code=202)
     async def crawl(body: CrawlRequest) -> dict[str, Any]:
         """Start crawling a site section (links + sitemaps, at most 100 pages). Returns a
         job id; GET /v1/crawl/{id} gives its status and, when done, the pages."""
@@ -339,16 +347,23 @@ def build_app(
         job.task = asyncio.create_task(_run_crawl(job, body))
         return {"id": job.id, "url": job.url, "status": job.status}
 
-    @app.get("/v1/crawl/{job_id}", dependencies=auth)
+    @own.get("/v1/crawl/{job_id}", dependencies=auth)
     async def crawl_status(job_id: str) -> dict[str, Any]:
         """A crawl job's status; when completed, its pages."""
         job = jobs.get(job_id)
-        if job is None:
+        if not isinstance(job, _Job):
             raise ApiError(
                 404, "NotFound", "No such crawl job (finished jobs are kept for an hour)."
             )
         return job.view()
 
+    if firecrawl:
+        from gleanly.compat.firecrawl import add_firecrawl_routes
+
+        app.title = "gleanly (Firecrawl-compatible API)"
+        add_firecrawl_routes(app, options=opts, auth=auth, jobs=jobs)
+    else:
+        app.include_router(own)
     return app
 
 
@@ -357,6 +372,7 @@ def run(
     port: int = DEFAULT_PORT,
     allow_dirs: Sequence[str | Path] = (),
     options: LoadOptions | None = None,
+    firecrawl: bool = False,
 ) -> None:
     """Serve until stopped. Beyond this machine only with ``GLEANLY_API_KEY`` set."""
     key = os.environ.get(API_KEY_ENV) or None
@@ -365,12 +381,16 @@ def run(
             f"Refusing to listen on {host} without an API key: set {API_KEY_ENV} (callers "
             "then send 'Authorization: Bearer <key>'), or keep the default 127.0.0.1."
         )
-    app = build_app(allow_dirs, options, api_key=key)
+    app = build_app(allow_dirs, options, api_key=key, firecrawl=firecrawl)
     import sys
 
     import uvicorn
 
     where = f"http://{host}:{port}"
-    print(f"gleanly {__version__} serving on {where} (API docs: {where}/docs)", file=sys.stderr)
+    kind = " the Firecrawl-compatible API" if firecrawl else ""
+    print(
+        f"gleanly {__version__} serving{kind} on {where} (API docs: {where}/docs)",
+        file=sys.stderr,
+    )
 
     uvicorn.run(app, host=host, port=port, log_level="warning")

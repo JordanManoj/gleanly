@@ -56,3 +56,38 @@ curl -s http://server:8787/v1/load -H "Authorization: Bearer $GLEANLY_API_KEY" .
 ```
 
 `X-API-Key: <key>` works too. `/health` stays open for health checks.
+
+## Use gleanly in place of Firecrawl
+
+Tools with a Firecrawl option built in (n8n, Dify, Flowise, Langflow, LangChain's
+`FireCrawlLoader`, Firecrawl's own SDKs) can use gleanly instead: start the server in
+Firecrawl mode and set the tool's Firecrawl API URL to it. The API key can be any text
+unless you set `GLEANLY_API_KEY`.
+
+```bash
+gleanly serve --firecrawl              # http://127.0.0.1:8787, Firecrawl's /v1 and /v2 paths
+```
+
+```python
+from firecrawl import Firecrawl  # Firecrawl's own client (MIT), unchanged
+
+fc = Firecrawl(api_key="local", api_url="http://127.0.0.1:8787")
+doc = fc.scrape("https://example.com/article", formats=["markdown"])
+```
+
+In this mode the server answers Firecrawl's endpoints, in both API versions: scrape,
+crawl (start, status, cancel), map and search. gleanly's own `/v1/load` API is not served
+at the same time, because the paths overlap; run a second server on another port if you
+need both. Every answer also carries a `gleanly` object (quality score, AI-use verdict,
+evidence), which Firecrawl clients ignore.
+
+| Firecrawl option | In gleanly |
+| --- | --- |
+| `formats`: `markdown`, `links` | Supported |
+| `onlyMainContent`, crawl `limit` (at most 100), `maxDiscoveryDepth` / `maxDepth`, `includePaths` / `excludePaths` (regexes on the URL path), `crawlEntireDomain`, `allowSubdomains`, `sitemap`, map `search`, search `limit` (at most 20) | Supported |
+| `waitFor`, `mobile`, `proxy`, `location`, `maxAge`, `blockAds`, `timeout` and other options about Firecrawl's hosted fetching | Accepted and ignored: gleanly fetches honestly from your machine, without proxies |
+| Other `formats` (`html`, `rawHtml`, `screenshot`, `json`, `summary`, ...), `actions`, `includeTags` / `excludeTags`, `headers`, `webhook`, `prompt`, `allowExternalLinks`, `ignoreRobotsTxt` | Refused with a 400 that names the option, never silently ignored |
+
+Search returns web results only (`sources` must include `web`). This is our own code,
+written from Firecrawl's public API reference; it is checked with Firecrawl's Python
+client.

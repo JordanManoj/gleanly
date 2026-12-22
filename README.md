@@ -231,7 +231,12 @@ curl -s localhost:8787/v1/load -H "content-type: application/json" \
 
 `POST /v1/load`, `/v1/map`, `/v1/search` and `/v1/crawl` (a job; `GET /v1/crawl/{id}`
 for its pages) return the same JSON as the MCP tools. Same safety rules; it listens on
-127.0.0.1 only unless `GLEANLY_API_KEY` is set. See
+127.0.0.1 only unless `GLEANLY_API_KEY` is set.
+
+`gleanly serve --firecrawl` answers in Firecrawl's API format instead (scrape, crawl,
+map, search; v1 and v2), so tools with a Firecrawl option built in (n8n, Dify, Flowise,
+Langflow, Firecrawl's SDKs) can use gleanly by changing their API URL. Options gleanly
+cannot honour are refused by name, not ignored. See
 [the docs](https://jordanmanoj.github.io/gleanly/docs/guide/server/).
 
 ## LangChain

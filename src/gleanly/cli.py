@@ -184,6 +184,12 @@ def _build_parser() -> argparse.ArgumentParser:
     sv.add_argument("--timeout", type=float, default=20.0, help="Seconds per request.")
     sv.add_argument("--min-delay", type=float, default=1.0, help="Seconds between requests/host.")
     sv.add_argument("--no-ocr", action="store_true", help="Never run OCR.")
+    sv.add_argument(
+        "--firecrawl",
+        action="store_true",
+        help="Answer in Firecrawl's API format (/v1 and /v2 scrape, crawl, map, search) so "
+        "tools built for Firecrawl can use gleanly: set their API URL to this server.",
+    )
 
     s = sub.add_parser("search", help="Search the web; every result is fetched and scored.")
     s.add_argument("query")
@@ -396,7 +402,7 @@ def _run_serve(args: argparse.Namespace) -> int:
             min_delay=args.min_delay,
             ocr="never" if args.no_ocr else "auto",
         )
-        run(args.host, args.port, args.allow_dir, options)
+        run(args.host, args.port, args.allow_dir, options, firecrawl=args.firecrawl)
     except (ImportError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

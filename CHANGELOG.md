@@ -14,6 +14,14 @@ All notable changes to gleanly are listed here. The format follows
   OpenAPI docs at `/docs`. Same safety as the MCP server (robots.txt always, local files
   only with `--allow-dir`, size caps, at most 4 crawls at once). Listens on 127.0.0.1;
   any other address needs `GLEANLY_API_KEY` (sent as `Authorization: Bearer`).
+- `gleanly serve --firecrawl`: the server answers in Firecrawl's public API format
+  (`/v1` and `/v2` scrape, crawl with status and cancel, map, search), so tools built
+  for Firecrawl work with a local gleanly by changing their API URL. Supported:
+  markdown and links formats, main content, crawl scope and limits, map search. Options
+  gleanly cannot honour (other formats, page actions, tag filters, custom headers,
+  webhooks, external links, ignoring robots.txt) get a 400 naming the option. Answers
+  carry an extra `gleanly` object (quality score, AI-use verdict). Own code, written
+  from Firecrawl's API reference; checked with Firecrawl's Python client.
 
 ## [0.1.0a12] - 2026-12-22
 
