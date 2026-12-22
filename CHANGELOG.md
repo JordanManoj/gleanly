@@ -15,6 +15,14 @@ All notable changes to gleanly are listed here. The format follows
   looked at while tuning: 0.910 -> 0.952 of the recipe (trafilatura 0.917). The kept text
   is the page's own, with its real location; the data only points to it.
 
+### Changed
+
+- MCP server: the `load` tool tells the assistant that scans and photos of text are read
+  with OCR (glyphly) and which scripts, so assistants pick it for scanned pages.
+- Docs: MCP setup for VS Code and Zed, which use their own config key.
+- Releases now update the MCP Registry listing themselves (GitHub OIDC, no token stored),
+  after checking that `server.json` carries the tag's version and PyPI serves it.
+
 ## [0.1.0a11] - 2026-12-21
 
 ### Added

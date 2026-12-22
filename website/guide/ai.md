@@ -25,9 +25,44 @@ nothing to install first):
 }
 ```
 
+A few clients use their own key for the same entry:
+
+=== "VS Code (`.vscode/mcp.json`)"
+
+    ```json
+    {
+      "servers": {
+        "gleanly": {
+          "type": "stdio",
+          "command": "uvx",
+          "args": ["--from", "gleanly[mcp,pdf,ocr]", "gleanly", "mcp"]
+        }
+      }
+    }
+    ```
+
+    Or from a terminal:
+    `code --add-mcp '{"name":"gleanly","type":"stdio","command":"uvx","args":["--from","gleanly[mcp,pdf,ocr]","gleanly","mcp"]}'`
+
+=== "Zed (`settings.json`)"
+
+    ```json
+    "context_servers": {
+      "gleanly": {
+        "command": "uvx",
+        "args": ["--from", "gleanly[mcp,pdf,ocr]", "gleanly", "mcp"],
+        "env": {}
+      }
+    }
+    ```
+
+To let the assistant read local files, add `"--allow-dir", "/path/to/folder"` after
+`"mcp"` in `args`. gleanly is also listed in the official
+[MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.JordanManoj/gleanly`.
+
 | Tool | What the assistant gets |
 | --- | --- |
-| `load` | one URL or allowed file as Markdown, with quality score and AI-use verdict |
+| `load` | one URL or allowed file as Markdown, with quality score and AI-use verdict; scans and photos are read with OCR (glyphly) |
 | `crawl` | a site section, up to 100 pages |
 | `map_site` | a site's page URLs, without content |
 | `search` | web search results, each loaded and scored |

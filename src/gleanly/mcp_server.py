@@ -145,7 +145,10 @@ def build_server(allow_dirs: Sequence[str | Path] = (), options: LoadOptions | N
     ) -> dict[str, Any]:
         """Load one web page, PDF or image (URL, or a file in an allowed folder) as clean
         Markdown with its quality score, AI-use verdict and evidence. `full_page` keeps
-        menus and footers; `include_blocks` adds every block with its source location."""
+        menus and footers; `include_blocks` adds every block with its source location.
+        Scans and photos of text (images, scanned PDF pages) are read with OCR by glyphly
+        (needs the `ocr` extra): Latin, Cyrillic, Greek, Arabic, Persian, Hebrew, Chinese,
+        Japanese, Korean, Thai and Indian scripts; the script is found by itself."""
         try:
             src = check_source(source, dirs)
             doc = await aload(src, opts, only_main_content=not full_page)

@@ -202,6 +202,11 @@ nothing to install first):
 }
 ```
 
+VS Code and Zed use their own key for the same entry; see
+[the docs](https://jordanmanoj.github.io/gleanly/docs/guide/ai/#mcp-server). gleanly is
+listed in the official [MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.JordanManoj/gleanly`.
+
 | Tool | What the assistant gets |
 | --- | --- |
 | `load` | One URL or allowed file as Markdown, with quality score, AI-use verdict + evidence; `include_blocks` adds every block's source location |
