@@ -327,7 +327,7 @@ class HtmlExtractor:
         path_prefix: str = "",
         kind: str = "html",
         full_page: bool = False,
-        include_references: bool = True,
+        include_references: bool = False,
     ) -> None:
         self.full_page = full_page
         self.include_references = include_references
@@ -1240,12 +1240,12 @@ def extract_html(
     *,
     method: str = "http",
     include_comments: bool = False,
-    include_references: bool = True,
+    include_references: bool = False,
     full_page: bool = False,
 ) -> Extraction:
     """Main content as Markdown blocks; ``full_page`` keeps every visible part of the
-    page (navigation, sidebars, footer) instead. ``include_references=False`` leaves out
-    footnote lists (sources the text cites)."""
+    page (navigation, sidebars, footer) instead. ``include_references=True`` keeps
+    footnote lists (sources the text cites), which are left out by default."""
     return HtmlExtractor(
         root, base_url, full_page=full_page, include_references=include_references
     ).extract(method, include_comments=include_comments and not full_page)

@@ -23,11 +23,11 @@ key or program is missing is skipped with the reason). Datasets download on firs
 
 | README number | Command |
 | --- | --- |
-| Main-content F1 on all 8 datasets, held-out pages (comments off: gleanly 0.904, trafilatura 0.902; comments on: 0.908 vs 0.910) | `uv run python -m bench.run -d all --split test` |
+| Main-content F1 on all 8 datasets, held-out pages (comments off: gleanly 0.904, trafilatura 0.902; comments on: 0.909 vs 0.910) | `uv run python -m bench.run -d all --split test` |
 | Against Firecrawl, 89 held-out pages (gleanly 0.921, Firecrawl 0.733) | `uv run python -m bench.firecrawl --per-dataset 15` (needs your own `FIRECRAWL_API_KEY`; about 89 credits, cached after the first run) |
 | Extraction confidence spots bad pages (AUROC 0.82) | `uv run python -m bench.confidence --split test` |
 | OCR on generated pages, held-out | `uv run python -m bench.ocr --split test` |
-| Modern pages labelled by their publishers, held-out (gleanly 0.764, trafilatura 0.766) | `uv run python -m bench.modern build`, then `uv run python -m bench.modern run --split test` |
+| Modern pages labelled by their publishers, held-out (gleanly 0.833, trafilatura 0.766; footnotes kept: 0.764) | `uv run python -m bench.modern build`, then `uv run python -m bench.modern run --split test` |
 | Search: answer in the top 5 results, keyless (Wikipedia), 100 held-out SimpleQA questions (65%) | `uv run python -m bench.search --split test -n 100` |
 | OCR on real scans, glyphly vs Tesseract (34 languages) | in the glyphly repo: `uv run python -m bench.real fetch`, then `uv run python -m bench.real run --split all -v glyphly-auto,tesseract` (Tesseract 5.5 with its best models must be installed) |
 

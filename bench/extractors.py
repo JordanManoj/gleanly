@@ -23,7 +23,7 @@ def gleanly_pipeline(
     url: str | None,
     *,
     include_comments: bool = False,
-    include_references: bool = True,
+    include_references: bool = False,
 ) -> tuple[Extraction, HtmlElement]:
     """gleanly's offline pipeline: visible-text extraction, then the embedded-data rung."""
     root = parse_html(html)
@@ -50,8 +50,8 @@ def gleanly_extract(html: str, url: str | None) -> str:
     return "\n".join(markdown_to_plain(b.text) for b in extraction.blocks)
 
 
-def gleanly_no_refs_extract(html: str, url: str | None) -> str:
-    extraction, _ = gleanly_pipeline(html, url, include_references=False)
+def gleanly_refs_extract(html: str, url: str | None) -> str:
+    extraction, _ = gleanly_pipeline(html, url, include_references=True)
     return "\n".join(markdown_to_plain(b.text) for b in extraction.blocks)
 
 
@@ -83,7 +83,7 @@ def available() -> dict[str, Extractor]:
     out: dict[str, Extractor] = {
         "gleanly": gleanly_extract,
         "gleanly-comments": gleanly_comments_extract,  # include_comments=True
-        "gleanly-no-refs": gleanly_no_refs_extract,  # include_references=False
+        "gleanly-refs": gleanly_refs_extract,  # include_references=True
     }
     try:
         import trafilatura  # noqa: F401

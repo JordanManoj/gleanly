@@ -27,8 +27,8 @@ pages (about 1,300), with reader comments set the same way for both:
 
 | | gleanly | trafilatura |
 | --- | --- | --- |
-| comments off (gleanly's default) | **0.905** | 0.902 |
-| comments on (trafilatura's default) | 0.908 | **0.910** |
+| comments off (gleanly's default) | **0.904** | 0.902 |
+| comments on (trafilatura's default) | 0.909 | **0.910** |
 | time per page | **27 ms** | 36 ms |
 
 Level on accuracy and about 1.4x faster. Closing the remaining gap is the current work.
@@ -39,10 +39,12 @@ plain text or Markdown source. Held-out pages (69):
 
 | | gleanly | trafilatura | readability |
 | --- | --- | --- | --- |
-| F1 | 0.764 | **0.766** | 0.761 |
-| time per page | **~50 ms** | ~90 ms | ~100+ ms |
+| F1 | **0.833** | 0.766 | 0.761 |
+| F1, footnote lists kept | 0.764 | | |
 
-Level again, and about twice as fast.
+Most of the lead comes from footnote and reference lists, which the publishers' own text
+leaves out and gleanly leaves out by default since 0.1.0a12 (`include_references=True`
+keeps them). Speed is about the same as trafilatura on these pages.
 
 **Recipe and shop pages**, keyed by the recipe or product text the publisher declares in
 schema.org data and the page visibly shows: 291 pages. Share of that text captured

@@ -306,13 +306,13 @@ from 8 datasets, main content only): gleanly **0.921** text F1, Firecrawl
 0.935, readability 0.911. Text extraction only; Firecrawl's
 JavaScript rendering and proxies are not part of this test. Against trafilatura on all
 eight datasets' held-out pages (about 1,300), with reader comments set the same way for
-both: comments off (gleanly's default) gleanly 0.905, trafilatura 0.902; comments on
-(trafilatura's default) gleanly 0.908, trafilatura 0.910. gleanly takes 27 ms per page,
+both: comments off (gleanly's default) gleanly 0.904, trafilatura 0.902; comments on
+(trafilatura's default) gleanly 0.909, trafilatura 0.910. gleanly takes 27 ms per page,
 trafilatura 36 ms. Details and limits:
 [bench/README.md](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#like-for-like-with-trafilatura-and-broken-html-repaired-2026-12-17).
 On 202 of today's pages labelled by their publishers (Wikipedia in 7 languages, MDN,
-Kubernetes docs, the Go blog), held-out: gleanly 0.764, trafilatura 0.766, readability
-0.761, with gleanly about twice as fast
+Kubernetes docs, the Go blog), held-out: gleanly **0.833**, trafilatura 0.766, readability
+0.761 (footnote lists are left out by default since 0.1.0a12; with them kept, 0.764)
 ([details](https://github.com/JordanManoj/gleanly/blob/main/bench/README.md#modern-pages-labelled-by-their-publishers-benchmodernpy-2026-12-17)).
 
 **Search, keyless:** on 100 held-out [SimpleQA](https://github.com/openai/simple-evals)
@@ -332,7 +332,7 @@ Every number can be re-run with one command; see
 
 Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the agent
 skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest release:
-0.1.0a11 on [PyPI](https://pypi.org/project/gleanly/). See
+0.1.0a12 on [PyPI](https://pypi.org/project/gleanly/). See
 [docs/status.md](https://github.com/JordanManoj/gleanly/blob/main/docs/status.md).
 
 | Capability | Status |

@@ -69,6 +69,31 @@ def test_cli_json_to_stdout(capsys: pytest.CaptureFixture[str]) -> None:
     assert data["compliance"]["ai_use"] == "allowed"
 
 
+def test_cli_references_flag_keeps_footnotes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    prose = "".join(
+        f"<p id='ref{n}'>Paragraph {n} of the article, long enough to be read as prose by the"
+        f" extractor, with a citation.<a href='#note{n}'>[{n}]</a></p>"
+        for n in range(1, 6)
+    )
+    notes = "".join(
+        f"<li id='note{n}'><a href='#ref{n}'>^</a> Source number {n}, a book.</li>"
+        for n in range(1, 5)
+    )
+    page = tmp_path / "page.html"
+    page.write_text(
+        f"<html><body><article><h1>Topic</h1>{prose}<ol>{notes}</ol></article></body></html>",
+        encoding="utf-8",
+    )
+    assert main(["load", str(page)]) == 0
+    assert "Source number" not in capsys.readouterr().out
+    assert main(["load", str(page), "--references"]) == 0
+    assert "Source number 4" in capsys.readouterr().out
+    assert main(["load", str(page), "--no-references"]) == 0  # old flag still accepted
+    assert "Source number" not in capsys.readouterr().out
+
+
 def test_cli_error_exit_code(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["load", "not a source at all"]) == 1
     assert "error:" in capsys.readouterr().err

@@ -49,13 +49,13 @@ Every option can be passed to `load()` directly:
 ```python
 load(url, only_main_content=False)  # whole visible page: menus, sidebars, footer
 load(url, include_comments=True)  # keep reader comments (off by default)
-load(url, include_references=False)  # leave out footnote lists (the sources cited)
+load(url, include_references=True)  # keep footnote lists (the sources cited; off by default)
 load(url, browser="never", timeout=10)
 load(url, min_delay=2.0)  # seconds between requests to one site
 load(url, archive="never")  # fail instead of using the Internet Archive's copy
 ```
 
-On the command line: `--full-page`, `--comments`, `--no-references`, `--browser`,
+On the command line: `--full-page`, `--comments`, `--references`, `--browser`,
 `--timeout`, `--no-archive`.
 
 ## Accuracy

@@ -354,10 +354,10 @@ def test_footnote_list_left_out_only_when_asked() -> None:
         f"<html><body><article><h1>Topic</h1>{toc}{sections}{prose}{notes}</article></body></html>"
     )
 
-    kept = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
-    assert "Source number 4" in kept
-    dropped = " ".join(
-        b.text for b in extract_html(parse_html(page), None, include_references=False).blocks
+    kept = " ".join(
+        b.text for b in extract_html(parse_html(page), None, include_references=True).blocks
     )
+    assert "Source number 4" in kept
+    dropped = " ".join(b.text for b in extract_html(parse_html(page), None).blocks)
     assert "Source number" not in dropped
     assert "Paragraph 4 of the article" in dropped

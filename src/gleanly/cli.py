@@ -43,9 +43,14 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Also extract reader comments (appended after the main content).",
     )
     p.add_argument(
+        "--references",
+        action="store_true",
+        help="Keep footnote lists (the sources a page's text cites); left out by default.",
+    )
+    p.add_argument(
         "--no-references",
         action="store_true",
-        help="Leave out footnote lists (the sources a page's text cites).",
+        help=argparse.SUPPRESS,  # the default since 0.1.0a12; still accepted
     )
     p.add_argument(
         "--full-page",
@@ -394,7 +399,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             min_delay=args.min_delay,
             respect_robots=not args.ignore_robots,
             include_comments=args.comments,
-            include_references=not args.no_references,
+            include_references=args.references and not args.no_references,
             only_main_content=not args.full_page,
             ocr="never" if args.no_ocr else "auto",
             archive="never" if args.no_archive else "auto",

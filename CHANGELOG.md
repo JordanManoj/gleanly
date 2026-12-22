@@ -6,6 +6,16 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a12] - 2026-12-22
+
+### Changed
+
+- Footnote lists (a page's references: lists whose items link back to their mark in the
+  text) are now left out by default; `include_references=True` (CLI `--references`)
+  keeps them. Held-out modern pages labelled by their publishers: 0.764 -> 0.833
+  (trafilatura 0.766); the older eight datasets 0.905 -> 0.904 (CETD's labels keep
+  footnotes). `--no-references` is still accepted.
+
 ### Fixed
 
 - Recipe pages: the ingredients and method a page declares in its schema.org data now

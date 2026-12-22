@@ -51,9 +51,10 @@ class LoadOptions(BaseModel):
         "role='comment'). Off by default: for most AI uses comments are noise.",
     )
     include_references: bool = Field(
-        default=True,
-        description="Keep footnote lists (a page's references, the sources its text cites). "
-        "False leaves them out: lists whose items link back to their mark in the text.",
+        default=False,
+        description="Keep footnote lists (a page's references, the sources its text cites: "
+        "lists whose items link back to their mark in the text). Off by default: for most "
+        "AI uses they are noise.",
     )
     ocr: Literal["auto", "never"] = Field(
         default="auto",
