@@ -37,6 +37,7 @@ jobs:
       - run: uvx pip-audit -r audit-requirements.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   test:
+    # macOS runs weekly and before releases instead (macos.yml): hosted Macs are often busy.
     strategy:
       fail-fast: false
       matrix:
@@ -44,8 +45,6 @@ jobs:
         python: ["3.10", "3.11", "3.12", "3.13"]
         include:
           - os: windows-latest
-            python: "3.12"
-          - os: macos-latest
             python: "3.12"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
