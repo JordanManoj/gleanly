@@ -90,6 +90,7 @@ nav:
       - Search: guide/search.md
       - AI assistants and frameworks: guide/ai.md
       - Run as a server: guide/server.md
+      - Use in n8n: guide/n8n.md
       - Trust, compliance, provenance: guide/trust.md
   - Benchmarks: benchmarks.md
   - glyphly OCR: glyphly.md

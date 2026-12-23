@@ -15,6 +15,10 @@ All notable changes to gleanly are listed here. The format follows
   refuses to start without one. `compose.yaml` adds a private SearXNG instance for web
   search without an API key; the API is published on 127.0.0.1 only. CI builds the image
   and checks it on every push.
+- n8n example workflow (`examples/n8n/gleanly-search-to-markdown.json`): web search →
+  every page loaded → pages with AI use disallowed or a low quality score dropped →
+  clean Markdown with the evidence. Checked by running it in n8n against the container.
+  Guide: "Use gleanly in n8n" in the docs.
 
 ## [0.1.0a13] - 2026-12-23
 

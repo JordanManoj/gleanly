@@ -107,7 +107,8 @@ n8n to the same setup:
 In n8n, an **HTTP Request** node with method POST, URL `http://gleanly:8787/v1/load` (or
 `/tavily/search`), header `Authorization: Bearer <key>` and a JSON body such as
 `{"source": "https://example.com/article"}` returns the page as Markdown with its quality
-score and AI-use verdict.
+score and AI-use verdict. A ready-made workflow to import is in
+[Use gleanly in n8n](n8n.md).
 
 ## Use gleanly in place of Firecrawl
 
