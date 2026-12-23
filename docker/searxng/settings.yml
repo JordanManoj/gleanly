@@ -1,0 +1,10 @@
+# SearXNG for gleanly: SearXNG's defaults, plus the JSON API gleanly reads.
+# Reached only by gleanly inside the compose network (no published port).
+use_default_settings: true
+server:
+  limiter: false
+  image_proxy: false
+search:
+  formats:
+    - html
+    - json

@@ -59,6 +59,20 @@ optional: with `ocr_engine="tesseract"` (or when glyphly is missing) gleanly cal
 directly (no Python binding) and reads per-word confidences and boxes from its TSV output.
 `search` and `llm` extras arrive in later phases.
 
+## Container image (`ghcr.io/jordanmanoj/gleanly`)
+
+The image installs gleanly with the `server`, `pdf` and `ocr` extras (versions from
+`uv.lock`, listed above) on the official `python:3.12-slim` image (Debian packages under
+their own licenses, Python under PSF-2.0), plus glyphly's base OCR models (PaddleOCR,
+Apache-2.0) and glyphly's own script identifier (Apache-2.0). No other software is added.
+
+`compose.yaml` also starts the official [SearXNG](https://github.com/searxng/searxng)
+image as a **separate service** that gleanly calls over HTTP. SearXNG is AGPL-3.0; it is
+neither part of gleanly nor of gleanly's image: gleanly only calls it over HTTP and
+includes none of its code, and it runs unmodified (its settings file only turns on the
+JSON output). Anyone who offers that SearXNG to other people over a network should read
+its license.
+
 ## Development only (not shipped)
 
 | Package | License |

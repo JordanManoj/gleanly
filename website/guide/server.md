@@ -58,6 +58,57 @@ curl -s http://server:8787/v1/load -H "Authorization: Bearer $GLEANLY_API_KEY" .
 
 `X-API-Key: <key>` works too. `/health` stays open for health checks.
 
+## Run it with Docker
+
+The image `ghcr.io/jordanmanoj/gleanly` (amd64 and arm64, from 0.1.0a14 on) runs the server
+with PDF and OCR support; glyphly's base OCR models are included and no Tesseract is
+needed. Inside a container the server listens on all interfaces, so it needs an API key
+and refuses to start without one:
+
+```bash
+docker run -p 127.0.0.1:8787:8787 -e GLEANLY_API_KEY=change-me ghcr.io/jordanmanoj/gleanly
+curl -s localhost:8787/v1/load -H "Authorization: Bearer change-me" \
+  -H "content-type: application/json" -d '{"source": "https://example.com"}'
+```
+
+Arguments after the image name replace `serve --host 0.0.0.0`, for example
+`serve --host 0.0.0.0 --firecrawl`. To read local files, mount a folder and allow it:
+`-v ./papers:/data/files:ro ... serve --host 0.0.0.0 --allow-dir /data/files`. OCR models
+for other scripts download on first use into `/data/models`; mount a volume there to keep
+them.
+
+### With web search: docker compose
+
+Without a key gleanly searches Wikipedia only. The repository's `compose.yaml` adds a
+private [SearXNG](https://github.com/searxng/searxng) instance, a separate open-source
+metasearch service, so search covers the web with no API key:
+
+```bash
+git clone https://github.com/JordanManoj/gleanly && cd gleanly
+cp docker/env.example .env      # put two long random values in .env
+docker compose up -d
+```
+
+The API is published on `127.0.0.1:8787` only; SearXNG has no published port and only
+gleanly talks to it. Other containers on the same network, such as n8n or Dify, reach
+gleanly at `http://gleanly:8787` and send the key as `Authorization: Bearer <key>`. To add
+n8n to the same setup:
+
+```yaml
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+# and under volumes:  n8n_data:
+```
+
+In n8n, an **HTTP Request** node with method POST, URL `http://gleanly:8787/v1/load` (or
+`/tavily/search`), header `Authorization: Bearer <key>` and a JSON body such as
+`{"source": "https://example.com/article"}` returns the page as Markdown with its quality
+score and AI-use verdict.
+
 ## Use gleanly in place of Firecrawl
 
 Tools with a Firecrawl option built in (n8n, Dify, Flowise, Langflow, LangChain's

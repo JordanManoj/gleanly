@@ -89,3 +89,27 @@ jobs:
           uv pip install --python /tmp/smoke-pre --prerelease allow dist/*.whl
           /tmp/smoke-pre/bin/gleanly load tests/fixtures/article.html -o /tmp/smoke-pre.md
           test -s /tmp/smoke-pre.md
+
+  docker:
+    # The container image builds, refuses to start without an API key, and serves a page.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t gleanly:ci .
+      - name: Refuses to listen on all interfaces without a key
+        run: |
+          if docker run --rm gleanly:ci; then echo "started without a key"; exit 1; fi
+      - name: Serves health and a local file with the key
+        run: |
+          docker run -d --name gl -p 127.0.0.1:8787:8787 -e GLEANLY_API_KEY=ci \
+            -v "$PWD/tests/fixtures:/data/files:ro" gleanly:ci \
+            serve --host 0.0.0.0 --allow-dir /data/files
+          for i in $(seq 30); do curl -sf localhost:8787/health && break; sleep 2; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8787/v1/load \
+            -H 'content-type: application/json' -d '{"source": "/data/files/article.html"}')" = 401
+          curl -sf -X POST localhost:8787/v1/load -H 'Authorization: Bearer ci' \
+            -H 'content-type: application/json' -d '{"source": "/data/files/article.html"}' \
+            | grep -q "Understanding Tide Pools"
+          docker exec gl glyphly --help > /dev/null
+      - if: failure()
+        run: docker logs gl || true

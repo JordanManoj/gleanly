@@ -1,0 +1,39 @@
+# gleanly's HTTP API plus a private SearXNG instance for web search without an API key.
+#
+#   cp docker/env.example .env      # then put two long random values in .env
+#   docker compose up -d
+#   curl -s localhost:8787/health
+#
+# The API is published on this machine only (127.0.0.1). Other containers on the same
+# network (n8n, Dify, ...) reach it at http://gleanly:8787 with the API key.
+
+services:
+  gleanly:
+    image: ghcr.io/jordanmanoj/gleanly:latest
+    build: .
+    environment:
+      GLEANLY_API_KEY: ${GLEANLY_API_KEY:?set GLEANLY_API_KEY in .env}
+      SEARXNG_URL: http://searxng:8080
+      # BRAVE_API_KEY: ${BRAVE_API_KEY:-}   # optional second search backend
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - models:/data/models           # OCR models for more scripts, downloaded once
+      # - ./files:/data/files:ro      # local files to read; add "--allow-dir /data/files"
+    # command: ["serve", "--host", "0.0.0.0", "--allow-dir", "/data/files"]
+    # command: ["serve", "--host", "0.0.0.0", "--firecrawl"]   # Firecrawl-compatible mode
+    depends_on:
+      - searxng
+    restart: unless-stopped
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?set SEARXNG_SECRET in .env}
+    volumes:
+      - ./docker/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    # no ports: only gleanly talks to it, inside the compose network
+    restart: unless-stopped
+
+volumes:
+  models:

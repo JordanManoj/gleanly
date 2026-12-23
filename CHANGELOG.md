@@ -6,6 +6,16 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Container image `ghcr.io/jordanmanoj/gleanly` (amd64 and arm64, published on each
+  release from this one on): `gleanly serve` with PDF and OCR support, glyphly's base OCR
+  models included, runs as an unprivileged user, health check built in. Inside a
+  container the server listens on all interfaces, so it needs `GLEANLY_API_KEY` and
+  refuses to start without one. `compose.yaml` adds a private SearXNG instance for web
+  search without an API key; the API is published on 127.0.0.1 only. CI builds the image
+  and checks it on every push.
+
 ## [0.1.0a13] - 2026-12-23
 
 ### Added

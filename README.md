@@ -238,6 +238,10 @@ map, search; v1 and v2), so tools with a Firecrawl option built in (n8n, Dify, F
 Langflow, Firecrawl's SDKs) can use gleanly by changing their API URL. Options gleanly
 cannot honour are refused by name, not ignored.
 
+With Docker, `docker compose up -d` (from a checkout, after `cp docker/env.example .env`
+and setting the two values) runs the server with a private SearXNG for web search without
+an API key; the image is `ghcr.io/jordanmanoj/gleanly` from the next release on.
+
 Tavily-compatible search and extract are served too, at `/tavily/search` and
 `/tavily/extract`: set a Tavily client's API base URL to `http://127.0.0.1:8787/tavily`.
 Results come from gleanly's free search backends, each page loaded and scored. See
