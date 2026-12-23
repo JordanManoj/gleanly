@@ -236,7 +236,11 @@ for its pages) return the same JSON as the MCP tools. Same safety rules; it list
 `gleanly serve --firecrawl` answers in Firecrawl's API format instead (scrape, crawl,
 map, search; v1 and v2), so tools with a Firecrawl option built in (n8n, Dify, Flowise,
 Langflow, Firecrawl's SDKs) can use gleanly by changing their API URL. Options gleanly
-cannot honour are refused by name, not ignored. See
+cannot honour are refused by name, not ignored.
+
+Tavily-compatible search and extract are served too, at `/tavily/search` and
+`/tavily/extract`: set a Tavily client's API base URL to `http://127.0.0.1:8787/tavily`.
+Results come from gleanly's free search backends, each page loaded and scored. See
 [the docs](https://jordanmanoj.github.io/gleanly/docs/guide/server/).
 
 ## LangChain
@@ -371,7 +375,8 @@ skill; Phase 3 (search) has a working v0, with tuned ranking next. Latest releas
 | Agent skill (`gleanly skill`), benchmark against Firecrawl | Done |
 | MCP server (`gleanly mcp`): load, crawl, map, search as tools | Done (v0) |
 | LangChain loaders and LlamaIndex reader with trust metadata | Done (v0) |
-| Firecrawl/Tavily-compatible server mode, trust-score calibration | Phase 4 |
+| HTTP server (`gleanly serve`), Firecrawl- and Tavily-compatible endpoints | Done (v0) |
+| Trust-score calibration | Phase 4 |
 
 ## Ethics by design
 

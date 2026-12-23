@@ -6,8 +6,9 @@
 
 Endpoints (JSON in, JSON out): ``POST /v1/load``, ``POST /v1/map``, ``POST /v1/search``,
 ``POST /v1/crawl`` (starts a job; ``GET /v1/crawl/{id}`` for its status and pages), and
-``GET /health``. The interactive API description is at ``/docs`` (OpenAPI at
-``/openapi.json``).
+``GET /health``. Tavily-compatible search and extract are served at ``/tavily/search``
+and ``/tavily/extract`` (see :mod:`gleanly.compat.tavily`). The interactive API
+description is at ``/docs`` (OpenAPI at ``/openapi.json``).
 
 Safety is the same as the MCP server's: robots.txt is always respected, only http(s) URLs
 are fetched, local files only inside ``--allow-dir`` folders, answers are size-capped and
@@ -186,7 +187,8 @@ def build_app(
 
     With ``firecrawl=True`` the app answers in Firecrawl's API format at ``/v1/...`` and
     ``/v2/...`` (see :mod:`gleanly.compat.firecrawl`) in place of gleanly's own API: the
-    paths overlap, and Firecrawl clients always call them at the root of the server."""
+    paths overlap, and Firecrawl clients always call them at the root of the server.
+    The Tavily-compatible ``/tavily/...`` endpoints are served in both cases."""
     try:
         from fastapi import APIRouter, Depends, FastAPI, Request
         from fastapi.responses import JSONResponse
@@ -220,14 +222,17 @@ def build_app(
     async def _api_error(_: Request, err: ApiError) -> JSONResponse:
         return JSONResponse({"error": err.error, "detail": err.detail}, status_code=err.status)
 
-    async def check_key(request: Request) -> None:
+    def key_matches(request: Request) -> bool:
         if key is None:
-            return
+            return True
         auth = request.headers.get("authorization", "")
         given = (
             auth[7:] if auth.lower().startswith("bearer ") else request.headers.get("x-api-key", "")
         )
-        if not hmac.compare_digest(given.encode(), key.encode()):
+        return hmac.compare_digest(given.encode(), key.encode())
+
+    async def check_key(request: Request) -> None:
+        if not key_matches(request):
             raise ApiError(
                 401, "Unauthorized", "Missing or wrong API key (Authorization: Bearer <key>)."
             )
@@ -357,6 +362,9 @@ def build_app(
             )
         return job.view()
 
+    from gleanly.compat.tavily import add_tavily_routes
+
+    add_tavily_routes(app, options=opts, key_matches=key_matches)
     if firecrawl:
         from gleanly.compat.firecrawl import add_firecrawl_routes
 

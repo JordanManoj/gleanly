@@ -22,6 +22,16 @@ All notable changes to gleanly are listed here. The format follows
   webhooks, external links, ignoring robots.txt) get a 400 naming the option. Answers
   carry an extra `gleanly` object (quality score, AI-use verdict). Own code, written
   from Firecrawl's API reference; checked with Firecrawl's Python client.
+- Tavily-compatible `POST /tavily/search` and `/tavily/extract` on `gleanly serve`
+  (next to gleanly's own API and to `--firecrawl`), so tools built for Tavily work with
+  a local gleanly by setting their API base URL to `http://127.0.0.1:8787/tavily`.
+  Search uses gleanly's backends (Wikipedia keyless, Brave, SearXNG) and loads every
+  result; `content` is the passages of the cleaned page that best match the query.
+  Supported: `max_results`, `chunks_per_source`, `include_raw_content` (markdown or
+  text), domain filters, extract `query` and `format`. AI-written answers, images, news
+  and finance topics, date filters and exact match get a 400 naming the option. Results
+  carry an extra `gleanly` object (quality score, AI-use verdict). Own code, written
+  from Tavily's API reference; checked with Tavily's Python client.
 
 ## [0.1.0a12] - 2026-12-22
 
