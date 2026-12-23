@@ -18,6 +18,7 @@ The interactive API description is at <http://127.0.0.1:8787/docs> (OpenAPI at
 | Endpoint | What it does |
 | --- | --- |
 | `POST /v1/load` | One URL or allowed file as Markdown, with quality score, AI-use verdict + evidence (`include_blocks` adds every block's source location) |
+| `POST /v1/load-file?filename=scan.pdf` | A file sent as the request body (PDF, scan or photo, HTML, text; at most 50 MB) as Markdown with the same report; the file is deleted once read |
 | `POST /v1/map` | A site's page URLs (sitemaps + links), without content |
 | `POST /v1/search` | Web search; every result is loaded and scored |
 | `POST /v1/crawl` | Starts a crawl of a site section (at most 100 pages) and returns a job id |

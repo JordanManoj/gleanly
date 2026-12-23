@@ -4,8 +4,9 @@
     gleanly serve                          # http://127.0.0.1:8787, docs at /docs
     gleanly serve --allow-dir ~/papers     # also lets callers read files in ~/papers
 
-Endpoints (JSON in, JSON out): ``POST /v1/load``, ``POST /v1/map``, ``POST /v1/search``,
-``POST /v1/crawl`` (starts a job; ``GET /v1/crawl/{id}`` for its status and pages), and
+Endpoints (JSON in, JSON out): ``POST /v1/load``, ``POST /v1/load-file`` (a file's bytes
+in the body: PDFs, scans, HTML), ``POST /v1/map``, ``POST /v1/search``, ``POST /v1/crawl``
+(starts a job; ``GET /v1/crawl/{id}`` for its status and pages), and
 ``GET /health``. Tavily-compatible search and extract are served at ``/tavily/search``
 and ``/tavily/extract`` (see :mod:`gleanly.compat.tavily`). The interactive API
 description is at ``/docs`` (OpenAPI at ``/openapi.json``).
@@ -23,6 +24,8 @@ import asyncio
 import hmac
 import ipaddress
 import os
+import re
+import tempfile
 import time
 import uuid
 from collections import OrderedDict
@@ -49,6 +52,7 @@ from gleanly.serving import (
 API_KEY_ENV = "GLEANLY_API_KEY"
 DEFAULT_PORT = 8787
 MAX_RUNNING_CRAWLS = 4
+MAX_UPLOAD_BYTES = 50 * 1024 * 1024  # POST /v1/load-file
 MAX_KEPT_JOBS = 100  # finished crawl jobs kept for GET, oldest dropped first
 JOB_TTL_S = 3600.0  # finished jobs are forgotten after an hour
 
@@ -177,6 +181,21 @@ class ApiError(Exception):
         return cls(status, type(exc).__name__, str(exc))
 
 
+_UNSAFE_NAME = re.compile(r"[^\w.\- ]+")
+
+
+def _upload_name(filename: str) -> str:
+    """A safe file name for an upload; refuses types gleanly does not read."""
+    from gleanly.client import _FILE_SUFFIXES
+
+    name = _UNSAFE_NAME.sub("_", Path(filename.replace("\\", "/")).name).strip(" .")
+    suffix = Path(name).suffix.lower()
+    if not name or suffix not in _FILE_SUFFIXES:
+        kinds = ", ".join(sorted(_FILE_SUFFIXES))
+        raise ApiError(400, "UnsupportedFile", f"filename must end in one of: {kinds}.")
+    return name[-120:]
+
+
 def build_app(
     allow_dirs: Sequence[str | Path] = (),
     options: LoadOptions | None = None,
@@ -198,6 +217,7 @@ def build_app(
         ) from exc
 
     from gleanly import acrawl, aload, amap, asearch
+    from gleanly import load as load_sync
 
     dirs = [Path(d).expanduser().resolve() for d in allow_dirs]
     for d in dirs:
@@ -260,6 +280,48 @@ def build_app(
         except (AcquisitionError, SourceRefused) as exc:
             raise ApiError.of(exc) from exc
         return document_json(doc, max_chars=body.max_chars, include_blocks=body.include_blocks)
+
+    @own.post("/v1/load-file", dependencies=auth)
+    async def load_file(
+        request: Request,
+        filename: str,
+        full_page: bool = False,
+        include_blocks: bool = False,
+        include_comments: bool = False,
+        include_references: bool = False,
+        max_chars: int = 40_000,
+    ) -> dict[str, Any]:
+        """A file sent in the request body (a PDF, a scan or photo, HTML, text) as clean
+        Markdown with its quality score and AI-use verdict. ``filename`` (e.g. ``scan.pdf``)
+        tells gleanly the type. At most 50 MB; the file is deleted once read."""
+        name = _upload_name(filename)
+        size = int(request.headers.get("content-length") or 0)
+        if size > MAX_UPLOAD_BYTES:
+            raise ApiError(413, "TooLarge", f"Files up to {MAX_UPLOAD_BYTES // 2**20} MB.")
+        data = bytearray()
+        async for chunk in request.stream():
+            data += chunk
+            if len(data) > MAX_UPLOAD_BYTES:
+                raise ApiError(413, "TooLarge", f"Files up to {MAX_UPLOAD_BYTES // 2**20} MB.")
+        if not data:
+            raise ApiError(400, "EmptyFile", "Send the file's bytes as the request body.")
+        with tempfile.TemporaryDirectory(prefix="gleanly-upload-") as tmp:
+            path = Path(tmp) / name
+            path.write_bytes(bytes(data))
+            try:
+                # files are read and OCR'd on a worker thread, so the server keeps answering
+                doc = await asyncio.to_thread(
+                    load_sync,
+                    str(path),
+                    opts,
+                    only_main_content=not full_page,
+                    include_comments=include_comments,
+                    include_references=include_references,
+                )
+            except AcquisitionError as exc:
+                raise ApiError.of(exc) from exc
+        doc = doc.model_copy(update={"source": name, "url": None})
+        return document_json(doc, max_chars=max_chars, include_blocks=include_blocks)
 
     @own.post("/v1/map", dependencies=auth)
     async def map_site(body: MapRequest) -> dict[str, Any]:

@@ -183,3 +183,12 @@ def test_compare_support_and_coverage() -> None:
     support, coverage = compare(words("the board met"), words("the board met again today"))
     assert support == 1.0
     assert coverage == 0.6
+
+
+def test_numbers_with_full_stops_stay_one_word(tmp_path: Path) -> None:
+    # A "." is small and sits low; the character after it is not a new line.
+    text = "Paragraph 1.1: anemones shelter in rocky pools. Section 2.3.4 and 3.14 stay whole."
+    doc = load_single(tmp_path, Page(flow([(text, 11, False)])))
+    assert "Paragraph 1.1: anemones" in doc.markdown
+    assert "2.3.4" in doc.markdown
+    assert "3.14" in doc.markdown

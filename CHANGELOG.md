@@ -8,6 +8,14 @@ All notable changes to gleanly are listed here. The format follows
 
 ### Added
 
+- `POST /v1/load-file?filename=...` on `gleanly serve`: send a file's bytes (PDF, scan or
+  photo, HTML, text; at most 50 MB) and get the same Markdown and report as `/v1/load`, so
+  workflow tools can pass on uploads and attachments without a shared folder. The file is
+  read on a worker thread and deleted at once; only its base name is kept.
+- n8n workflow `examples/n8n/gleanly-scan-to-notion.json`: an upload form → gleanly (OCR for
+  scans) → a Notion page with the text, headings and lists, and a note with the quality
+  score and AI-use verdict; long documents are added 100 blocks at a time.
+
 - Container image `ghcr.io/jordanmanoj/gleanly` (amd64 and arm64, published on each
   release from this one on): `gleanly serve` with PDF and OCR support, glyphly's base OCR
   models included, runs as an unprivileged user, health check built in. Inside a
@@ -23,6 +31,14 @@ All notable changes to gleanly are listed here. The format follows
   keep usable pages, store chunks with their source URL, quality score and AI-use verdict
   in Qdrant through a local embedding model (Ollama). Checked in n8n on gleanly's own docs:
   20 pages, 48 chunks, questions retrieve the right pages.
+
+### Fixed
+
+- PDFs: a number such as "1.1", "e.g." or "3.14" was split into two words, and often two
+  paragraphs, because the character after a full stop looked like a jump to a new line (a
+  "." is small and sits low). The line check now measures against the word's tallest
+  character. On 8 school textbook PDFs, 27 split numbers -> 0, about 10% fewer broken
+  paragraphs, the same text otherwise.
 
 ## [0.1.0a13] - 2026-12-23
 

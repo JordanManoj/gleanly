@@ -139,9 +139,11 @@ def _page_words(page: Any, height: float) -> list[Word]:
                 continue
             box = tp.get_charbox(i)
             if chars:  # a vertical jump inside a "word" is really a new line
-                pb = chars[-1][1]
-                line_h = max(pb[3] - pb[1], 1.0)
-                if abs((box[1] + box[3]) / 2 - (pb[1] + pb[3]) / 2) > 0.8 * line_h:
+                # measured against the word's tallest character, not the last one: a full
+                # stop is small and sits low, so "1.1" must not jump after the "."
+                tall = max(chars, key=lambda c: c[1][3] - c[1][1])[1]
+                line_h = max(tall[3] - tall[1], box[3] - box[1], 1.0)
+                if abs((box[1] + box[3]) / 2 - (tall[1] + tall[3]) / 2) > 0.8 * line_h:
                     flush(True)
             size = float(raw.FPDFText_GetFontSize(tp.raw, i))
             chars.append((ch, box, size, _is_bold(raw, tp.raw, i, buf)))

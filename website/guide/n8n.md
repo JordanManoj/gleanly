@@ -83,6 +83,35 @@ Asking "How do I run gleanly with Docker and SearXNG?" returned the server guide
 pages. To chat with the result, connect n8n's **AI Agent** node with a chat model and the
 Qdrant Vector Store node in "retrieve as tool" mode on the same collection.
 
+## Scan or PDF to a Notion page
+
+[gleanly-scan-to-notion.json](https://github.com/JordanManoj/gleanly/blob/main/examples/n8n/gleanly-scan-to-notion.json)
+gives you a small web form: upload a scan, a photo of a page or a PDF, and it becomes a
+new Notion page with the text, read by gleanly (OCR by glyphly for scans and photos, no
+Tesseract needed).
+
+1. **Upload a scan**: n8n's form (open the form URL shown in this node).
+2. **gleanly: read the file**: sends the file to `POST /v1/load-file`.
+3. **Settings**: the Notion page the new pages go under.
+4. **Notion blocks**: turns the Markdown into Notion headings, paragraphs and list items,
+   with a note on top: file name, words, quality score, AI-use verdict and how it was read.
+5. **Notion: create page** and **Notion: add blocks**: creates the page; long documents are
+   added in batches of 100 blocks, as Notion requires.
+
+Setup in Notion: create an internal integration at
+[notion.so/profile/integrations](https://www.notion.so/profile/integrations), copy its
+token, and share the page that should hold the scans with the integration (page menu →
+Connections). In n8n add a **Header Auth** credential named `Notion integration token` with
+Name `Authorization` and Value `Bearer <token>`, and paste the page's ID (the last part of
+its URL) into **Settings**.
+
+The form is one way in: any n8n node that outputs a file (Gmail attachments, Google Drive,
+Dropbox, a folder watcher) can feed the **gleanly: read the file** node instead.
+
+Checked by sending files through the form in n8n to a stand-in for Notion's API that
+enforces its limits: a photographed paragraph (read by OCR) became a page of two blocks,
+and a 14-page PDF a page of 100 blocks plus two more batches (100 and 67).
+
 ## Other calls
 
 Use the same HTTP Request node (method POST, the credential above, a JSON body):
@@ -90,6 +119,7 @@ Use the same HTTP Request node (method POST, the credential above, a JSON body):
 | URL | Body | Returns |
 | --- | --- | --- |
 | `http://gleanly:8787/v1/load` | `{"source": "https://example.com/article"}` | One page or PDF as Markdown with quality and AI-use verdict |
+| `http://gleanly:8787/v1/load-file?filename=report.pdf` | The file itself (body content type "n8n Binary File") | The file as Markdown with quality and AI-use verdict |
 | `http://gleanly:8787/v1/map` | `{"url": "https://docs.example.com"}` | A site's page URLs |
 | `http://gleanly:8787/v1/crawl` | `{"url": "https://docs.example.com/guide/", "limit": 20}` | A job id; `GET /v1/crawl/<id>` until `status` is `completed` |
 | `http://gleanly:8787/tavily/search` | `{"query": "...", "max_results": 5}` | Results in Tavily's format |

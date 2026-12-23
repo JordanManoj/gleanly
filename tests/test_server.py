@@ -205,3 +205,33 @@ def test_cli_serve_errors(
     assert "not a folder" in capsys.readouterr().err
     assert main(["serve", "--host", "0.0.0.0"]) == 2
     assert "GLEANLY_API_KEY" in capsys.readouterr().err
+
+
+async def test_load_file_from_the_request_body() -> None:
+    html = Path("tests/fixtures/article.html").read_bytes()
+    async with _client(build_app([], OPTS)) as c:
+        r = await c.post("/v1/load-file", params={"filename": "../../etc/guide.html"}, content=html)
+        assert r.status_code == 200
+        body = r.json()
+        assert body["source"] == "guide.html"  # only the base name is kept
+        assert body["url"] is None
+        assert "Tide Pools" in body["markdown"]
+        assert body["quality"]["score"] > 0
+        r = await c.post("/v1/load-file", params={"filename": "notes.txt"}, content=b"Plain notes.")
+        assert "Plain notes." in r.json()["markdown"]
+        r = await c.post("/v1/load-file", params={"filename": "tool.exe"}, content=b"MZ")
+        assert r.status_code == 400
+        assert r.json()["error"] == "UnsupportedFile"
+        r = await c.post("/v1/load-file", params={"filename": "empty.pdf"}, content=b"")
+        assert r.status_code == 400
+        assert (await c.post("/v1/load-file", content=html)).status_code == 422  # no filename
+
+
+async def test_load_file_size_cap_and_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("gleanly.server.MAX_UPLOAD_BYTES", 1000)
+    async with _client(build_app([], OPTS, api_key="s3cret")) as c:
+        r = await c.post("/v1/load-file", params={"filename": "a.txt"}, content=b"x")
+        assert r.status_code == 401
+    async with _client(build_app([], OPTS, api_key="s3cret"), {"X-API-Key": "s3cret"}) as c:
+        r = await c.post("/v1/load-file", params={"filename": "a.txt"}, content=b"x" * 2000)
+        assert r.status_code == 413
