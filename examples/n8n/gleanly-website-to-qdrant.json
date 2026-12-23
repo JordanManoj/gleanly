@@ -1,0 +1,508 @@
+{
+  "id": "GleanlySiteToQdr",
+  "name": "gleanly: website to vector database (Qdrant, AI use checked)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7a2e9b10-0001-4c3a-8e21-000000000001",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "u",
+              "name": "start_url",
+              "value": "https://jordanmanoj.github.io/gleanly/docs/",
+              "type": "string"
+            },
+            {
+              "id": "l",
+              "name": "max_pages",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "d",
+              "name": "max_depth",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "q",
+              "name": "min_quality",
+              "value": 0.6,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7a2e9b10-0002-4c3a-8e21-000000000002",
+      "name": "Site settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://gleanly:8787/v1/crawl",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.start_url, limit: $json.max_pages, max_depth: $json.max_depth, max_chars_per_page: 200000 }) }}",
+        "options": {}
+      },
+      "id": "7a2e9b10-0003-4c3a-8e21-000000000003",
+      "name": "Start crawl",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "GleanlyApiKey001",
+          "name": "gleanly API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 5
+      },
+      "id": "7a2e9b10-0004-4c3a-8e21-000000000004",
+      "name": "Wait 5 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "webhookId": "9c1d7f62-5b0e-4f7a-a6f3-2d4c8e1b7a01"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://gleanly:8787/v1/crawl/{{ $('Start crawl').first().json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "7a2e9b10-0005-4c3a-8e21-000000000005",
+      "name": "Crawl status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "GleanlyApiKey001",
+          "name": "gleanly API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "r",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7a2e9b10-0006-4c3a-8e21-000000000006",
+      "name": "Still running?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7a2e9b10-0007-4c3a-8e21-000000000007",
+      "name": "Crawl failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ 'gleanly crawl failed: ' + $json.error }}"
+      },
+      "id": "7a2e9b10-0008-4c3a-8e21-000000000008",
+      "name": "Stop: crawl failed",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "pages",
+        "options": {}
+      },
+      "id": "7a2e9b10-0009-4c3a-8e21-000000000009",
+      "name": "One item per page",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a",
+              "leftValue": "={{ $json.compliance.ai_use }}",
+              "rightValue": "disallowed",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "q",
+              "leftValue": "={{ $json.quality.score }}",
+              "rightValue": "={{ $('Site settings').first().json.min_quality }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7a2e9b10-0010-4c3a-8e21-000000000010",
+      "name": "Keep usable pages",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gleanly_site"
+        },
+        "embeddingBatchSize": 50,
+        "options": {}
+      },
+      "id": "7a2e9b10-0011-4c3a-8e21-000000000011",
+      "name": "Qdrant: store pages",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        2000,
+        200
+      ],
+      "credentials": {
+        "qdrantApi": {
+          "id": "QdrantLocal00001",
+          "name": "Qdrant (local)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "nomic-embed-text:latest"
+      },
+      "id": "7a2e9b10-0012-4c3a-8e21-000000000012",
+      "name": "Embeddings (Ollama)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        1960,
+        420
+      ],
+      "credentials": {
+        "ollamaApi": {
+          "id": "OllamaLocal00001",
+          "name": "Ollama (local)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "json",
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.markdown }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "url",
+                "value": "={{ $json.url }}"
+              },
+              {
+                "name": "title",
+                "value": "={{ $json.metadata.title }}"
+              },
+              {
+                "name": "quality",
+                "value": "={{ $json.quality.score }}"
+              },
+              {
+                "name": "ai_use",
+                "value": "={{ $json.compliance.ai_use }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "7a2e9b10-0013-4c3a-8e21-000000000013",
+      "name": "Page text + source",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        2160,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 1500,
+        "chunkOverlap": 150,
+        "options": {}
+      },
+      "id": "7a2e9b10-0014-4c3a-8e21-000000000014",
+      "name": "Split into chunks",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        2260,
+        620
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Site settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Site settings": {
+      "main": [
+        [
+          {
+            "node": "Start crawl",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start crawl": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 s": {
+      "main": [
+        [
+          {
+            "node": "Crawl status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crawl status": {
+      "main": [
+        [
+          {
+            "node": "Still running?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still running?": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crawl failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crawl failed?": {
+      "main": [
+        [
+          {
+            "node": "Stop: crawl failed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "One item per page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per page": {
+      "main": [
+        [
+          {
+            "node": "Keep usable pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep usable pages": {
+      "main": [
+        [
+          {
+            "node": "Qdrant: store pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings (Ollama)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant: store pages",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page text + source": {
+      "ai_document": [
+        [
+          {
+            "node": "Qdrant: store pages",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split into chunks": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Page text + source",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

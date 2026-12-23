@@ -19,6 +19,10 @@ All notable changes to gleanly are listed here. The format follows
   every page loaded → pages with AI use disallowed or a low quality score dropped →
   clean Markdown with the evidence. Checked by running it in n8n against the container.
   Guide: "Use gleanly in n8n" in the docs.
+- n8n workflow `examples/n8n/gleanly-website-to-qdrant.json`: crawl a site with gleanly,
+  keep usable pages, store chunks with their source URL, quality score and AI-use verdict
+  in Qdrant through a local embedding model (Ollama). Checked in n8n on gleanly's own docs:
+  20 pages, 48 chunks, questions retrieve the right pages.
 
 ## [0.1.0a13] - 2026-12-23
 

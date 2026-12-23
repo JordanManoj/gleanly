@@ -73,6 +73,10 @@ includes none of its code, and it runs unmodified (its settings file only turns 
 JSON output). Anyone who offers that SearXNG to other people over a network should read
 its license.
 
+The n8n examples in `examples/n8n/` use other programs as separate services, chosen and
+run by the user, none of them part of gleanly: n8n (Sustainable Use License),
+Qdrant (Apache-2.0), Ollama (MIT) with the nomic-embed-text model (Apache-2.0).
+
 ## Development only (not shipped)
 
 | Package | License |

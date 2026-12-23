@@ -40,6 +40,49 @@ Run with the question "how do tide pools form", it returned five pages (Wikipedi
 Conservancy, a university marine institute, ...) with quality scores between 0.96 and
 0.98; raising the lowest score to 0.97 kept three of them.
 
+## Website to vector database (Qdrant)
+
+[gleanly-website-to-qdrant.json](https://github.com/JordanManoj/gleanly/blob/main/examples/n8n/gleanly-website-to-qdrant.json)
+turns a website into a searchable knowledge base for an AI chatbot, all on your machine:
+
+1. **Site settings**: the start URL, how many pages, how deep, the lowest quality score.
+2. **Start crawl** / **Wait 5 s** / **Crawl status** / **Still running?**: starts a gleanly
+   crawl (robots.txt respected, at most 100 pages) and checks it every 5 seconds until it
+   is done; **Crawl failed?** stops the workflow with gleanly's reason.
+3. **One item per page** and **Keep usable pages**: pages whose AI-use verdict is
+   `disallowed` or whose quality score is too low are left out.
+4. **Qdrant: store pages**: each page is split into chunks of about 1,500 characters,
+   turned into vectors by a local embedding model (Ollama, `nomic-embed-text`), and stored
+   in the Qdrant collection `gleanly_site`, with the page's URL, title, quality score and
+   AI-use verdict on every chunk, so answers can cite their source.
+
+It needs two more services in the same Docker Compose setup:
+
+```yaml
+  qdrant:
+    image: docker.io/qdrant/qdrant
+    volumes:
+      - qdrant_data:/qdrant/storage
+  ollama:
+    image: docker.io/ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama
+# and under volumes:  qdrant_data:  ollama_data:
+```
+
+Then download the embedding model once with
+`docker compose exec ollama ollama pull nomic-embed-text`, and add two n8n credentials:
+**Qdrant API** (URL `http://qdrant:6333`, API key empty) and **Ollama** (base URL
+`http://ollama:11434`). To use a hosted embedding model instead, replace the
+**Embeddings (Ollama)** node; the rest stays the same.
+
+Run on gleanly's own documentation (20 pages, depth 2), it took about a minute and a half on
+a laptop: 20 pages loaded, none failed, quality scores 0.68 to 1.00, 48 chunks stored.
+Asking "How do I run gleanly with Docker and SearXNG?" returned the server guide first;
+"Which OCR languages does glyphly beat Tesseract in?" returned the glyphly and benchmark
+pages. To chat with the result, connect n8n's **AI Agent** node with a chat model and the
+Qdrant Vector Store node in "retrieve as tool" mode on the same collection.
+
 ## Other calls
 
 Use the same HTTP Request node (method POST, the credential above, a JSON body):
