@@ -85,6 +85,7 @@ says no, you get a clear explanation instead.
 
 ## Latest updates
 
+- [gleanly 0.1.0a13: a local server that speaks Firecrawl and Tavily](updates/posts/2026-12-23-gleanly-0-1-0a13.md) (23 Dec 2026)
 - [gleanly 0.1.0a12: footnotes off by default, recipes from the page](updates/posts/2026-12-22-gleanly-0-1-0a12.md) (22 Dec 2026)
 - [gleanly 0.1.0a11: recipe sites, shop tabs and footnotes](updates/posts/2026-12-21-gleanly-0-1-0a11.md) (21 Dec 2026)
 - [gleanly 0.1.0a10: whole recipes and product descriptions](updates/posts/2026-12-20-gleanly-0-1-0a10.md) (20 Dec 2026)

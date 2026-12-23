@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a13] - 2026-12-23
+
 ### Added
 
 - `gleanly serve` (extra `gleanly[server]`: FastAPI + uvicorn): a local HTTP API for
