@@ -363,8 +363,9 @@ Every number can be re-run with one command; see
 
 Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the agent
 skill; Phase 3 (search) has a working v0, with tuned ranking next. A local HTTP server
-(`gleanly serve`) answers in gleanly's own, Firecrawl's and Tavily's API formats.
-Latest release: 0.1.0a13 on [PyPI](https://pypi.org/project/gleanly/). See
+(`gleanly serve`) answers in gleanly's own, Firecrawl's and Tavily's API formats, and
+runs from a Docker image (`ghcr.io/jordanmanoj/gleanly`) with ready-made n8n workflows.
+Latest release: 0.1.0a14 on [PyPI](https://pypi.org/project/gleanly/). See
 [docs/status.md](https://github.com/JordanManoj/gleanly/blob/main/docs/status.md).
 
 | Capability | Status |

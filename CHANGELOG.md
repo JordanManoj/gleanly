@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a14] - 2026-12-24
+
 ### Added
 
 - `POST /v1/load-file?filename=...` on `gleanly serve`: send a file's bytes (PDF, scan or
@@ -15,7 +17,6 @@ All notable changes to gleanly are listed here. The format follows
 - n8n workflow `examples/n8n/gleanly-scan-to-notion.json`: an upload form → gleanly (OCR for
   scans) → a Notion page with the text, headings and lists, and a note with the quality
   score and AI-use verdict; long documents are added 100 blocks at a time.
-
 - Container image `ghcr.io/jordanmanoj/gleanly` (amd64 and arm64, published on each
   release from this one on): `gleanly serve` with PDF and OCR support, glyphly's base OCR
   models included, runs as an unprivileged user, health check built in. Inside a
