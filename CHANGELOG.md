@@ -6,6 +6,17 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Search ranking v1: a page scores by where the question's words come together (best 30-
+  and 80-word passage, names and numbers counting double), its title and the fused rank,
+  weighted by its trust score. Chosen on SimpleQA dev questions with
+  `bench/search_tune.py`, which records every candidate page once and compares rankings
+  offline. Held out (100 questions): right page first 0.46 -> 0.55, top 3 0.58 -> 0.63, top
+  5 0.61 -> 0.64, which is the ceiling (the answer is in one of the 10 fetched pages for
+  64%). `SearchResult.relevance` is now this match (0-1). New helpers in `gleanly.search`:
+  `passage`, `title_match`, `text_match`.
+
 ## [0.1.0a14] - 2026-12-24
 
 ### Added

@@ -7,7 +7,7 @@ import pytest
 import respx
 
 from gleanly import Client
-from gleanly.search import relevance, search_with
+from gleanly.search import passage, relevance, search_with, text_match, title_match
 from gleanly.search.backends import Brave, RawHit, SearchBackendError, SearXNG, Wikipedia
 from gleanly.search.fusion import fuse, normalise_url
 
@@ -77,6 +77,25 @@ def test_relevance() -> None:
 
 
 # --------------------------------------------------------------------------- backends
+def test_passage_rewards_query_words_close_together() -> None:
+    q = "When did the Nepal Tourism Board open its office?"
+    near = "The Nepal Tourism Board opened its first office in 1998."
+    far = "Nepal is a country. " + "Filler words go here. " * 40 + "A tourism board met."
+    assert passage(q, near, 30) > passage(q, far, 30)
+    assert passage(q, far, 30) < passage(q, far, 2000)  # whole page: every word is there
+    assert passage(q, "", 30) == 0.0
+    # names count double: "Nepal" alone beats the common word "office" alone
+    assert passage(q, "Nepal", 30) > passage(q, "office", 30)
+
+
+def test_title_and_text_match() -> None:
+    q = "Who founded the Nepal Tourism Board?"
+    assert title_match(q, "Nepal Tourism Board") > title_match(q, "Board games")
+    good = text_match(q, "Nepal Tourism Board", "The Nepal Tourism Board was founded by X.")
+    bad = text_match(q, "Kathmandu", "Kathmandu is a city with many founders of boards.")
+    assert 0 <= bad < good <= 1
+
+
 async def test_wikipedia_backend(mock_http: respx.MockRouter) -> None:
     route = _wiki_api(mock_http, ["Tide pool", "Rock pool (film)"])
     async with Client(min_delay=0) as c:

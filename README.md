@@ -321,8 +321,11 @@ gleanly search "tide pool animals" -n 5 --exclude-disallowed
 Backends use official APIs only: Wikipedia (no key), Brave Search (`BRAVE_API_KEY`) and
 your own SearXNG instance (`SEARXNG_URL`). Results from several engines are merged with
 reciprocal rank fusion, then every page is fetched through `load()` (robots.txt, rate
-limits, trust score, AI-use verdict, provenance). Ranking v0 combines query relevance,
-the fused rank and the page's trust score; it will be tuned on a search benchmark.
+limits, trust score, AI-use verdict, provenance). Ranking v1 scores where the question's
+words come together on the page (names and numbers count double), the title and the fused
+rank, weighted by the page's trust score. Tuned on a search benchmark (SimpleQA): on its
+held-out questions the right page comes first for 55% of questions (v0: 46%), and is in
+the top 5 whenever any fetched page holds the answer.
 
 **Source agreement (experimental):** `resp.agreement` lists numeric and date facts that
 two or more results agree on (`corroborated`) or contradict (`conflicts`), each quoting
@@ -362,7 +365,7 @@ Every number can be re-run with one command; see
 ## Status
 
 Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the agent
-skill; Phase 3 (search) has a working v0, with tuned ranking next. A local HTTP server
+skill; Phase 3 (search) works, with ranking tuned on a search benchmark. A local HTTP server
 (`gleanly serve`) answers in gleanly's own, Firecrawl's and Tavily's API formats, and
 runs from a Docker image (`ghcr.io/jordanmanoj/gleanly`) with ready-made n8n workflows.
 Latest release: 0.1.0a14 on [PyPI](https://pypi.org/project/gleanly/). See
@@ -378,7 +381,7 @@ Latest release: 0.1.0a14 on [PyPI](https://pypi.org/project/gleanly/). See
 | Quality report + trust score | Done (v0, uncalibrated) |
 | Native PDFs (`gleanly[pdf]`): headings, lists, page + bounding-box provenance, running headers removed | Done (v0) |
 | OCR for images and scanned PDF pages (`gleanly[ocr]`, glyphly; Tesseract optional): columns and tables in reading order, 34 languages measured on real scans (Latin, Cyrillic, Greek, Arabic, Persian, Hebrew, Indian scripts, Thai, CJK), OCR confidence in the trust score | Done (v0) |
-| `search()`: Wikipedia, Brave, SearXNG; rank fusion; every hit fetched and scored; source agreement (experimental) | Done (v0); tuned ranking and cross-encoder reranking next |
+| `search()`: Wikipedia, Brave, SearXNG; rank fusion; every hit fetched and scored; source agreement (experimental) | Done; ranking v1 tuned on SimpleQA; better retrieval and claim-level agreement next |
 | Crawl (links + sitemaps, scope, depth, include/exclude), map, full-page mode, page links | Done (v0) |
 | Agent skill (`gleanly skill`), benchmark against Firecrawl | Done |
 | MCP server (`gleanly mcp`): load, crawl, map, search as tools | Done (v0) |

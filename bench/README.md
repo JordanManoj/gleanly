@@ -726,5 +726,31 @@ Adopted: names and numbers (simplest, best at 1 and 5). Held-out, 100 questions:
 | **names and numbers** | **0.460** | **0.600** | **0.650** | **0.760** | 6.6 |
 
 Slower because the better hits are longer pages. Next: the same benchmark for Brave /
-SearXNG and Tavily (each needs your own key or instance), then ranking weights tuned on dev.
+SearXNG and Tavily (each needs your own key or instance).
+
+**Ranking (which fetched page comes first).** `bench/search_tune.py` records every candidate
+once (up to 20 per question, each loaded like `search()` does; 200 dev and 100 held-out
+questions, cached in `bench/data/search/candidates/`), then compares rankings offline. The
+pages are those of the day of recording (2026-12-24): Wikipedia's search drifts, so the
+held-out v0 row below (0.61 at 5) differs from the 0.65 measured on 2026-12-16.
+
+Grid on dev: weights for the fused rank, whole-page relevance (v0), the best 30- and 80-word
+passage (query words close together; names and numbers count double), the title, and the
+trust floor; 10 or 20 pages fetched. Adopted (ranking v1): 0.25 rank (as 1 / log2(1 +
+position)), 0.5 page, 1 + 1 passages, 0.5 title, x (0.5 + 0.5 trust), 10 pages. Trust stays
+in although it changes nothing here (every page is Wikipedia, scored alike): on the open web
+it is the guard against low-quality pages. Fetching 20 pages instead of 10 added 2 points of
+recall for twice the time, and was not adopted.
+
+| answer in top k | dev @1 | @3 | @5 | held-out @1 | @3 | @5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wikipedia's own order | 0.485 | 0.540 | 0.560 | 0.520 | 0.600 | 0.620 |
+| ranking v0 | 0.440 | 0.555 | 0.590 | 0.460 | 0.580 | 0.610 |
+| **ranking v1** | **0.520** | **0.575** | **0.595** | **0.550** | **0.630** | **0.640** |
+| any of the 10 fetched pages (ceiling) | 0.600 | | | 0.640 | | |
+
+v0 put the right page first less often than Wikipedia's own order: whole-page word overlap
+favours long pages, which contain every common word somewhere. v1 reaches the ceiling at 5
+on held-out questions; what remains is retrieval (for a third of the questions no fetched
+page holds the answer), not ranking.
 

@@ -50,8 +50,8 @@ broken PDFs exists to benchmark the text-layer check.
 | `search` / `asearch` / `gleanly search`, `SearchResponse` model | done | Every result is a full `Document` |
 | Backends: Wikipedia (keyless), Brave (`BRAVE_API_KEY`), SearXNG (`SEARXNG_URL`) | done | Official APIs only |
 | Reciprocal rank fusion with URL normalisation | done | Pages several engines agree on rank higher |
-| Ranking v0: relevance + fusion, weighted by trust; `exclude_disallowed` | done | Hand-set weights; benchmark next |
-| Search benchmark, tuned ranking | next | |
+| Ranking v0: relevance + fusion, weighted by trust; `exclude_disallowed` | done | Replaced by v1 |
+| Search benchmark (`bench/search.py`), tuned ranking v1 (`bench/search_tune.py`) | done | Held out: right page first 0.46 -> 0.55, top 5 0.61 -> 0.64 (= ceiling) |
 | Cross-source agreement on numbers and dates (`SearchResponse.agreement`) | done (experimental) | Precision-first; live Wikipedia checks: 0 false conflicts on 3 of 4 queries |
 
 ## Later phases

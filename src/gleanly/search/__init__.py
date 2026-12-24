@@ -8,15 +8,18 @@ Pipeline:
 3. **Fetch** the top pages through the normal ``load()`` pipeline, so each result is a
    full :class:`~gleanly.models.Document`: clean Markdown, trust score, AI-use compliance
    verdict and block provenance. robots.txt and per-host rate limits apply as usual.
-4. **Rank** v0: lexical relevance of the page to the query, combined with the fused rank
-   and weighted by the page's trust score. Pages whose AI use is disallowed can be
-   dropped (``exclude_disallowed=True``). The weights are hand-set for now and will be
-   tuned on a search benchmark before they are relied on.
+4. **Rank** v1: how well the page matches the query (whole page, the best 30- and
+   80-word passage, the title; names and numbers count double), plus the fused rank,
+   weighted by the page's trust score. Pages whose AI use is disallowed can be dropped
+   (``exclude_disallowed=True``). Weights chosen on the search benchmark's dev questions
+   (``bench/search_tune.py``); on its held-out questions the answer is in the first
+   result for 55% (v0: 46%) and in the top 5 for 64% (v0: 61%; any order: 64%).
 """
 
 from __future__ import annotations
 
 import asyncio
+import math
 import re
 from collections.abc import Sequence
 from typing import Any
@@ -32,6 +35,7 @@ from gleanly.search.backends import (
     RawHit,
     SearchBackendError,
     default_backends,
+    key_terms,
 )
 from gleanly.search.fusion import fuse, normalise_url
 
@@ -41,10 +45,14 @@ _STOP_TEXT = (
     "when where which who why with does do did"
 )
 _STOP = frozenset(_STOP_TEXT.split())
-# Ranking v0 (hand-set; to be tuned on a search benchmark).
-W_RELEVANCE = 0.6
-W_FUSION = 0.4
+# Ranking v1, weights from bench/search_tune.py (SimpleQA dev questions).
+W_FUSION = 0.25  # x 1 / log2(1 + position in the fused list)
+W_RELEVANCE = 0.5  # whole page + title, see relevance()
+W_PASSAGE_SHORT = 1.0  # best 30-word passage
+W_PASSAGE_LONG = 1.0  # best 80-word passage
+W_TITLE = 0.5
 TRUST_FLOOR = 0.5  # score is scaled by TRUST_FLOOR + (1 - TRUST_FLOOR) * trust
+_W_TEXT = W_RELEVANCE + W_PASSAGE_SHORT + W_PASSAGE_LONG + W_TITLE
 
 
 def _stem(t: str) -> str:
@@ -70,6 +78,58 @@ def relevance(query: str, title: str, text: str) -> float:
     in_body = sum(t in body for t in q) / len(q)
     in_title = sum(t in head for t in q) / len(q)
     return (in_body + 0.5 * in_title) / 1.5
+
+
+def _weights(query: str) -> dict[str, float]:
+    """The query's terms; names and numbers (see key_terms) count double."""
+    keys = set(_terms(key_terms(query)))
+    return {t: (2.0 if t in keys else 1.0) for t in _terms(query)}
+
+
+def passage(query: str, text: str, window: int = 50) -> float:
+    """0-1: weighted share of the query's terms inside the best window of ``window`` words.
+
+    A long page contains every common word somewhere; the answer usually sits where the
+    question's words come together.
+    """
+    w = _weights(query)
+    total = sum(w.values())
+    if not total:
+        return 0.0
+    toks = _terms(text)
+    counts: dict[str, int] = {}
+    best = cur = 0.0
+    for i, t in enumerate(toks):
+        if t in w:
+            counts[t] = counts.get(t, 0) + 1
+            if counts[t] == 1:
+                cur += w[t]
+        if i >= window:
+            old = toks[i - window]
+            if old in w:
+                counts[old] -= 1
+                if counts[old] == 0:
+                    cur -= w[old]
+        best = max(best, cur)
+    return best / total
+
+
+def title_match(query: str, title: str) -> float:
+    """0-1: weighted share of the query's terms in the title."""
+    w = _weights(query)
+    head = set(_terms(title))
+    return sum(v for t, v in w.items() if t in head) / (sum(w.values()) or 1.0)
+
+
+def text_match(query: str, title: str, text: str) -> float:
+    """0-1: ranking v1's match of a page to the query (without rank or trust)."""
+    score = (
+        W_RELEVANCE * relevance(query, title, text)
+        + W_PASSAGE_SHORT * passage(query, text, 30)
+        + W_PASSAGE_LONG * passage(query, text, 80)
+        + W_TITLE * title_match(query, title)
+    )
+    return score / _W_TEXT
 
 
 def _resolve(backends: Sequence[str | Backend] | None) -> list[Backend]:
@@ -106,18 +166,18 @@ async def _query_all(
 
 
 def _rank(query: str, results: list[SearchResult]) -> None:
-    top = max((r.hit.fused_score for r in results), default=0.0) or 1.0
-    for r in results:
-        fusion = r.hit.fused_score / top
+    """Score and sort ``results``, which arrive in fused order (best first)."""
+    for position, r in enumerate(results, start=1):
+        fusion = 1.0 / math.log2(1 + position)
         doc = r.document
         if doc is None:
-            rel = relevance(query, r.hit.title, r.hit.snippet)
+            match = text_match(query, r.hit.title, r.hit.snippet)
             trust = 0.0
         else:
-            rel = relevance(query, doc.metadata.title or r.hit.title, doc.markdown)
+            match = text_match(query, doc.metadata.title or r.hit.title, doc.markdown)
             trust = doc.quality.score
-        r.relevance = round(rel, 3)
-        base = W_RELEVANCE * rel + W_FUSION * fusion
+        r.relevance = round(match, 3)
+        base = (W_FUSION * fusion + _W_TEXT * match) / (W_FUSION + _W_TEXT)
         r.score = round(base * (TRUST_FLOOR + (1 - TRUST_FLOOR) * trust), 4)
     results.sort(key=lambda r: -r.score)
 
@@ -206,4 +266,13 @@ def search(query: str, **kwargs: Any) -> SearchResponse:
     )
 
 
-__all__ = ["asearch", "normalise_url", "relevance", "search", "search_with"]
+__all__ = [
+    "asearch",
+    "normalise_url",
+    "passage",
+    "relevance",
+    "search",
+    "search_with",
+    "text_match",
+    "title_match",
+]
