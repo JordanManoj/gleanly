@@ -12,6 +12,7 @@ ranking and cross-checking happen in ``gleanly.search``.
 
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 from dataclasses import dataclass, field
@@ -24,6 +25,8 @@ import httpx
 from gleanly.errors import AcquisitionError
 
 _TAG = re.compile(r"<[^>]+>")
+LADDER_PAUSE = 0.3  # seconds between the queries of one question
+RETRY_PAUSE = 1.5  # seconds before asking again after the API refused
 
 
 _WORDQ = re.compile(r"\w[\w'.-]*")
@@ -49,6 +52,25 @@ def key_terms(query: str) -> str:
         return query
     names = [w for i, w in enumerate(words) if (i > 0 and w[0].isupper()) or w[0].isdigit()]
     return " ".join(names or [w for w in words if w.lower() not in _QSTOP]) or query
+
+
+def query_ladder(query: str) -> list[str]:
+    """Queries for an engine that needs every word to match, strictest first.
+
+    1. the names and numbers (:func:`key_terms`);
+    2. the same without the numbers ("Martha Rosler 2006" -> "Martha Rosler");
+    3. the same words joined with OR, so pages matching most of them still come back.
+
+    Later queries only fill up what the earlier ones left short. Measured on the search
+    benchmark (bench/search_tune.py, SimpleQA): the answer was in one of the first 10 pages
+    for 59% -> 68% of 200 dev questions and 66% -> 69% of 100 held-out ones; held-out
+    questions with no page at all 5 -> 0.
+    """
+    first = key_terms(query)
+    words = first.split()
+    names = " ".join(w for w in words if not w[0].isdigit())
+    either = " OR ".join(dict.fromkeys(w for w in words if w.lower() not in _QSTOP))
+    return list(dict.fromkeys(q for q in (first, names, either) if q.strip()))
 
 
 class SearchBackendError(AcquisitionError):
@@ -89,13 +111,14 @@ async def _get_json(
 
 @dataclass
 class Wikipedia:
-    """MediaWiki search API (https://www.mediawiki.org/wiki/API:Search). A question is
-    sent as its names and numbers (:func:`key_terms`)."""
+    """MediaWiki search API (https://www.mediawiki.org/wiki/API:Search). Its search needs
+    (almost) every word to match, so a question is sent as its names and numbers, with
+    looser queries filling up a short answer (:func:`query_ladder`)."""
 
     lang: str = "en"
     name: str = field(default="wikipedia", init=False)
 
-    async def search(self, client: httpx.AsyncClient, query: str, count: int) -> list[RawHit]:
+    async def _one(self, client: httpx.AsyncClient, query: str, count: int) -> list[RawHit]:
         base = f"https://{self.lang}.wikipedia.org"
         data = await _get_json(
             client,
@@ -103,7 +126,7 @@ class Wikipedia:
             params={
                 "action": "query",
                 "list": "search",
-                "srsearch": key_terms(query),  # its search needs (almost) every word
+                "srsearch": query,
                 "srlimit": str(min(count, 50)),
                 "format": "json",
                 "formatversion": "2",
@@ -112,7 +135,10 @@ class Wikipedia:
         )
         items = (data.get("query") or {}).get("search") if isinstance(data, dict) else None
         if not isinstance(items, list):
-            raise SearchBackendError("wikipedia: unexpected response shape")
+            error = data.get("error") if isinstance(data, dict) else None
+            code = error.get("code") if isinstance(error, dict) else None
+            detail = f" ({code})" if code else ""
+            raise SearchBackendError(f"wikipedia: unexpected response shape{detail}")
         hits = []
         for it in items:
             title = str(it.get("title") or "")
@@ -121,6 +147,35 @@ class Wikipedia:
             url = f"{base}/wiki/{quote(title.replace(' ', '_'), safe='()_,')}"
             hits.append(RawHit(url, title, _clean(it.get("snippet"))))
         return hits
+
+    async def _retry(self, client: httpx.AsyncClient, query: str, count: int) -> list[RawHit]:
+        """One query; asked again once after a pause when the API refuses (it sometimes
+        answers a quick series of requests with an error instead of results)."""
+        try:
+            return await self._one(client, query, count)
+        except SearchBackendError:
+            await asyncio.sleep(RETRY_PAUSE)
+            return await self._one(client, query, count)
+
+    async def search(self, client: httpx.AsyncClient, query: str, count: int) -> list[RawHit]:
+        hits: list[RawHit] = []
+        seen: set[str] = set()
+        for i, q in enumerate(query_ladder(query)):
+            if i:
+                await asyncio.sleep(LADDER_PAUSE)  # be gentle with the API
+                try:
+                    found = await self._retry(client, q, count)
+                except SearchBackendError:
+                    break  # a looser query failing keeps what the stricter ones found
+            else:
+                found = await self._retry(client, q, count)
+            for hit in found:
+                if hit.url not in seen:
+                    seen.add(hit.url)
+                    hits.append(hit)
+            if len(hits) >= count:
+                break
+        return hits[:count]
 
 
 @dataclass

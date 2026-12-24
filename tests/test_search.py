@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 import httpx
 import pytest
 import respx
@@ -10,6 +12,9 @@ from gleanly import Client
 from gleanly.search import passage, relevance, search_with, text_match, title_match
 from gleanly.search.backends import Brave, RawHit, SearchBackendError, SearXNG, Wikipedia
 from gleanly.search.fusion import fuse, normalise_url
+
+# the module itself: "gleanly.search" is also the name of the search() function
+backends_mod = sys.modules[Wikipedia.__module__]
 
 WIKI = "https://en.wikipedia.org"
 OTHER = "https://tides.example"
@@ -112,6 +117,58 @@ async def test_wikipedia_backend_sends_a_question_as_its_names(mock_http: respx.
     async with Client(min_delay=0) as c:
         await Wikipedia().search(c.http, "When was the Nepal Tourism Board established?", 5)
     assert "srsearch=Nepal+Tourism+Board&" in str(route.calls[0].request.url)
+
+
+def test_query_ladder_loosens_a_strict_query() -> None:
+    from gleanly.search.backends import query_ladder
+
+    assert query_ladder("What prize did Martha Rosler receive in 2006?") == [
+        "Martha Rosler 2006",
+        "Martha Rosler",
+        "Martha OR Rosler OR 2006",
+    ]
+    assert query_ladder("tide pool") == ["tide pool", "tide OR pool"]
+
+
+async def test_wikipedia_fills_a_short_answer_from_looser_queries(
+    mock_http: respx.MockRouter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(backends_mod, "LADDER_PAUSE", 0)
+    monkeypatch.setattr(backends_mod, "RETRY_PAUSE", 0)
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        q = request.url.params["srsearch"]
+        titles = {"Martha Rosler 2006": [], "Martha Rosler": ["Martha Rosler"]}.get(
+            q, ["Martha Rosler", "Martha Stewart", "Rosler"]
+        )
+        search = [{"title": t, "snippet": ""} for t in titles]
+        return httpx.Response(200, json={"query": {"search": search}})
+
+    route = mock_http.get(url__startswith=f"{WIKI}/w/api.php").mock(side_effect=answer)
+    async with Client(min_delay=0) as c:
+        hits = await Wikipedia().search(c.http, "What prize did Martha Rosler receive in 2006?", 3)
+    assert [h.title for h in hits] == ["Martha Rosler", "Martha Stewart", "Rosler"]
+    assert route.call_count == 3
+    async with Client(min_delay=0) as c:  # enough from the first query: no more calls
+        hits = await Wikipedia().search(c.http, "tide pool animals", 1)
+    assert route.call_count == 4
+
+
+async def test_wikipedia_keeps_first_hits_when_a_looser_query_fails(
+    mock_http: respx.MockRouter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(backends_mod, "LADDER_PAUSE", 0)
+    monkeypatch.setattr(backends_mod, "RETRY_PAUSE", 0)
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        if request.url.params["srsearch"] == "Martha Rosler 2006":
+            return httpx.Response(200, json={"query": {"search": [{"title": "Martha Rosler"}]}})
+        return httpx.Response(200, json={"error": {"code": "ratelimited"}})
+
+    mock_http.get(url__startswith=f"{WIKI}/w/api.php").mock(side_effect=answer)
+    async with Client(min_delay=0) as c:
+        hits = await Wikipedia().search(c.http, "What prize did Martha Rosler receive in 2006?", 5)
+    assert [h.title for h in hits] == ["Martha Rosler"]
 
 
 def test_key_terms_keeps_names_and_numbers() -> None:

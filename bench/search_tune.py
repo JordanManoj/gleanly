@@ -29,7 +29,7 @@ from typing import Any
 from bench.search import DIR, Question, found, questions
 from gleanly.search import passage, relevance, text_match, title_match
 
-CAND = DIR / "candidates"
+CAND = DIR / "candidates"  # --tag X records to candidates-X (another backend setup)
 Cand = dict[str, Any]
 
 
@@ -225,9 +225,26 @@ def main() -> None:
     ap.add_argument("--pool", type=int, default=20, help="Candidates per question to record.")
     ap.add_argument("--backends", default="wikipedia")
     ap.add_argument("--quick", action="store_true", help="Only backend order, v0 and v1.")
+    ap.add_argument("--tag", default="", help="Record to / rank from candidates-<tag>.")
+    ap.add_argument(
+        "--first-query-only",
+        action="store_true",
+        help="Wikipedia without the query ladder (the setup before ranking v1's release).",
+    )
     args = ap.parse_args()
     qs = questions(args.split, args.n)
+    if args.tag:
+        global CAND
+        CAND = DIR / f"candidates-{args.tag}"
     if args.cmd == "collect":
+        if args.first_query_only:
+            import sys
+
+            from gleanly.search.backends import Wikipedia
+
+            # the module itself ("gleanly.search" is also the search() function's name)
+            backends = sys.modules[Wikipedia.__module__]
+            backends.query_ladder = lambda q: [backends.key_terms(q)]  # type: ignore[attr-defined]
         asyncio.run(_collect(qs, args.pool, args.backends.split(",")))
         return
     entries = load_entries(qs)

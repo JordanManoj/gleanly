@@ -16,6 +16,18 @@ All notable changes to gleanly are listed here. The format follows
   5 0.61 -> 0.64, which is the ceiling (the answer is in one of the 10 fetched pages for
   64%). `SearchResult.relevance` is now this match (0-1). New helpers in `gleanly.search`:
   `passage`, `title_match`, `text_match`.
+- Wikipedia search backend: a question whose names and numbers find too few pages is
+  filled up with looser queries (the names without the numbers, then the words joined with
+  OR; `query_ladder`). Held out: the answer is in one of the 10 fetched pages for 66% ->
+  69% of questions, top 5 0.66 -> 0.67, questions with no page 5 -> 0 (dev: 59% -> 68%).
+
+### Fixed
+
+- Wikipedia search: the API sometimes answers a quick series of requests with an error
+  instead of results, and the search then returned no pages. It is now asked again once
+  after a pause; a looser follow-up query that fails no longer throws away the pages the
+  first query found. On the benchmark recordings this had emptied 20 of 200 dev and 4 of
+  100 held-out questions.
 
 ## [0.1.0a14] - 2026-12-24
 

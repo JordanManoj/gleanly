@@ -754,3 +754,25 @@ favours long pages, which contain every common word somewhere. v1 reaches the ce
 on held-out questions; what remains is retrieval (for a third of the questions no fetched
 page holds the answer), not ranking.
 
+**Retrieval (which pages Wikipedia returns).** Of the 80 dev questions where no fetched page
+held the answer, 29 got no page at all: the names-and-numbers query was too strict
+("Martha Rosler 2006", "Udhampur Krimchi Temples Jammu" find nothing). Adopted: a query
+ladder that fills up a short answer, first the names without the numbers, then the words
+joined with OR (`query_ladder`). Also found: the API sometimes answers a quick series of
+requests with an error; one retry after a pause fixes it (it had emptied 20 dev and 4
+held-out questions of the recordings above). A cleaner name rule (no sentence-initial
+words, content words when one name is left) was tried and dropped (dev recall 0.590 ->
+0.565 alone, no gain inside the ladder).
+
+Held out, both recorded the same day with the retry (`--tag base2 --first-query-only` vs
+`--tag ladder2`, ranking v1):
+
+| | answer in 10 pages | no page | @1 | @3 | @5 |
+| --- | --- | --- | --- | --- | --- |
+| first query only | 0.660 | 5 | 0.550 | 0.650 | 0.660 |
+| **query ladder** | **0.690** | **0** | 0.550 | 0.630 | **0.670** |
+
+Dev (200): answer in the 10 pages 0.590 -> 0.685 (same pages, fetched once and cached by
+URL). The held-out gain is smaller than dev's; the @3 dip
+is two questions.
+
