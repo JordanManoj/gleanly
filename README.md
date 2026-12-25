@@ -368,7 +368,7 @@ Phases 1 (web pages) and 2 (PDFs and OCR) are done, and so are crawling and the 
 skill; Phase 3 (search) works, with ranking tuned on a search benchmark. A local HTTP server
 (`gleanly serve`) answers in gleanly's own, Firecrawl's and Tavily's API formats, and
 runs from a Docker image (`ghcr.io/jordanmanoj/gleanly`) with ready-made n8n workflows.
-Latest release: 0.1.0a14 on [PyPI](https://pypi.org/project/gleanly/). See
+Latest release: 0.1.0a15 on [PyPI](https://pypi.org/project/gleanly/). See
 [docs/status.md](https://github.com/JordanManoj/gleanly/blob/main/docs/status.md).
 
 | Capability | Status |

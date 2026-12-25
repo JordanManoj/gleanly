@@ -6,6 +6,8 @@ All notable changes to gleanly are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a15] - 2026-12-25
+
 ### Changed
 
 - Search ranking v1: a page scores by where the question's words come together (best 30-

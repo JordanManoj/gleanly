@@ -85,6 +85,7 @@ says no, you get a clear explanation instead.
 
 ## Latest updates
 
+- [gleanly 0.1.0a15: search finds the right page more often](updates/posts/2026-12-25-gleanly-0-1-0a15.md) (25 Dec 2026)
 - [gleanly 0.1.0a14: a Docker image and ready-made n8n workflows](updates/posts/2026-12-24-gleanly-0-1-0a14.md) (24 Dec 2026)
 - [gleanly 0.1.0a13: a local server that speaks Firecrawl and Tavily](updates/posts/2026-12-23-gleanly-0-1-0a13.md) (23 Dec 2026)
 - [gleanly 0.1.0a12: footnotes off by default, recipes from the page](updates/posts/2026-12-22-gleanly-0-1-0a12.md) (22 Dec 2026)
