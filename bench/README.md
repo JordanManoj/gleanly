@@ -754,6 +754,15 @@ favours long pages, which contain every common word somewhere. v1 reaches the ce
 on held-out questions; what remains is retrieval (for a third of the questions no fetched
 page holds the answer), not ranking.
 
+Tried, not adopted (2026-12-26): a local cross-encoder reranker on the same recorded
+candidates (dev, 200 questions; each page scored by its best of 4 passages, mixed with v1).
+`cross-encoder/ms-marco-MiniLM-L6-v2` (Apache-2.0, 91 MB ONNX): right page first 0.520 ->
+0.530 at best, top 5 unchanged (0.595); alone it is worse (0.455). `mxbai-rerank-xsmall-v1`
+(Apache-2.0, 87 MB int8): 0.520 -> 0.530, top 5 unchanged; alone 0.490. One or two
+questions out of 200 is noise, for a model download and about half a second a page on a
+laptop CPU, so the held-out questions were not spent on it. The gap at rank 1 (0.52 vs the
+0.60 ceiling) is mostly pages that hold the answer without being about the question.
+
 **Retrieval (which pages Wikipedia returns).** Of the 80 dev questions where no fetched page
 held the answer, 29 got no page at all: the names-and-numbers query was too strict
 ("Martha Rosler 2006", "Udhampur Krimchi Temples Jammu" find nothing). Adopted: a query
